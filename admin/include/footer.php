@@ -1,18 +1,33 @@
-<div class="d-flex flex-column flex-md-row text-center text-md-start justify-content-between bg-success position-absolute bottom-0 start-50 translate-middle-x w-100">
-    <!-- Copyright -->
-    <div class="text-white mb-3 mb-md-0">
-        Copyright © 2023. All rights reserved.
-    </div>
-    <!-- Copyright -->
+<div class="">
+    <div class="site-main-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 col-12">
+                    <h6 class="text-white">St. Francis of Assisi Parish Church</h6>
+                </div>
 
-    <!-- Right -->
-    <div>
-        <a href="." class="text-white text-decoration-none me-4">
-            St. Francis of Assisi Parish Church
-        </a>
-        <a href="." class="text-white me-4 bg-primary p-2 rounded-pill">
-            <i class="fab fa-facebook-f"></i>
-        </a>
+                <div class="col-lg-6 col-12 d-flex justify-content-lg-end align-items-center">
+                    <ul class="social-icon d-flex justify-content-lg-end">
+                        <li class="social-icon-item">
+                            <a href="#" class="social-icon-link">
+                                <span class="bi-facebook"></span>
+                            </a>
+                        </li>
+
+                        <li class="social-icon-item">
+                            <a href="#" class="social-icon-link">
+                                <span class="bi-instagram"></span>
+                            </a>
+                        </li>
+
+                        <li class="social-icon-item">
+                            <a href="#" class="social-icon-link">
+                                <span class="bi-youtube"></span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
     </div>
-    <!-- Right -->
 </div>

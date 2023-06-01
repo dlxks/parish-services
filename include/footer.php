@@ -1,18 +1,110 @@
-<div class="d-flex flex-column flex-md-row text-center text-md-start justify-content-between py-4 px-4 px-xl-5 bg-success position-absolute bottom-0 start-50 translate-middle-x w-100">
-    <!-- Copyright -->
-    <div class="text-white mb-3 mb-md-0">
-        Copyright © 2023. All rights reserved.
-    </div>
-    <!-- Copyright -->
+<footer class="site-footer">
+    <div class="site-footer-top">
+        <div class="container">
+            <div class="row">
 
-    <!-- Right -->
-    <div>
-        <a href="." class="text-white text-decoration-none me-4">
-            St. Francis of Assisi Parish Church
-        </a>
-        <a href="." class="text-white me-4 bg-primary p-2 rounded-pill">
-            <i class="fab fa-facebook-f"></i>
-        </a>
+                <div class="col-lg-6 col-12">
+                    <h6 class="text-white">St. Francis of Assisi Parish Church</h6>
+                </div>
+
+                <div class="col-lg-6 col-12 d-flex justify-content-lg-end align-items-center">
+                    <ul class="social-icon d-flex justify-content-lg-end">
+                        <li class="social-icon-item">
+                            <a href="#" class="social-icon-link">
+                                <span class="bi-facebook"></span>
+                            </a>
+                        </li>
+
+                        <li class="social-icon-item">
+                            <a href="#" class="social-icon-link">
+                                <span class="bi-instagram"></span>
+                            </a>
+                        </li>
+
+                        <li class="social-icon-item">
+                            <a href="#" class="social-icon-link">
+                                <span class="bi-youtube"></span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
     </div>
-    <!-- Right -->
-</div>
+
+    <div class="container">
+        <div class="row">
+
+            <div class="col-lg-6 col-12 mb-4 pb-2">
+                <h5 class="site-footer-title mb-3">Links</h5>
+
+                <ul class="site-footer-links">
+                    <li class="site-footer-link-item">
+                        <a href="." class="site-footer-link">Home</a>
+                    </li>
+
+                    <li class="site-footer-link-item">
+                        <a href="../login/" class="site-footer-link">Sign In</a>
+                    </li>
+
+                    <li class="site-footer-link-item">
+                        <a href="../login/register.php" class="site-footer-link">Start Transacting</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="col-lg-3 col-md-6 col-12 mb-4 mb-lg-0">
+                <h5 class="site-footer-title mb-3">Have a question?</h5>
+
+                <p class="text-white d-flex mb-1">
+                    <a href="tel:" class="site-footer-link">
+                        number here
+                    </a>
+                </p>
+
+                <p class="text-white d-flex">
+                    <a href="mailto:hello@company.com" class="site-footer-link">
+                        email here
+                    </a>
+                </p>
+            </div>
+
+            <div class="col-lg-3 col-md-6 col-11 mb-4 mb-lg-0 mb-md-0">
+                <h5 class="site-footer-title mb-3">Location</h5>
+
+                <p class="text-white d-flex mt-3 mb-2">
+                    address here</p>
+
+                <a class="link-fx-1 text-white mt-3" href="#">
+                    <span>Our Maps</span>
+                    <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
+                        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="16" cy="16" r="15.5"></circle>
+                            <line x1="10" y1="18" x2="16" y2="12"></line>
+                            <line x1="16" y1="12" x2="22" y2="18"></line>
+                        </g>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="site-footer-bottom">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-lg-3 col-12 mt-5">
+                    <p class="copyright-text">Copyright © 2023</p>
+                </div>
+
+                <div class="col-lg-8 col-12 mt-lg-5">
+                    <ul class="site-footer-links">
+                        <li class="site-footer-link-item">
+                            <a href="#" class="site-footer-link">Terms &amp; Conditions</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>

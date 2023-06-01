@@ -23,7 +23,7 @@ if (isset($_POST['register'])) {
     $hash_password = password_hash($_POST["password"], PASSWORD_DEFAULT); // Hash the password using the default algorithm
 
     // Static Data
-    $role = "customer";
+    $role = "client";
     $status = "pending";
 
     // Check if email exists
@@ -101,8 +101,8 @@ if (isset($_POST['login'])) {
                 session_write_close();
 
                 // Redirect to home page
-                if ($row['role'] == "customer") {
-                    header("Location: ../customer");
+                if ($row['role'] == "client") {
+                    header("Location: ../client");
                     exit();
                 } else {
                     header("Location: ../index.php");

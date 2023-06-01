@@ -12,7 +12,7 @@ $check_stmt = "SELECT * FROM staffs WHERE id = '$user_id'";
 $check_qry = mysqli_query($conn, $check_stmt) or die(mysqli_error($conn));
 $check_res = mysqli_fetch_assoc($check_qry);
 
-if ($check_res['role'] == "customer") {
+if ($check_res['role'] == "client") {
 
     session_unset();
     session_destroy();

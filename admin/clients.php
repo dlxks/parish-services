@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<?php
+include('../config.php');
+
+// Check session
+include('include/session_check.php');
+include('include/admin_auth.php');
+
+// Get active user
+$id = $_SESSION['staff_id'];
+$stmt = mysqli_query($conn, "SELECT * FROM staffs WHERE id = $id");
+$row = mysqli_fetch_assoc($stmt);
+
+?>
+
+<!-- HTML Head -->
+<?php include("include/head.php"); ?>
+
+<body>
+    <!-- Header -->
+    <?php include("include/header.php"); ?>
+
+    <!-- Main Section -->
+    <div class="container-fluid pb-5">
+        <!-- Navbar -->
+        <?php include("include/navbar.php"); ?>
+
+        <!-- Page Header -->
+        <div class="page-header px-5 py-2 text-custom-darkgreen">
+            <h3 class="fw-bolder py-2">Clients</h3>
+        </div>
+        <!-- End Page Header -->
+
+        <!-- Div Starter -->
+        <?php include("include/divider.php"); ?>
+        <!-- End Div Starter -->
+
+        <!-- Alert Banner -->
+        <?php include("include/alert_banner.php"); ?>
+
+        <div class="p-3 my-5 container table-responsive shadow">
+
+            <table class="table table-striped my-3" id="dataTableHover">
+                <thead>
+                    <tr>
+                        <th class="text-center">Client ID</th>
+                        <th>Name</th>
+                        <th>Phone Number</th>
+                        <th>Email</th>
+                        <th>Address</th>
+                        <th>Creation Date</th>
+                        <th class="text-center">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php
+                    $stmt = "SELECT * FROM users";
+                    $result = mysqli_query($conn, $stmt);
+
+                    // Display the records 
+                    while ($row = mysqli_fetch_assoc($result)) {
+                        // display table row
+                        $id = $row['id'];
+                    ?>
+                        <tr>
+                            <td><?= $row['id']; ?></td>
+                            <td><?= $row['first_name'] . ' ' . $row['middle_name'] . ' ' . $row['last_name']; ?></td>
+                            <td><?= $row['phone_number']; ?></td>
+                            <td><?= $row['email']; ?></td>
+                            <td><?= $row['address']; ?></td>
+                            <td><?= $row['created_at']; ?></td>
+                            <td>
+                                <button type="button" class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#editClient<?= $id; ?>"><span class="fa fa-pen-to-square"></span></button>
+                                <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#removeClient<?= $id; ?>"><span class="fa fa-trash"></span></button>
+                                <?php include("modals/clients_modal.php"); ?>
+
+                            </td>
+                        </tr>
+                    <?php
+                    }
+                    ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- JS Imports -->
+    <?php include("include/foot.php"); ?>
+</body>
+
+</html>
