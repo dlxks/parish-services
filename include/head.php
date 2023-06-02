@@ -15,4 +15,34 @@
     <!-- Custom CSS -->
 
     <link rel="stylesheet" href="../assets/css/style.css">
+
+    <style>
+        #denied_access {
+            background: #f1f1f1;
+            color: rgb(190, 190, 190);
+        }
+
+        #denied_access .card {
+            box-shadow: 2px 2px 5px rgb(0, 0, 0);
+            border-radius: 30px;
+
+        }
+
+        #denied_access .card-footer {
+            background: #171717;
+            border-bottom-left-radius: 30px !important;
+            border-bottom-right-radius: 30px !important;
+        }
+
+        #denied_access .card-header {
+            border-radius: 30px !important;
+            border: 0px;
+            background: #000000;
+        }
+
+        #denied_access .card-header img {
+            border-radius: 30px;
+
+        }
+    </style>
 </head>

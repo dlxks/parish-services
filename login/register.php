@@ -58,7 +58,7 @@
                                         <div class="col-md-6 mb-3">
 
                                             <div class="form-outline">
-                                                <input type="email" id="email" name="email" class="form-control" value="<?php if (isset($_POST['email'])) echo $_POST['email']; ?>" required />
+                                                <input type="email" id="email" name="email" class="form-control" value="<?php if (isset($_POST['email'])) echo $_POST['email']; ?>" />
                                                 <label class="form-label" for="email">Email</label>
                                             </div>
 
