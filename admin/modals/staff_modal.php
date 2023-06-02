@@ -39,7 +39,7 @@
                         </div>
                         <div class="col-md-12">
                             <label for="staff_phone" class="form-label">Phone Number</label>
-                            <input type="text" class="form-control" id="staff_phone" name="staff_phone" placeholder="639123456789" pattern="[6]{1}[3]{1}[0-9]{10}" required>
+                            <input type="tel" class="form-control" id="staff_phone" name="staff_phone" placeholder="639123456789" pattern="[6]{1}[3]{1}[0-9]{10}" required>
                         </div>
                         <div class="col-md-12">
                             <label for="staff_password" class="form-label">Password</label>
