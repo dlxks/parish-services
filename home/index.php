@@ -1,5 +1,10 @@
 <?php
 require_once('../config.php');
+include("../include/fetch.php");
+
+// Fetch announcements from the database
+$stmt = "SELECT * FROM announcements WHERE status = 'active' ORDER BY created_at DESC";
+$qry = mysqli_query($conn, $stmt) or die(mysqli_error($conn));
 ?>
 
 <!DOCTYPE html>
@@ -20,13 +25,28 @@ require_once('../config.php');
                     <div class="services-info">
                         <h2 class="mb-4">Announcements</h2>
 
-                        <h6 class="mt-4">Title</h6>
+                        <?php
+                        while ($row = mysqli_fetch_assoc($qry)) {
+                            // HTML Description
+                            $content = $row['description'];
+                            $formattedContent = htmlspecialchars_decode($content);
 
-                        <p class="">Content</p>
+                            // Image path
+                            $image_path = "../admin/" . $row['file_path'];
+                        ?>
+                            <hr>
+                            <div>
+                                <!-- Title -->
+                                <h6><a href="announcement.php?id=<?= $row['id']; ?>" class="announcement-link"><?= htmlspecialchars($row['title']); ?> <small><span class="text-danger fw-light">view this post...</span></small></a>
+                                </h6>
+                            </div>
+
+                        <?php } ?>
+
                     </div>
                 </div>
 
-                <div class="col-lg-6 col-12">
+                <div class=" col-lg-6 col-12">
                     <div class="about-text-wrap">
                         <img src="../assets/images/bg_img.JPG" class="img-fluid" alt="Parish Logo">
                     </div>

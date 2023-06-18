@@ -11,7 +11,10 @@
         </button>
 
         <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav align-items-lg-center ms-auto me-lg-5">
+            <ul class="navbar-nav align-items-center ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link click-scroll" href="about.php">About Us</a>
+                </li>
                 <li class="nav-item">
                     <a class="nav-link click-scroll" href="../login">Sign In</a>
                 </li>

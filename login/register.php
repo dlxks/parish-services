@@ -2,13 +2,19 @@
 <html lang="en">
 
 <!-- Head Import -->
-<?php require_once('../include/head.php') ?>
+<?php
+
+require_once('../include/head.php');
+require_once('../config.php');
+include("../include/fetch.php");
+
+?>
 
 <body>
     <?php require_once('../include/header.php') ?>
     <section>
         <div class="container">
-            <div class="d-flex justify-content-center align-items-center vh-100">
+            <div class="d-flex justify-content-center align-items-center py-5">
                 <div class="row">
                     <div class="col-12">
                         <div class="card shadow-2-strong card-registration">

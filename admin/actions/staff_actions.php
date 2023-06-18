@@ -44,8 +44,11 @@ if (isset($_POST['add_staff'])) {
         // Secure password
         $hash_password = password_hash($password, PASSWORD_DEFAULT); // Hash the password using the default algorithm
 
+        // Set default image
+        $img_path = "uploads/profile/default-profile.png";
+
         // If no error
-        $stmt = "INSERT INTO staffs (staff_id, name, email, phone_number, password, role) VALUES ('$staff_id', '$name', '$email', '$phone_number', '$hash_password', '$role')";
+        $stmt = "INSERT INTO staffs (staff_id, name, email, phone_number, password, role, img_path) VALUES ('$staff_id', '$name', '$email', '$phone_number', '$hash_password', '$role', '$img_path')";
         $qry = mysqli_query($conn, $stmt) or die(mysqli_error($conn));
 
         $message = "New staff has been added.";

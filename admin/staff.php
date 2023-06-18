@@ -10,7 +10,7 @@ include('include/admin_auth.php');
 // Get active user
 $id = $_SESSION['staff_id'];
 $stmt = mysqli_query($conn, "SELECT * FROM staffs WHERE id = $id");
-$row = mysqli_fetch_assoc($stmt);
+$fetch = mysqli_fetch_assoc($stmt);
 
 ?>
 
@@ -39,65 +39,67 @@ $row = mysqli_fetch_assoc($stmt);
         <!-- Alert Banner -->
         <?php include("include/alert_banner.php"); ?>
 
-        <div class="p-3 my-5 container table-responsive shadow">
-            <div class="p-3 d-flex justify-content-end">
-                <button type="button" class="btn btn-success rounded-pill" data-bs-toggle="modal" data-bs-target="#addStaff">
-                    Add Staff
-                </button>
-                <!-- Staff Modal -->
-                <?php include("modals/staff_modal.php"); ?>
-            </div>
+        <div>
+            <div class="p-3 my-3 container table-responsive shadow">
+                <div class="p-3 d-flex justify-content-end">
+                    <button type="button" class="btn btn-success rounded-pill" data-bs-toggle="modal" data-bs-target="#addStaff">
+                        Add Staff
+                    </button>
+                </div>
 
-            <table class="table table-striped my-3" id="dataTableHover">
-                <thead>
-                    <tr>
-                        <th class="text-center">Staff ID</th>
-                        <th>Name</th>
-                        <th>Phone Number</th>
-                        <th>Email</th>
-                        <th>Role</th>
-                        <th class="text-center">Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php
-                    $stmt = "SELECT * FROM staffs";
-                    $result = mysqli_query($conn, $stmt);
-
-                    // Display the records 
-                    while ($row = mysqli_fetch_assoc($result)) {
-                        // display table row
-                        $id = $row['id'];
-                    ?>
+                <table class="table table-striped my-3" id="dataTableHover">
+                    <thead>
                         <tr>
-                            <td><?= $row['staff_id']; ?></td>
-                            <td><?= $row['name']; ?></td>
-                            <td><?= $row['phone_number']; ?></td>
-                            <td><?= $row['email']; ?></td>
-                            <td><?= $row['role']; ?></td>
-                            <td>
-                                <button type="button" class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#editStaff<?= $id; ?>"><span class="fa fa-pen-to-square"></span></button>
-                                <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#removeStaff<?= $id; ?>"><span class="fa fa-trash"></span></button>
-                                <?php include("modals/staff_modal.php"); ?>
-                            </td>
+                            <th class="text-center">Staff ID</th>
+                            <th>Name</th>
+                            <th>Phone Number</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th class="text-center">Action</th>
                         </tr>
-                    <?php
-                    }
-                    ?>
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        <?php
+                        $stmt = "SELECT * FROM staffs";
+                        $result = mysqli_query($conn, $stmt);
+
+                        // Display the records 
+                        while ($row = mysqli_fetch_assoc($result)) {
+                            // display table row
+                            $id = $row['id'];
+                        ?>
+                            <tr>
+                                <td><?= $row['id']; ?></td>
+                                <td><?= $row['name']; ?></td>
+                                <td><?= $row['phone_number']; ?></td>
+                                <td><?= $row['email']; ?></td>
+                                <td><?= $row['role']; ?></td>
+                                <td>
+                                    <button type="button" class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#editStaff<?= $id; ?>"><i class="bi bi-eye-fill"></i></button>
+                                    <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#removeStaff<?= $id; ?>"><i class="bi bi-trash3-fill"></i></button>
+                                    <?php include("modals/modify_staff_modal.php"); ?>
+
+                                </td>
+                            </tr>
+                        <?php
+                        }
+                        ?>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 
     <!-- JS Imports -->
+    <?php include("modals/add_staff_modal.php"); ?>
     <?php include("include/foot.php"); ?>
 
+    <!-- Live Search -->
     <script>
         $(document).ready(function() {
-
             // disable submit button until all required fields are filled
-            $('#addForm input[type="submit"]').prop("disabled", true);
-            $("#addForm input[required]").keyup(function() {
+            $('#addStaffForm input[type="submit"]').prop("disabled", true);
+            $("#addStaffForm input[required]").keyup(function() {
                 var empty = false;
                 $("form input[required]").each(function() {
                     if ($(this).val() == "") {
@@ -105,9 +107,9 @@ $row = mysqli_fetch_assoc($stmt);
                     }
                 });
                 if (empty) {
-                    $('#addForm input[type="submit"]').prop("disabled", true);
+                    $('#addStaffForm input[type="submit"]').prop("disabled", true);
                 } else {
-                    $('#addForm input[type="submit"]').prop("disabled", false);
+                    $('#addStaffForm input[type="submit"]').prop("disabled", false);
                 }
             });
 
@@ -116,7 +118,7 @@ $row = mysqli_fetch_assoc($stmt);
                 var value1 = $('#staff_id').val();
                 var value2 = $('#staff_phone').val();
                 $('#staff_password').val(value1 + value2);
-                $('#add_message').html('Password is automatically generated. The password is Staff ID + Phone Number').css('color', 'green');
+                $('#password_message').html('Password is automatically generated. The password is Staff ID + PhoneNumber}').css('color', 'green');
             });
         });
     </script>

@@ -31,7 +31,7 @@
 
                 <!-- Auth Check -->
                 <?php
-                if ($row['role'] == "admin") {
+                if ($fetch['role'] == "admin") {
                 ?>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -52,14 +52,24 @@
             </ul>
         </div>
 
+        <!-- Start Profile Nav -->
+        <div class="nav-item dropdown">
 
-        <div class="dropdown">
-            <button class="btn dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
-                <span><?= $row['name']; ?> </span>
-            </button>
-            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
+            <!-- Profile icon -->
+            <a class="nav-link nav-profile" href="#" data-bs-toggle="dropdown">
+                <div class="d-flex justify-content-center align-items-center">
+                    <span class="d-none d-md-block dropdown-toggle">
+                        <?= $fetch['name']; ?>
+                    </span>
+                    <img src="<?= $fetch['img_path']; ?>" alt="Profile" class="rounded-circle profile-image">
+                </div>
+            </a>
+
+            <!-- Start Profile Dropdown Items -->
+            <ul class=" dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
                 <li class="dropdown-header">
-                    <span class="text-center"><?= $row['name']; ?> </span>
+                    <h6><?= $fetch['name']; ?> </h6>
+                    <span><?= $fetch['role']; ?> </span>
                 </li>
 
                 <li>
@@ -68,7 +78,7 @@
 
                 <li>
                     <a class="dropdown-item d-flex align-items-center" href="profile.php">
-                        <i class="fa fa-user"></i>
+                        <i class="bi bi-person-circle me-1"></i>
                         <span>Profile Settings</span>
                     </a>
                 </li>
@@ -78,12 +88,26 @@
                 </li>
 
                 <li>
+                    <a class="dropdown-item d-flex align-items-center" href="parish.php">
+                        <i class="bi bi-info-circle me-1"></i>
+                        <span>Parish Information</span>
+                    </a>
+                </li>
+
+                <li>
+                    <hr class="dropdown-divider">
+                </li>
+
+                <li>
                     <a class="dropdown-item d-flex align-items-center" href="logout/logout.php?id=<?php echo $id; ?>">
-                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <i class="bi bi-box-arrow-left me-1"></i>
                         <span>Sign Out</span>
                     </a>
                 </li>
-            </ul><!-- End Profile Dropdown Items -->
+            </ul>
+            <!-- End Profile Dropdown Items -->
         </div>
+        <!-- End Profile Nav -->
+
     </div>
 </nav>

@@ -2,7 +2,13 @@
 <html lang="en">
 
 <!-- Head Import -->
-<?php require_once('../include/head.php') ?>
+<?php
+
+require_once('../include/head.php');
+require_once('../config.php');
+include("../include/fetch.php");
+
+?>
 
 <body>
     <?php require_once('../include/header.php') ?>

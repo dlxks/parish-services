@@ -10,7 +10,7 @@ include('include/admin_auth.php');
 // Get active user
 $id = $_SESSION['staff_id'];
 $stmt = mysqli_query($conn, "SELECT * FROM staffs WHERE id = $id");
-$row = mysqli_fetch_assoc($stmt);
+$fetch = mysqli_fetch_assoc($stmt);
 
 ?>
 
@@ -39,49 +39,50 @@ $row = mysqli_fetch_assoc($stmt);
         <!-- Alert Banner -->
         <?php include("include/alert_banner.php"); ?>
 
-        <div class="p-3 my-5 container table-responsive shadow">
-
-            <table class="table table-striped my-3" id="dataTableHover">
-                <thead>
-                    <tr>
-                        <th class="text-center">Client ID</th>
-                        <th>Name</th>
-                        <th>Phone Number</th>
-                        <th>Email</th>
-                        <th>Address</th>
-                        <th>Creation Date</th>
-                        <th class="text-center">Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php
-                    $stmt = "SELECT * FROM users";
-                    $result = mysqli_query($conn, $stmt);
-
-                    // Display the records 
-                    while ($row = mysqli_fetch_assoc($result)) {
-                        // display table row
-                        $id = $row['id'];
-                    ?>
+        <div>
+            <div class="p-3 my-3 container table-responsive shadow">
+                <table class="table table-striped my-3" id="dataTableHover">
+                    <thead>
                         <tr>
-                            <td><?= $row['id']; ?></td>
-                            <td><?= $row['first_name'] . ' ' . $row['middle_name'] . ' ' . $row['last_name']; ?></td>
-                            <td><?= $row['phone_number']; ?></td>
-                            <td><?= $row['email']; ?></td>
-                            <td><?= $row['address']; ?></td>
-                            <td><?= $row['created_at']; ?></td>
-                            <td>
-                                <button type="button" class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#editClient<?= $id; ?>"><span class="fa fa-pen-to-square"></span></button>
-                                <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#removeClient<?= $id; ?>"><span class="fa fa-trash"></span></button>
-                                <?php include("modals/clients_modal.php"); ?>
-
-                            </td>
+                            <th class="text-center">Client ID</th>
+                            <th>Name</th>
+                            <th>Phone Number</th>
+                            <th>Email</th>
+                            <th>Address</th>
+                            <th>Creation Date</th>
+                            <th class="text-center">Action</th>
                         </tr>
-                    <?php
-                    }
-                    ?>
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        <?php
+                        $stmt = "SELECT * FROM users";
+                        $result = mysqli_query($conn, $stmt);
+
+                        // Display the records 
+                        while ($row = mysqli_fetch_assoc($result)) {
+                            // display table row
+                            $id = $row['id'];
+                        ?>
+                            <tr>
+                                <td><?= $row['id']; ?></td>
+                                <td><?= $row['first_name'] . ' ' . $row['middle_name'] . ' ' . $row['last_name']; ?></td>
+                                <td><?= $row['phone_number']; ?></td>
+                                <td><?= $row['email']; ?></td>
+                                <td><?= $row['address']; ?></td>
+                                <td><?= $row['created_at']; ?></td>
+                                <td>
+                                    <button type="button" class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#editClient<?= $id; ?>"><i class="bi bi-eye-fill"></i></button>
+                                    <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#removeClient<?= $id; ?>"><i class="bi bi-trash3-fill"></i></button>
+                                    <?php include("modals/clients_modal.php"); ?>
+
+                                </td>
+                            </tr>
+                        <?php
+                        }
+                        ?>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 

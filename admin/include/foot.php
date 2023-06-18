@@ -23,14 +23,10 @@
 <script type="text/javascript" src="assets/js/main.js"></script>
 <script type="text/javascript" src="assets/js/datatable.js"></script>
 
-<!-- Fontawesome -->
-<script type="text/javascript" src="https://kit.fontawesome.com/b001c2efad.js" crossorigin="anonymous"></script>
-
 <!-- Datatable Selector -->
 <script>
     $(document).ready(function() {
-        $('#dataTable').DataTable({ // ID From dataTable 
-            dom: '<lf<t>pB>',
+        $('#announcementTable').DataTable({ // ID From dataTable 
             buttons: [
                 'colvis',
                 {
@@ -56,10 +52,58 @@
                 },
             ],
             responsive: true,
+            columnDefs: [{
+                targets: [2], // Define the column indexes you want to hide on load
+                visible: false
+            }],
+            dom: 'Bf<t>lp',
+            colVis: {
+                buttonText: 'Column Visibility',
+                overlayFade: 0,
+                align: 'right'
+            }
+        });
+
+        $('#eventTable').DataTable({ // ID From dataTable 
+            buttons: [
+                'colvis',
+                {
+                    extend: 'excelHtml5',
+                    titleAttr: 'Excel',
+                    exportOptions: {
+                        columns: ':visible'
+                    }
+                },
+                {
+                    extend: 'csvHtml5',
+                    titleAttr: 'CSV',
+                    exportOptions: {
+                        columns: ':visible'
+                    }
+                },
+                {
+                    extend: 'pdfHtml5',
+                    titleAttr: 'PDF',
+                    exportOptions: {
+                        columns: ':visible'
+                    }
+                },
+            ],
+            responsive: true,
+            columnDefs: [{
+                targets: [2], // Define the column indexes you want to hide on load
+                visible: false
+            }],
+            dom: 'Bf<t>lp',
+            colVis: {
+                buttonText: 'Column Visibility',
+                overlayFade: 0,
+                align: 'right'
+            }
         });
 
         $('#dataTableHover').DataTable({ // ID From dataTable with Hover
-            dom: '<Bf<t>pl>',
+            dom: 'Bf<t>lp',
             buttons: [
                 'colvis',
                 {

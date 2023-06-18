@@ -44,6 +44,10 @@
                     </li>
 
                     <li class="site-footer-link-item">
+                        <a href="../home/about.php" class="site-footer-link">About Us</a>
+                    </li>
+
+                    <li class="site-footer-link-item">
                         <a href="../login/" class="site-footer-link">Sign In</a>
                     </li>
 
@@ -58,13 +62,13 @@
 
                 <p class="text-white d-flex mb-1">
                     <a href="tel:" class="site-footer-link">
-                        number here
+                        <?= $fetch["contact_no"]; ?>
                     </a>
                 </p>
 
                 <p class="text-white d-flex">
                     <a href="mailto:hello@company.com" class="site-footer-link">
-                        email here
+                        <?= $fetch["email"]; ?>
                     </a>
                 </p>
             </div>
@@ -72,8 +76,7 @@
             <div class="col-lg-3 col-md-6 col-11 mb-4 mb-lg-0 mb-md-0">
                 <h5 class="site-footer-title mb-3">Location</h5>
 
-                <p class="text-white d-flex mt-3 mb-2">
-                    address here</p>
+                <p class="text-white d-flex mt-3 mb-2"><?= $fetch["address"]; ?></p>
 
                 <a class="link-fx-1 text-white mt-3" href="#">
                     <span>Our Maps</span>
@@ -94,15 +97,7 @@
             <div class="row">
 
                 <div class="col-lg-3 col-12 mt-5">
-                    <p class="copyright-text">Copyright © 2023</p>
-                </div>
-
-                <div class="col-lg-8 col-12 mt-lg-5">
-                    <ul class="site-footer-links">
-                        <li class="site-footer-link-item">
-                            <a href="#" class="site-footer-link">Terms &amp; Conditions</a>
-                        </li>
-                    </ul>
+                    <p class="copyright-text">Copyright © 2023 - St. Francis of Assisi Parish Church</p>
                 </div>
             </div>
         </div>

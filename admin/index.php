@@ -9,7 +9,7 @@ require_once('include/session_check.php');
 // Get active user
 $id = $_SESSION['staff_id'];
 $stmt = mysqli_query($conn, "SELECT * FROM staffs WHERE id = $id");
-$row = mysqli_fetch_assoc($stmt);
+$fetch = mysqli_fetch_assoc($stmt);
 
 ?>
 

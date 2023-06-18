@@ -1,5 +1,4 @@
-<div id="loading"></div>
-<div id="page"></div>
+<?php include("loader.php"); ?>
 
 <header class="site-header">
     <div class="container">

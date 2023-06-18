@@ -1,7 +1,7 @@
 <!-- Edit Modal -->
 <div class="modal fade" id="editClient<?= $id; ?>" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-        <form action="actions/clients_actions.php" method="POST">
+        <form action="actions/clients_actions.php" method="POST" enctype="multipart/form-data">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="exampleModalLabel">Update Information</h5>
@@ -76,7 +76,7 @@
                 <h5 class="modal-title fs-5" id="branchModalTitle">Delete this record?</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <form action="actions/clients_actions.php" method="POST">
+            <form action="actions/clients_actions.php" method="POST" enctype="multipart/form-data">
                 <div class="modal-body">
                     <input type="hidden" id="user_id" name="user_id" value="<?= $row['id']; ?>" required />
                     <h4 class="text-danger">Are you sure you want to remove this user?</h4>

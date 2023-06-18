@@ -1,0 +1,67 @@
+<nav class="navbar navbar-expand-xl navbar-light bg-light shadow-sm">
+    <div class="container-fluid">
+        <!-- <a class="navbar-brand" href="index.php"><img src="assets/images/parish-logo.png" alt="Parish Logo" class="w-25"></a> -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNavDropdown">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" aria-current="page" href="index.php">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" aria-current="page" href="transactions.php">Transactions</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" aria-current="page" href="about.php">About</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Start Profile Nav -->
+        <div class="nav-item dropdown">
+
+            <!-- Profile icon -->
+            <a class="nav-link nav-profile" href="#" data-bs-toggle="dropdown">
+                <div class="d-flex justify-content-center align-items-center">
+                    <span class="d-none d-md-block dropdown-toggle">
+                        <?= $fetch['first_name'] . " " . $fetch['last_name']; ?>
+                    </span>
+                </div>
+            </a>
+
+            <!-- Start Profile Dropdown Items -->
+            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
+                <li class="dropdown-header">
+                    <h6><?= $fetch['first_name'] . " " . $fetch['last_name']; ?></h6>
+                    <span><?= $fetch['role']; ?> </span>
+                </li>
+
+                <li>
+                    <hr class="dropdown-divider">
+                </li>
+
+                <li>
+                    <a class="dropdown-item d-flex align-items-center" href="profile.php">
+                        <i class="bi bi-person-circle me-1"></i>
+                        <span>Profile Settings</span>
+                    </a>
+                </li>
+
+                <li>
+                    <hr class="dropdown-divider">
+                </li>
+
+                <li>
+                    <a class="dropdown-item d-flex align-items-center" href="logout/logout.php?id=<?php echo $id; ?>">
+                        <i class="bi bi-box-arrow-left me-1"></i>
+                        <span>Sign Out</span>
+                    </a>
+                </li>
+            </ul>
+            <!-- End Profile Dropdown Items -->
+        </div>
+        <!-- End Profile Nav -->
+
+    </div>
+</nav>

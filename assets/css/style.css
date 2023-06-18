@@ -10,7 +10,7 @@
   --section-bg-color: #f8f8f8;
   --custom-btn-bg-color: #2596be;
   --custom-btn-bg-hover-color: #207c9e;
-  --dark-color: #181818;
+  --dark-color: #1b1b1b;
   --p-color: #717275;
   --border-color: #56bfc9;
   --link-hover-color: #53bcc5;
@@ -988,4 +988,12 @@ strong {
   h5 {
     font-size: 20px;
   }
+}
+
+/*---------------------------------------
+  ANNOUNCEMENT LINK              
+-----------------------------------------*/
+
+.announcement-link {
+  color: var(--dark-color);
 }

@@ -5,11 +5,12 @@ include('../config.php');
 
 // Check session
 include('include/session_check.php');
+include('include/admin_auth.php');
 
 // Get active user
 $id = $_SESSION['staff_id'];
 $stmt = mysqli_query($conn, "SELECT * FROM staffs WHERE id = $id");
-$row = mysqli_fetch_assoc($stmt);
+$fetch = mysqli_fetch_assoc($stmt);
 
 ?>
 
@@ -38,78 +39,56 @@ $row = mysqli_fetch_assoc($stmt);
         <!-- Alert Banner -->
         <?php include("include/alert_banner.php"); ?>
 
-        <div class="p-3 my-5 container table-responsive shadow">
-            <div class="p-3 d-flex justify-content-end">
-                <button type="button" class="btn btn-success rounded-pill" data-bs-toggle="modal" data-bs-target="#createAnnouncement">
-                    Create Announcement
-                </button>
-                <!-- Staff Modal -->
-                <?php include("modals/announcements_modal.php"); ?>
-            </div>
+        <div>
+            <div class="p-3 my-3 container table-responsive shadow">
+                <div class="p-3 d-flex justify-content-end">
+                    <a href="create_announcement.php" class="btn btn-success rounded-pill">Create Announcement</a>
+                </div>
 
-            <table class="table table-striped my-3" id="dataTableHover">
-                <thead>
-                    <tr>
-                        <th class="text-center">ID</th>
-                        <th>Title</th>
-                        <th>Status</th>
-                        <th>Expire Date</th>
-                        <th class="text-center">Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php
-                    $stmt = "SELECT * FROM announcements ORDER BY end_time";
-                    $result = mysqli_query($conn, $stmt);
-
-                    // Display the records 
-                    while ($row = mysqli_fetch_assoc($result)) {
-                        // display table row
-                        $id = $row['id'];
-                    ?>
+                <table class="table table-striped my-3" id="announcementTable">
+                    <thead>
                         <tr>
-                            <td><?= $row['id']; ?></td>
-                            <td><?= $row['title']; ?></td>
-                            <td><?= $row['status']; ?></td>
-                            <td><?= $row['end_time']; ?></td>
-                            <td>
-                                <a href="view_annoucement.php" class="btn  btn-sm btn-success"><span class="fa-solid fa-eye"></span></a>
-                                <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#removeAnnouncement<?= $id; ?>"><span class="fa fa-trash"></span></button>
-                                <?php include("modals/announcements_modal.php"); ?>
-
-                            </td>
+                            <th class="text-center">ID</th>
+                            <th>Title</th>
+                            <th>Details</th>
+                            <th>Status</th>
+                            <th>Expiry Time</th>
+                            <th class="text-center">Action</th>
                         </tr>
-                    <?php
-                    }
-                    ?>
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        <?php
+                        $stmt = "SELECT * FROM announcements ORDER BY end_time";
+                        $result = mysqli_query($conn, $stmt);
+
+                        // Display the records 
+                        while ($row = mysqli_fetch_assoc($result)) {
+                            // display table row
+                            $id = $row['id'];
+                        ?>
+                            <tr>
+                                <td><?= $row['id']; ?></td>
+                                <td><?= $row['title']; ?></td>
+                                <td><?= $row['description']; ?></td>
+                                <td><?= $row['status']; ?></td>
+                                <td><?= $row['end_time']; ?></td>
+                                <td>
+                                    <a href="view_announcement.php?announcement_id=<?= $row['id']; ?>" class="btn btn-success btn-sm"><i class="bi bi-eye-fill"></i></a>
+                                    <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#removeAnnouncement<?= $id; ?>"><i class="bi bi-trash3-fill"></i></button>
+                                    <?php include("modals/announcement_modal.php"); ?>
+                                </td>
+                            </tr>
+                        <?php
+                        }
+                        ?>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 
     <!-- JS Imports -->
     <?php include("include/foot.php"); ?>
-
-    <script>
-        ClassicEditor
-            .create(document.querySelector('#editor'), {
-                toolbar: [
-                    'undo', 'redo', '|',
-                    'heading', '|',
-                    'bold', 'italic', 'underline', 'strikethrough', 'highlight', '|',
-                    'alignment', '|',
-                    'numberedList', 'bulletedList', '|',
-                    'outdent', 'indent', '|',
-                    'link', 'blockQuote', '|',
-                    'imageUpload', 'insertTable', '|',
-                    'removeFormat', 'sourceEditing'
-                ],
-                autoGrow_minHeight: 200
-            })
-            .catch(error => {
-                console.error(error);
-            });
-    </script>
 </body>
 
 </html>
