@@ -38,7 +38,14 @@ $fetch = mysqli_fetch_assoc($stmt);
 
         <!-- MAIN CONTENT -->
         <section class="contact-section section-padding">
+
+            <div class="p-3 d-flex justify-content-end">
+                <a href="events.php" class="btn btn-success rounded-pill">Reserve Event</a>
+                <a href="services.php" class="btn btn-warning rounded-pill">Find Services</a>
+            </div>
+
             <div class="container">
+
                 <div class="row">
 
                     <div class="col-12 mx-auto">
@@ -58,7 +65,7 @@ $fetch = mysqli_fetch_assoc($stmt);
 
                         <div class="tab-content shadow-lg mt-5" id="nav-tabContent">
                             <div class="tab-pane fade show active" id="nav-EventsTab" role="tabpanel" aria-labelledby="nav-EventsTab-tab">
-                                <table class="table table-striped my-3" id="">
+                                <table class="table my-3" id="transactionTable1">
                                     <thead>
                                         <tr>
                                             <th class="text-center">Transaction No.</th>
@@ -98,11 +105,11 @@ $fetch = mysqli_fetch_assoc($stmt);
                                 </table>
                             </div>
 
-                            <div class="tab-pane fade" id="nav-ServicesTab" role="tabpanel" aria-labelledby="nav-ServicesTab-tab">
-                                <table class="table table-striped my-3" id="">
+                            <div class="tab-pane fade show" id="nav-ServicesTab" role="tabpanel" aria-labelledby="nav-ServicesTab-tab">
+                                <table class="table my-3" id="transactionTable2">
                                     <thead>
                                         <tr>
-                                            <th class="text-center"s>Transaction No.</th>
+                                            <th class="text-center" s>Transaction No.</th>
                                             <th>Service</th>
                                             <th>Rate/Price</th>
                                             <th>Claim Date</th>

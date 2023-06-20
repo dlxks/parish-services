@@ -26,12 +26,12 @@
 <!-- Datatable Selector -->
 <script>
     $(document).ready(function() {
-        $('#eventTable').DataTable({ // ID From dataTable 
+        $('#transactionTable1').DataTable({ // ID From dataTable 
             responsive: true,
             dom: 'lf<t>p',
         });
 
-        $('#servicesTable').DataTable({ // ID From dataTable 
+        $('#transactionTable2').DataTable({ // ID From dataTable 
             responsive: true,
             dom: 'lf<t>p',
         });
