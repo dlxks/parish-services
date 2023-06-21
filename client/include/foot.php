@@ -30,7 +30,7 @@
             responsive: true,
             dom: 'lf<t>p',
         });
-
+        
         $('#transactionTable2').DataTable({ // ID From dataTable 
             responsive: true,
             dom: 'lf<t>p',

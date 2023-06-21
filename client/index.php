@@ -22,7 +22,7 @@ $fetch = mysqli_fetch_assoc($stmt);
     <?php include("include/header.php"); ?>
 
     <!-- Main Section -->
-    <div class="container pb-5">
+    <div class="container-fluid pb-5">
         <!-- Navbar -->
         <?php include("include/navbar.php"); ?>
 
@@ -38,7 +38,7 @@ $fetch = mysqli_fetch_assoc($stmt);
 
         <!-- MAIN CONTENT -->
         <section class="pricing-section section-padding" id="section_5">
-            <div class="container">
+            <div class="container-fluid">
                 <div class="row">
 
                     <div class="col-lg-8 col-12 mx-auto">
