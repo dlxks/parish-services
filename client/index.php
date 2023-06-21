@@ -59,7 +59,7 @@ $fetch = mysqli_fetch_assoc($stmt);
 
                             <ul class="pricing-list mt-3">
                                 <?php
-                                $services_stmt = "SELECT * FROM events";
+                                $services_stmt = "SELECT * FROM events LIMIT 5";
                                 $services_qry = mysqli_query($conn, $services_stmt) or die(mysqli_error($conn));
 
                                 $services_res = mysqli_num_rows($services_qry);
@@ -102,7 +102,7 @@ $fetch = mysqli_fetch_assoc($stmt);
 
                             <ul class="pricing-list mt-3">
                                 <?php
-                                $services_stmt = "SELECT * FROM services";
+                                $services_stmt = "SELECT * FROM services LIMIT 5";
                                 $services_qry = mysqli_query($conn, $services_stmt) or die(mysqli_error($conn));
 
                                 $services_res = mysqli_num_rows($services_qry);
@@ -121,7 +121,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                             </ul>
 
                             <a class="link-fx-1 mt-4" href="services.php">
-                                <span>Find Services</span>
+                                <span>View More Services</span>
                                 <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
                                     <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                                         <circle cx="16" cy="16" r="15.5"></circle>
