@@ -18,4 +18,7 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="assets/css/style.css">
 
+    <!-- D Select -->
+    <script src="assets/css/dselect.scss"></script>
+
 </head>

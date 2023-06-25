@@ -22,7 +22,7 @@ $fetch = mysqli_fetch_assoc($stmt);
     <?php include("include/header.php"); ?>
 
     <!-- Main Section -->
-    <div class="container-fluid pb-5">
+    <div class="container pb-5">
         <!-- Navbar -->
         <?php include("include/navbar.php"); ?>
 
