@@ -14,9 +14,9 @@
                         Manage Bookings
                     </a>
                     <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-                        <li><a class="dropdown-item" href="pending_transactions">Pending Transactions</a></li>
-                        <li><a class="dropdown-item" href="approved_transactions">Approved Reservations</a></li>
-                        <li><a class="dropdown-item" href="cancelled_transactions">Cancelled Reservations</a></li>
+                        <li><a class="dropdown-item" href="pending_transactions.php">Pending Transactions</a></li>
+                        <li><a class="dropdown-item" href="approved_transactions.php">Approved Reservations</a></li>
+                        <li><a class="dropdown-item" href="cancelled_transactions.php">Cancelled Reservations</a></li>
                     </ul>
                 </li>
                 <li class="nav-item dropdown">

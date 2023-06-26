@@ -43,7 +43,7 @@ $fetch = mysqli_fetch_assoc($stmt);
             <h3 class="text-center mb-4">Start Your Transaction Here!</h3>
 
             <div class="container">
-                <form action="actions/event_reserve_action.php" method="POST" enctype="multipart/form-data">
+                <form action="actions/services_transact_action.php" method="POST" enctype="multipart/form-data">
                     <div class="row gx-5">
                         <!-- Find -->
                         <div class="col-md-4">
@@ -167,7 +167,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                                 <div class="row d-flex flex-md-row-reverse gy-2">
                                     <div class="col-md-8 d-flex justify-content-end">
                                         <input type="reset" value="Clear Form" class="btn btn-warning me-1" id="resetBtn" disabled>
-                                        <input class="btn btn-success" type="submit" value="Make Transaction" name="reserveBtn" id="transactBtn" disabled />
+                                        <input class="btn btn-success" type="submit" value="Make Transaction" name="transactBtn" id="transactBtn" disabled />
                                     </div>
                                     <div class="col-md-4 d-flex justify-content-end justify-content-md-start">
                                         <a href="transactions.php" class="btn btn-danger"><i class="bi bi-caret-left"></i> Back to Transactions</a>
@@ -190,7 +190,7 @@ $fetch = mysqli_fetch_assoc($stmt);
     <script src="assets/js/dselect.js"></script>
 
     <script>
-        var select_box_element = document.querySelector('#selectedEvent');
+        var select_box_element = document.querySelector('#selectedService');
 
         dselect(select_box_element, {
             search: true
@@ -198,28 +198,28 @@ $fetch = mysqli_fetch_assoc($stmt);
 
         $(document).ready(function() {
             // Auto data
-            $('#selectedEvent').change(function() {
+            $('#selectedService').change(function() {
                 var selectedData = $(this).val();
 
                 if (selectedData !== "") {
                     $.ajax({
-                        url: 'fetch/get_events_auto.php',
+                        url: 'fetch/get_services_auto.php',
                         method: 'GET',
                         data: {
                             id: selectedData
                         },
                         success: function(autoData) {
                             var values = JSON.parse(autoData);
-                            $('#eventPrice').val(values.eventPrice);
-                            $('#eventDesc').val(values.eventDesc);
+                            $('#servicePrice').val(values.servicePrice);
+                            $('#serviceDesc').val(values.serviceDesc);
 
                             // Remove disabled attribute
                             $('input').prop('disabled', false);
                             $('textarea').prop('disabled', false);
                         },
                         error: function() {
-                            $('#eventPrice').val('No data found');
-                            $('#eventDesc').val('No data found');
+                            $('#servicePrice').val('No data found');
+                            $('#serviceDesc').val('No data found');
 
                             // Add disabled attribute
                             $('input').prop('disabled', true);
@@ -227,8 +227,8 @@ $fetch = mysqli_fetch_assoc($stmt);
                         }
                     });
                 } else {
-                    $('#eventPrice').val('');
-                    $('#eventDesc').val('');
+                    $('#servicePrice').val('');
+                    $('#serviceDesc').val('');
 
                     // Disable input
                     $('input').prop('disabled', true);
@@ -239,53 +239,13 @@ $fetch = mysqli_fetch_assoc($stmt);
             // Reset button click event
             $('#resetBtn').click(function() {
                 // Clear selected data
-                $('#selectedEvent').val('');
-                $('#eventPrice').val('');
-                $('#eventDesc').val('');
+                $('#selectedService').val('');
+                $('#servicePrice').val('');
+                $('#serviceDesc').val('');
 
                 // Disable input
                 $('input').prop('disabled', true);
                 $('textarea').prop('disabled', true);
-            });
-
-            // Verify date and time
-            $('#eventDate, #eventStartTime, #eventEndTime').change(function() {
-                var selectedDate = $('#eventDate').val();
-                var eventStartTime = $('#eventStartTime').val();
-                var eventEndTime = $('#eventEndTime').val();
-
-                if (selectedDate !== "" && eventStartTime !== "" && eventEndTime !== "") {
-                    $.ajax({
-                        url: 'fetch/get_verify_schedule.php',
-                        method: 'GET',
-                        data: {
-                            selectedDate: selectedDate,
-                            eventStartTime: eventStartTime,
-                            eventEndTime: eventEndTime
-                        },
-                        success: function(response) {
-                            var availability = JSON.parse(response).availability;
-
-                            if (availability) {
-                                // Schedule is available
-                                $('#errMessage').text('');
-                                $('input[type=submit]').prop('disabled', false);
-                            } else {
-                                // Schedule is not available
-                                $('#errMessage').text('The selected time is not available.');
-                                $('input[type=submit]').prop('disabled', true);
-                            }
-                        },
-                        error: function() {
-                            // Handle the error case
-                            $('#errMessage').text('Error occurred while checking the schedule.');
-                            $('input[type=submit]').prop('disabled', true);
-                        }
-                    });
-                } else {
-                    // $('#errMessage').attr('hidden', true);
-                    $('#errMessage').text('');
-                }
             });
 
         });

@@ -88,7 +88,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                                         </thead>
                                         <tbody id="eventsSearchResults">
                                             <?php
-                                            $event_stmt = "SELECT ev.id AS ev_id, ev.event_name AS event_name, ev.price AS event_rates, rs.* FROM reservations AS rs INNER JOIN events AS ev ON rs.event_id = ev.id WHERE client_id = '$id'";
+                                            $event_stmt = "SELECT ev.id AS ev_id, ev.event_name AS event_name, ev.price AS event_rates, rs.* FROM reservations AS rs LEFT JOIN events AS ev ON rs.event_id = ev.id WHERE client_id = '$id'";
                                             $event_res = mysqli_query($conn, $event_stmt);
 
                                             // Display the records 

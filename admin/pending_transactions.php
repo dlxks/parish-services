@@ -50,16 +50,19 @@ $fetch = mysqli_fetch_assoc($stmt);
                 <table class="table table-striped my-3" id="pendingTransactionTable">
                     <thead>
                         <tr>
-                            <th class="text-center">Booking ID</th>
+                            <th class="text-center">Transaction ID</th>
                             <th>Event</th>
-                            <th>Price/Rate</th>
-                            <th>Pricing/Rates</th>
+                            <th>Client Name</th>
+                            <th>Client Name</th>
                             <th class="text-center">Action</th>
                         </tr>
                     </thead>
                     <tbody>
                         <?php
-                        $stmt = "SELECT * FROM services";
+                        $stmt = "SELECT rs.*, ev.event_name FROM reservations AS rs
+                            LEFT JOIN events AS ev 
+                                ON rs.event_id = ev.id
+                        ";
                         $result = mysqli_query($conn, $stmt);
 
                         // Display the records 
@@ -67,9 +70,9 @@ $fetch = mysqli_fetch_assoc($stmt);
                             $id = $row['id'];
                         ?>
                             <tr>
-                                <td><?= $row['id']; ?></td>
-                                <td><?= $row['service_name']; ?></td>
-                                <td><?= $row['service_desc']; ?></td>
+                                <td><?= $row['transaction_id']; ?></td>
+                                <td><?= $row['event_name']; ?></td>
+                                <td><?= $row['client_name']; ?></td>
                                 <td><?= $row['price']; ?></td>
                                 <td>
                                     <button type="button" class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#editService<?= $id; ?>"><i class="bi bi-eye-fill"></i></button>
@@ -89,6 +92,46 @@ $fetch = mysqli_fetch_assoc($stmt);
     <!-- JS Imports -->
     <?php include('modals/add_service_modal.php'); ?>
     <?php include('include/foot.php'); ?>
+
+    <script>
+        $('#pendingTransactionTable').DataTable({ // ID From dataTable 
+            buttons: [
+                'colvis',
+                {
+                    extend: 'excelHtml5',
+                    titleAttr: 'Excel',
+                    exportOptions: {
+                        columns: ':visible'
+                    }
+                },
+                {
+                    extend: 'csvHtml5',
+                    titleAttr: 'CSV',
+                    exportOptions: {
+                        columns: ':visible'
+                    }
+                },
+                {
+                    extend: 'pdfHtml5',
+                    titleAttr: 'PDF',
+                    exportOptions: {
+                        columns: ':visible'
+                    }
+                },
+            ],
+            responsive: true,
+            // columnDefs: [{
+            //     targets: [2], // Define the column indexes you want to hide on load
+            //     visible: false
+            // }],
+            dom: 'Bf<t>lp',
+            colVis: {
+                buttonText: 'Column Visibility',
+                overlayFade: 0,
+                align: 'right'
+            }
+        });
+    </script>
 </body>
 
 </html>
