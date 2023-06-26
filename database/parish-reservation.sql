@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jun 26, 2023 at 05:19 PM
+-- Generation Time: Jun 26, 2023 at 05:20 PM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.0.28
 
@@ -20,6 +20,79 @@ SET time_zone = "+00:00";
 --
 -- Database: `parish-reservation`
 --
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `announcements`
+--
+
+CREATE TABLE `announcements` (
+  `id` int(11) NOT NULL,
+  `title` varchar(255) DEFAULT NULL,
+  `description` longtext DEFAULT NULL,
+  `status` varchar(50) DEFAULT NULL,
+  `end_time` datetime DEFAULT NULL,
+  `file_path` mediumtext DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  `udpated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `announcements`
+--
+
+INSERT INTO `announcements` (`id`, `title`, `description`, `status`, `end_time`, `file_path`, `created_at`, `udpated_at`) VALUES
+(9, 'No Transactions', '<p>Ther will be no transactions on June 28, 2023 (Wednesday).</p>', 'active', '2023-06-08 10:00:00', 'uploads/files/1685857067.png', '2023-06-03 06:52:10', '2023-06-26 14:51:42'),
+(12, 'Sample Post 2', '<p>Sample contents here</p>', 'ended', '2023-06-10 15:12:00', 'uploads/files/1685862765.png', '2023-06-04 07:12:45', '2023-06-26 14:51:49'),
+(13, 'Wedding Events', '<p>Sample kasal ni ryan neil</p>', 'ended', '2023-06-08 17:41:00', NULL, '2023-06-07 09:41:06', '2023-06-26 14:51:55');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `events`
+--
+
+CREATE TABLE `events` (
+  `id` int(11) NOT NULL,
+  `event_name` varchar(200) NOT NULL,
+  `event_desc` longtext DEFAULT NULL,
+  `price` decimal(10,2) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `events`
+--
+
+INSERT INTO `events` (`id`, `event_name`, `event_desc`, `price`, `created_at`, `updated_at`) VALUES
+(5, 'Baptism', 'Sampe', 5000.00, '2023-06-25 13:08:10', '2023-06-25 13:08:10'),
+(6, 'Kasal ni Reno', 'Kasal lang', 10000.00, '2023-06-26 14:53:24', '2023-06-26 14:53:24');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `parish_info`
+--
+
+CREATE TABLE `parish_info` (
+  `id` int(11) NOT NULL,
+  `name` varchar(255) DEFAULT NULL,
+  `description` longtext DEFAULT NULL,
+  `email` varchar(255) DEFAULT NULL,
+  `contact_no` varchar(255) DEFAULT NULL,
+  `address` mediumtext DEFAULT NULL,
+  `logo` varchar(255) NOT NULL,
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `parish_info`
+--
+
+INSERT INTO `parish_info` (`id`, `name`, `description`, `email`, `contact_no`, `address`, `logo`, `updated_at`) VALUES
+(1, 'St. Francis of Assisi Parish Church', '<p>Sample desc</p>', 'asd@asd.com', 'number here', 'address here', 'uploads/profile/parish-logo.jpg', '2023-06-04 07:05:52');
 
 -- --------------------------------------------------------
 
@@ -56,9 +129,191 @@ INSERT INTO `reservations` (`id`, `client_id`, `transaction_id`, `event_id`, `pr
 (1, 2, '123123', 5, 50.00, 'Tristan Sangangbayan', '0902203266', 'sangangbayant@gmail.com', 'harasan', '2023-06-17', '12:00:00', '14:00:00', NULL, NULL, 'pending', 0, '2023-06-15 14:53:44', '2023-06-26 15:00:48'),
 (2, 2, '0626-238015', 5, 50.00, 'asdasd', '639123456789', 'asd@asd.com', 'asdasda', '2023-06-27', '19:19:00', '22:19:00', 'asd', NULL, 'pending', 0, '2023-06-26 10:20:27', '2023-06-26 15:00:50');
 
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `roles`
+--
+
+CREATE TABLE `roles` (
+  `id` int(11) NOT NULL,
+  `role` varchar(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `roles`
+--
+
+INSERT INTO `roles` (`id`, `role`) VALUES
+(1, 'admin'),
+(2, 'staff'),
+(3, 'client');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `services`
+--
+
+CREATE TABLE `services` (
+  `id` int(11) NOT NULL,
+  `service_name` varchar(150) NOT NULL,
+  `service_desc` mediumtext NOT NULL,
+  `price` decimal(10,2) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `services`
+--
+
+INSERT INTO `services` (`id`, `service_name`, `service_desc`, `price`, `created_at`, `updated_at`) VALUES
+(2, 'Batismal Certificate request', 'New request for Batismal certificate', 150.00, '2023-06-07 15:11:38', '2023-06-07 15:11:38'),
+(3, 'Request For Birthcert', 'Requesting for old or new BC', 150.00, '2023-06-26 14:54:40', '2023-06-26 14:54:40');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `staffs`
+--
+
+CREATE TABLE `staffs` (
+  `id` int(11) NOT NULL,
+  `staff_id` varchar(50) DEFAULT NULL,
+  `name` varchar(255) NOT NULL,
+  `phone_number` varchar(100) NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `role` varchar(50) NOT NULL DEFAULT 'staff',
+  `img_path` varchar(255) DEFAULT NULL,
+  `password` varchar(255) NOT NULL,
+  `remember_token` varchar(255) DEFAULT NULL,
+  `remember_token_expiry` varchar(255) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `staffs`
+--
+
+INSERT INTO `staffs` (`id`, `staff_id`, `name`, `phone_number`, `email`, `role`, `img_path`, `password`, `remember_token`, `remember_token_expiry`, `created_at`, `updated_at`) VALUES
+(1, '1234', 'Admin', '639123456789', 'admin@admin.com', 'admin', 'uploads/profile/1685862612.png', '$2y$10$9poNIf5CvNO/4VFnmvo8xuh7Yl2BDVOwVXUyJGXXoPFE6VILBZVTC', 'f270326f1d0ff25b6130dde46ff55402', '1687798404', '2023-05-31 23:31:59', '2023-06-26 14:53:24'),
+(2, '123', 'Staffs', '639123456789', 'staff@staff.com', 'staff', NULL, '$2y$10$si5F3/rvbqleAxVxHsk63OOOAGveIYj5tgRvn1nW2R9KH/6MwncNi', NULL, NULL, '2023-06-01 14:28:25', '2023-06-04 02:58:01');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `status`
+--
+
+CREATE TABLE `status` (
+  `id` int(11) NOT NULL,
+  `status_for` varchar(100) NOT NULL,
+  `status` varchar(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `status`
+--
+
+INSERT INTO `status` (`id`, `status_for`, `status`) VALUES
+(1, 'announcements', 'pending'),
+(2, 'announcements', 'active'),
+(3, 'announcements', 'ended'),
+(4, 'events', 'pending'),
+(5, 'events', 'payment'),
+(6, 'events', 'approval'),
+(7, 'events', 'approved'),
+(8, 'documents', 'pending'),
+(9, 'documents', 'payment'),
+(10, 'documents', 'approval'),
+(11, 'documents', 'approved');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `transactions`
+--
+
+CREATE TABLE `transactions` (
+  `id` int(11) NOT NULL,
+  `client_id` int(11) NOT NULL,
+  `transaction_id` varchar(255) DEFAULT NULL,
+  `service_id` int(11) DEFAULT NULL,
+  `price` decimal(10,2) DEFAULT NULL,
+  `client_name` varchar(100) NOT NULL,
+  `phone_number` varchar(100) NOT NULL,
+  `email` varchar(255) DEFAULT NULL,
+  `address` mediumtext DEFAULT NULL,
+  `trans_date` datetime DEFAULT NULL,
+  `additional_info` longtext DEFAULT NULL,
+  `remarks` varchar(255) DEFAULT NULL,
+  `status` varchar(100) DEFAULT NULL,
+  `cancel_status` int(5) DEFAULT 0,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `transactions`
+--
+
+INSERT INTO `transactions` (`id`, `client_id`, `transaction_id`, `service_id`, `price`, `client_name`, `phone_number`, `email`, `address`, `trans_date`, `additional_info`, `remarks`, `status`, `cancel_status`, `created_at`, `updated_at`) VALUES
+(1, 2, 'qwe123', 2, 50.00, 'Tristan', '09072203266', 'sangangbayant@gmail.com', 'harasan', '2023-06-16 23:24:03', 'asd', 'asd', NULL, 0, '2023-06-15 15:24:47', '2023-06-15 15:24:47'),
+(2, 2, '0626-234004', 2, 150.00, 'asdasdasd', '631234567894', 'asd@asd.com', 'asd', '2023-06-27 00:00:00', 'asd', NULL, 'pending', 0, '2023-06-26 14:16:14', '2023-06-26 14:16:14'),
+(3, 2, '0626-234621', 3, 150.00, 'asdasd', '631234567894', '', 'asdasd', '2023-06-20 00:00:00', 'asdasd', NULL, 'pending', 0, '2023-06-26 14:55:09', '2023-06-26 14:55:09');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `users`
+--
+
+CREATE TABLE `users` (
+  `id` int(11) NOT NULL,
+  `first_name` varchar(255) NOT NULL,
+  `middle_name` varchar(255) DEFAULT NULL,
+  `last_name` varchar(255) NOT NULL,
+  `phone_number` varchar(100) NOT NULL,
+  `email` varchar(255) DEFAULT NULL,
+  `address` varchar(255) DEFAULT NULL,
+  `password` varchar(255) NOT NULL,
+  `role` varchar(50) NOT NULL DEFAULT 'client',
+  `remember_token` varchar(255) DEFAULT NULL,
+  `remember_token_expiry` varchar(255) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `users`
+--
+
+INSERT INTO `users` (`id`, `first_name`, `middle_name`, `last_name`, `phone_number`, `email`, `address`, `password`, `role`, `remember_token`, `remember_token_expiry`, `created_at`, `updated_at`) VALUES
+(2, 'Tristan', 'Martinez', 'Sangangbayan', '639072203266', 'sangangbayant@gmail.com', '046 Harasan, Indang, Cavite', '$2y$10$/0PG7V6TcBDusqlFfVTonemqEone7ij0ugW1bto1JCzAegup0Cybu', 'client', '8ca840e853d9575a0071daf54ce7bdc2', '1687798415', '2023-06-01 15:26:59', '2023-06-26 14:53:35');
+
 --
 -- Indexes for dumped tables
 --
+
+--
+-- Indexes for table `announcements`
+--
+ALTER TABLE `announcements`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `events`
+--
+ALTER TABLE `events`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `parish_info`
+--
+ALTER TABLE `parish_info`
+  ADD PRIMARY KEY (`id`);
 
 --
 -- Indexes for table `reservations`
@@ -67,14 +322,104 @@ ALTER TABLE `reservations`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexes for table `roles`
+--
+ALTER TABLE `roles`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `services`
+--
+ALTER TABLE `services`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `staffs`
+--
+ALTER TABLE `staffs`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `status`
+--
+ALTER TABLE `status`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `transactions`
+--
+ALTER TABLE `transactions`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `users`
+--
+ALTER TABLE `users`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- AUTO_INCREMENT for dumped tables
 --
+
+--
+-- AUTO_INCREMENT for table `announcements`
+--
+ALTER TABLE `announcements`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+
+--
+-- AUTO_INCREMENT for table `events`
+--
+ALTER TABLE `events`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
+--
+-- AUTO_INCREMENT for table `parish_info`
+--
+ALTER TABLE `parish_info`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `reservations`
 --
 ALTER TABLE `reservations`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT for table `roles`
+--
+ALTER TABLE `roles`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
+--
+-- AUTO_INCREMENT for table `services`
+--
+ALTER TABLE `services`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT for table `staffs`
+--
+ALTER TABLE `staffs`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
+-- AUTO_INCREMENT for table `status`
+--
+ALTER TABLE `status`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+
+--
+-- AUTO_INCREMENT for table `transactions`
+--
+ALTER TABLE `transactions`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT for table `users`
+--
+ALTER TABLE `users`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
