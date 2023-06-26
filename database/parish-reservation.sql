@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.0
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jun 26, 2023 at 01:41 AM
--- Server version: 10.4.28-MariaDB
--- PHP Version: 8.0.28
+-- Generation Time: Jun 26, 2023 at 01:12 PM
+-- Server version: 10.4.27-MariaDB
+-- PHP Version: 8.2.0
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -67,8 +67,8 @@ CREATE TABLE `events` (
 --
 
 INSERT INTO `events` (`id`, `event_name`, `event_desc`, `price`, `created_at`, `updated_at`) VALUES
-(2, 'Wedding', 'asdasd', 50.00, '2023-06-04 02:27:12', '2023-06-07 15:08:53'),
-(5, 'Baptism', 'Sampe', 5000.00, '2023-06-25 13:08:10', '2023-06-25 13:08:10');
+(2, 'Wedding', 'asdasd', '50.00', '2023-06-04 02:27:12', '2023-06-07 15:08:53'),
+(5, 'Baptism', 'Sampe', '5000.00', '2023-06-25 13:08:10', '2023-06-25 13:08:10');
 
 -- --------------------------------------------------------
 
@@ -116,6 +116,7 @@ CREATE TABLE `reservations` (
   `additional_info` varchar(255) DEFAULT NULL,
   `remarks` varchar(200) DEFAULT NULL,
   `status` varchar(50) DEFAULT 'pending',
+  `cancel_status` int(5) DEFAULT 0,
   `created_at` timestamp NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -124,8 +125,9 @@ CREATE TABLE `reservations` (
 -- Dumping data for table `reservations`
 --
 
-INSERT INTO `reservations` (`id`, `client_id`, `transaction_id`, `event_id`, `price`, `client_name`, `phone_number`, `email`, `address`, `event_date`, `start_time`, `end_time`, `additional_info`, `remarks`, `status`, `created_at`, `updated_at`) VALUES
-(1, 2, '123123', 2, 50.00, 'Tristan Sangangbayan', '0902203266', 'sangangbayant@gmail.com', 'harasan', '2023-06-17', '12:00:00', '14:00:00', NULL, NULL, 'pending', '2023-06-15 14:53:44', '2023-06-25 14:57:52');
+INSERT INTO `reservations` (`id`, `client_id`, `transaction_id`, `event_id`, `price`, `client_name`, `phone_number`, `email`, `address`, `event_date`, `start_time`, `end_time`, `additional_info`, `remarks`, `status`, `cancel_status`, `created_at`, `updated_at`) VALUES
+(1, 2, '123123', 2, '50.00', 'Tristan Sangangbayan', '0902203266', 'sangangbayant@gmail.com', 'harasan', '2023-06-17', '12:00:00', '14:00:00', NULL, NULL, 'pending', 0, '2023-06-15 14:53:44', '2023-06-25 14:57:52'),
+(2, 2, '0626-238015', 2, '50.00', 'asdasd', '639123456789', 'asd@asd.com', 'asdasda', '2023-06-27', '19:19:00', '22:19:00', 'asd', NULL, 'pending', 0, '2023-06-26 10:20:27', '2023-06-26 10:21:15');
 
 -- --------------------------------------------------------
 
@@ -167,7 +169,7 @@ CREATE TABLE `services` (
 --
 
 INSERT INTO `services` (`id`, `service_name`, `service_desc`, `price`, `created_at`, `updated_at`) VALUES
-(2, 'Batismal Certificate request', 'New request for Batismal certificate', 150.00, '2023-06-07 15:11:38', '2023-06-07 15:11:38');
+(2, 'Batismal Certificate request', 'New request for Batismal certificate', '150.00', '2023-06-07 15:11:38', '2023-06-07 15:11:38');
 
 -- --------------------------------------------------------
 
@@ -256,7 +258,7 @@ CREATE TABLE `transactions` (
 --
 
 INSERT INTO `transactions` (`id`, `client_id`, `transaction_id`, `service_id`, `price`, `client_name`, `phone_number`, `email`, `address`, `trans_date`, `additional_info`, `remarks`, `status`, `created_at`, `updated_at`) VALUES
-(1, 2, 'qwe123', 2, 50.00, 'Tristan', '09072203266', 'sangangbayant@gmail.com', 'harasan', '2023-06-16 23:24:03', 'asd', 'asd', NULL, '2023-06-15 15:24:47', '2023-06-15 15:24:47');
+(1, 2, 'qwe123', 2, '50.00', 'Tristan', '09072203266', 'sangangbayant@gmail.com', 'harasan', '2023-06-16 23:24:03', 'asd', 'asd', NULL, '2023-06-15 15:24:47', '2023-06-15 15:24:47');
 
 -- --------------------------------------------------------
 
@@ -285,7 +287,7 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `first_name`, `middle_name`, `last_name`, `phone_number`, `email`, `address`, `password`, `role`, `remember_token`, `remember_token_expiry`, `created_at`, `updated_at`) VALUES
-(2, 'Tristan', 'Martinez', 'Sangangbayan', '639072203266', 'sangangbayant@gmail.com', '046 Harasan, Indang, Cavite', '$2y$10$/0PG7V6TcBDusqlFfVTonemqEone7ij0ugW1bto1JCzAegup0Cybu', 'client', '6c1f7ab96d74164753d109b47c11ae08', '1687743348', '2023-06-01 15:26:59', '2023-06-25 23:35:48');
+(2, 'Tristan', 'Martinez', 'Sangangbayan', '639072203266', 'sangangbayant@gmail.com', '046 Harasan, Indang, Cavite', '$2y$10$/0PG7V6TcBDusqlFfVTonemqEone7ij0ugW1bto1JCzAegup0Cybu', 'client', '198ce5f856380520d424923508762f83', '1687762535', '2023-06-01 15:26:59', '2023-06-26 04:55:35');
 
 --
 -- Indexes for dumped tables
@@ -377,7 +379,7 @@ ALTER TABLE `parish_info`
 -- AUTO_INCREMENT for table `reservations`
 --
 ALTER TABLE `reservations`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `roles`

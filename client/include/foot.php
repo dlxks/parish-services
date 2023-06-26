@@ -30,7 +30,7 @@
             responsive: true,
             dom: 'lf<t>p',
         });
-        
+
         $('#transactionTable2').DataTable({ // ID From dataTable 
             responsive: true,
             dom: 'lf<t>p',
@@ -64,5 +64,5 @@
     // Set Alert Timeout
     setTimeout(function() {
         $('.alert').alert('close');
-    }, 7200);
+    }, 10000);
 </script>

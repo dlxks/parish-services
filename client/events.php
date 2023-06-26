@@ -48,7 +48,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                         <!-- Find -->
                         <div class="col-md-4">
                             <div class="mb-3">
-                                <h6 class="text-info">Choose Your Event</h6>
+                                <h6 class="text-info">Choose Your Event <span class="text-danger">*</span></h6>
                                 <div class="form-group input-group">
                                     <span class="input-group-text"> <i class="bi bi-list-task"></i> </span>
                                     <select name="selectedEvent" class="form-select" id="selectedEvent" required>
@@ -65,6 +65,9 @@ $fetch = mysqli_fetch_assoc($stmt);
                                         ?>
                                     </select>
                                 </div>
+                                <small>
+                                    <i><span class="text-danger">All fields are disabled unless an event is selected.</span></i>
+                                </small>
                             </div>
                             <div class="mb-3">
                                 <label for="eventPrice" class="form-label">Estimated Rate</label>
@@ -90,30 +93,32 @@ $fetch = mysqli_fetch_assoc($stmt);
                                 <div class="mb-3">
                                     <div class="row">
                                         <div class="col-md-4">
-                                            <label for="eventDate" class="form-label">Desired Schedule Date</label>
+                                            <label for="eventDate" class="form-label">Desired Schedule Date <span class="text-danger">*</span></label>
                                             <div class="form-group input-group">
                                                 <span class="input-group-text"> <i class="bi bi-calendar"></i> </span>
                                                 <input type="date" name="eventDate" id="eventDate" class="form-control" required disabled>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
-                                            <label for="eventStartTime" class="form-label">Start Time</label>
-                                            <span id="errMessage"></span>
+                                            <label for="eventStartTime" class="form-label">Start Time <span class="text-danger">*</span></label>
                                             <div class="form-group input-group">
                                                 <span class="input-group-text"> <i class="bi bi-clock"></i> </span>
                                                 <input type="time" name="eventStartTime" id="eventStartTime" class="form-control" required disabled>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
-                                            <label for="eventEndTime" class="form-label">End Time</label>
+                                            <label for="eventEndTime" class="form-label">End Time <span class="text-danger">*</span></label>
                                             <div class="form-group input-group">
                                                 <span class="input-group-text"> <i class="bi bi-clock"></i> </span>
                                                 <input type="time" name="eventEndTime" id="eventEndTime" class="form-control" required disabled>
                                             </div>
                                         </div>
                                     </div>
+                                    <div class="row">
+                                        <small><span id="errMessage" class="text-danger"></span></small>
+                                    </div>
                                 </div>
-                                <div class=" mb-3">
+                                <div class="mb-3">
                                     <label for="eventInformation" class="form-label">Additional Information</label>
                                     <div class="form-group input-group">
                                         <span class="input-group-text"> <i class="bi bi-info"></i> </span>
@@ -127,7 +132,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                                 <div class="row">
                                     <div class="col-md-12 mb-3">
 
-                                        <label class="form-label" for="clientName">Full Name</label>
+                                        <label class="form-label" for="clientName">Full Name <span class="text-danger">*</span> <small class="text-secondary"><i>(First Name Middle Initial, Last Name)</i></small></label>
                                         <div class="form-group input-group">
                                             <span class="input-group-text"> <i class="bi bi-person"></i> </span>
                                             <input type="text" id="clientName" name="clientName" class="form-control" value="<?php if (isset($_POST['clientName'])) echo $_POST['clientName']; ?>" placeholder="Client Full Name" required disabled />
@@ -148,7 +153,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                                     </div>
                                     <div class="col-md-6 mb-3">
 
-                                        <label class="form-label" for="phonenumber">Phone Number</label>
+                                        <label class="form-label" for="phonenumber">Phone Number <span class="text-danger">*</span></label>
                                         <div class="form-group input-group">
                                             <span class="input-group-text"> <i class="bi bi-telephone"></i> </span>
                                             <input type="tel" id="clientPhone" name="clientPhone" placeholder="639123456789" pattern="[6]{1}[3]{1}[0-9]{10}" class="form-control" value="<?php if (isset($_POST['clientPhone'])) echo $_POST['clientPhone']; ?>" required disabled />
@@ -157,19 +162,31 @@ $fetch = mysqli_fetch_assoc($stmt);
                                     </div>
                                 </div>
 
-                                <div class="row">
-                                    <label class="form-label" for="clientAddress">Full Address</label>
+                                <div class="row mb-3">
+                                    <label class="form-label" for="clientAddress">Full Address <span class="text-danger">*</span></label>
                                     <div class="form-group input-group">
                                         <span class="input-group-text"> <i class="bi bi-geo-alt"></i> </span>
                                         <textarea id="address" name="clientAddress" placeholder="Client's Current Address" class="form-control" value="<?php if (isset($_POST['clientAddress'])) echo $_POST['clientAddress']; ?>" required disabled></textarea>
                                     </div>
                                 </div>
+
+                                <div class="row">
+                                    <small>
+                                        <i><span class="text-danger">&#40; &#42; &#41; = Required fields.</span></i>
+                                    </small>
+                                </div>
                             </div>
 
                             <div class="mt-4 pt-2">
-                                <input type="reset" value="Clear Form" class="btn btn-danger" id="resetBtn" disabled>
-                                <input class="btn btn-success" type="submit" value="Make Reservation" name="reserveBtn" id="reserveBtn" disabled />
-
+                                <div class="row d-flex flex-md-row-reverse gy-2">
+                                    <div class="col-md-8 d-flex justify-content-end">
+                                        <input type="reset" value="Clear Form" class="btn btn-warning me-1" id="resetBtn" disabled>
+                                        <input class="btn btn-success" type="submit" value="Make Reservation" name="reserveBtn" id="reserveBtn" disabled />
+                                    </div>
+                                    <div class="col-md-4 d-flex justify-content-end justify-content-md-start">
+                                        <a href="transactions.php" class="btn btn-danger"><i class="bi bi-caret-left"></i> Back to Transactions</a>
+                                    </div>
+                                </div>
                             </div>
 
                         </div>
