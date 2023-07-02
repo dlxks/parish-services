@@ -39,99 +39,198 @@ $fetch = mysqli_fetch_assoc($stmt);
         <!-- Alert Banner -->
         <?php include("include/alert_banner.php"); ?>
 
-        <div>
-            <div class="p-3 my-3 container table-responsive shadow">
-                <div class="p-3 d-flex justify-content-end">
-                    <button type="button" class="btn btn-success rounded-pill" data-bs-toggle="modal" data-bs-target="#addService">
-                        Add Service
-                    </button>
+        <div class="row">
+            <div class="col-lg-6 py-4">
+                <div class="py-2 w-100 bg-secondary rounded-top">
+                    <h4 class="text-center text-white fw-light">Pending Reservations</h4>
                 </div>
-
-                <table class="table table-striped my-3" id="pendingTransactionTable">
-                    <thead>
-                        <tr>
-                            <th class="text-center">Transaction ID</th>
-                            <th>Event</th>
-                            <th>Client Name</th>
-                            <th>Client Name</th>
-                            <th class="text-center">Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <?php
-                        $stmt = "SELECT rs.*, ev.event_name FROM reservations AS rs
+                <div class="p-3 table-responsive shadow">
+                    <table class="table table-striped my-3" id="pendingReservationsTable">
+                        <thead>
+                            <tr>
+                                <th class="text-center">Transaction ID</th>
+                                <th>Event</th>
+                                <th>Client Name</th>
+                                <th>To Pay</th>
+                                <th>Contact Number</th>
+                                <th>Email</th>
+                                <th>Address</th>
+                                <th>Event Date</th>
+                                <th>Status</th>
+                                <th class="text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php
+                            $stmt = "SELECT rs.*, ev.event_name FROM reservations AS rs
                             LEFT JOIN events AS ev 
                                 ON rs.event_id = ev.id
+                            WHERE status = 'pending'
                         ";
-                        $result = mysqli_query($conn, $stmt);
+                            $result = mysqli_query($conn, $stmt);
 
-                        // Display the records 
-                        while ($row = mysqli_fetch_assoc($result)) {
-                            $id = $row['id'];
-                        ?>
+                            // Display the records 
+                            while ($row = mysqli_fetch_assoc($result)) {
+                                $id = $row['id'];
+                            ?>
+                                <tr>
+                                    <td><?= $row['transaction_id']; ?></td>
+                                    <td><?= $row['event_name']; ?></td>
+                                    <td><?= $row['client_name']; ?></td>
+                                    <td><?= $row['price']; ?></td>
+                                    <td><?= $row['phone_number']; ?></td>
+                                    <td><?= $row['email']; ?></td>
+                                    <td><?= $row['address']; ?></td>
+                                    <td><?= $row['event_date']; ?></td>
+                                    <td><span class="badge bg-warning fw-light text-dark text-uppercase"><?= $row['status']; ?></span></td>
+                                    <td>
+                                        <a href="reservation.php?reservation_id=<?= $row['id']; ?>" class="btn btn-success btn-sm"><i class="bi bi-eye-fill"></i></a>
+                                    </td>
+                                </tr>
+                            <?php
+                            }
+                            ?>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="col-lg-6 py-4">
+                <div class="py-2 w-100 bg-secondary rounded-top">
+                    <h4 class="text-center text-white fw-light">Pending Services</h4>
+                </div>
+                <div class="p-3 my-3 table-responsive shadow">
+                    <table class="table table-striped my-3" id="pendingTransactionsTable">
+                        <thead>
                             <tr>
-                                <td><?= $row['transaction_id']; ?></td>
-                                <td><?= $row['event_name']; ?></td>
-                                <td><?= $row['client_name']; ?></td>
-                                <td><?= $row['price']; ?></td>
-                                <td>
-                                    <button type="button" class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#editService<?= $id; ?>"><i class="bi bi-eye-fill"></i></button>
-                                    <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#removeService<?= $id; ?>"><i class="bi bi-trash3-fill"></i></button>
-                                    <?php include('modals/modify_service_modal.php'); ?>
-                                </td>
+                                <th class="text-center">Transaction ID</th>
+                                <th>Service</th>
+                                <th>Client Name</th>
+                                <th>To Pay</th>
+                                <th>Contact Number</th>
+                                <th>Email</th>
+                                <th>Address</th>
+                                <th>Transaction Date</th>
+                                <th>Status</th>
+                                <th class="text-center">Action</th>
                             </tr>
-                        <?php
-                        }
-                        ?>
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                            <?php
+                            $stmt = "SELECT tr.*, sr.service_name FROM transactions AS tr
+                            LEFT JOIN services AS sr 
+                                ON tr.service_id = sr.id
+                            WHERE status = 'pending'
+                        ";
+                            $result = mysqli_query($conn, $stmt);
+
+                            // Display the records 
+                            while ($row = mysqli_fetch_assoc($result)) {
+                                $id = $row['id'];
+                            ?>
+                                <tr>
+                                    <td><?= $row['transaction_id']; ?></td>
+                                    <td><?= $row['service_name']; ?></td>
+                                    <td><?= $row['client_name']; ?></td>
+                                    <td><?= $row['price']; ?></td>
+                                    <td><?= $row['phone_number']; ?></td>
+                                    <td><?= $row['email']; ?></td>
+                                    <td><?= $row['address']; ?></td>
+                                    <td><?= $row['trans_date']; ?></td>
+                                    <td><span class="badge bg-warning fw-light text-dark text-uppercase"><?= $row['status']; ?></span></td>
+                                    <td>
+                                        <a href="transaction.php?transaction_id=<?= $row['id']; ?>" class="btn btn-success btn-sm"><i class="bi bi-eye-fill"></i></a>
+                                    </td>
+                                </tr>
+                            <?php
+                            }
+                            ?>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
-    </div>
 
-    <!-- JS Imports -->
-    <?php include('modals/add_service_modal.php'); ?>
-    <?php include('include/foot.php'); ?>
+        <!-- JS Imports -->
+        <?php include('modals/add_service_modal.php'); ?>
+        <?php include('include/foot.php'); ?>
 
-    <script>
-        $('#pendingTransactionTable').DataTable({ // ID From dataTable 
-            buttons: [
-                'colvis',
-                {
-                    extend: 'excelHtml5',
-                    titleAttr: 'Excel',
-                    exportOptions: {
-                        columns: ':visible'
-                    }
-                },
-                {
-                    extend: 'csvHtml5',
-                    titleAttr: 'CSV',
-                    exportOptions: {
-                        columns: ':visible'
-                    }
-                },
-                {
-                    extend: 'pdfHtml5',
-                    titleAttr: 'PDF',
-                    exportOptions: {
-                        columns: ':visible'
-                    }
-                },
-            ],
-            responsive: true,
-            // columnDefs: [{
-            //     targets: [2], // Define the column indexes you want to hide on load
-            //     visible: false
-            // }],
-            dom: 'Bf<t>lp',
-            colVis: {
-                buttonText: 'Column Visibility',
-                overlayFade: 0,
-                align: 'right'
-            }
-        });
-    </script>
+        <script>
+            $('#pendingReservationsTable').DataTable({ // ID From dataTable 
+                buttons: [
+                    'colvis',
+                    {
+                        extend: 'excelHtml5',
+                        titleAttr: 'Excel',
+                        exportOptions: {
+                            columns: ':visible'
+                        }
+                    },
+                    {
+                        extend: 'csvHtml5',
+                        titleAttr: 'CSV',
+                        exportOptions: {
+                            columns: ':visible'
+                        }
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        titleAttr: 'PDF',
+                        exportOptions: {
+                            columns: ':visible'
+                        }
+                    },
+                ],
+                responsive: true,
+                columnDefs: [{
+                    targets: [4, 5, 6, 7], // Define the column indexes you want to hide on load
+                    visible: false
+                }],
+                dom: 'Bf<t>lp',
+                colVis: {
+                    buttonText: 'Column Visibility',
+                    overlayFade: 0,
+                    align: 'right'
+                }
+            });
+
+            $('#pendingTransactionsTable').DataTable({ // ID From dataTable 
+                buttons: [
+                    'colvis',
+                    {
+                        extend: 'excelHtml5',
+                        titleAttr: 'Excel',
+                        exportOptions: {
+                            columns: ':visible'
+                        }
+                    },
+                    {
+                        extend: 'csvHtml5',
+                        titleAttr: 'CSV',
+                        exportOptions: {
+                            columns: ':visible'
+                        }
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        titleAttr: 'PDF',
+                        exportOptions: {
+                            columns: ':visible'
+                        }
+                    },
+                ],
+                responsive: true,
+                columnDefs: [{
+                    targets: [4, 5, 6, 7], // Define the column indexes you want to hide on load
+                    visible: false
+                }],
+                dom: 'Bf<t>lp',
+                colVis: {
+                    buttonText: 'Column Visibility',
+                    overlayFade: 0,
+                    align: 'right'
+                }
+            });
+        </script>
 </body>
 
 </html>

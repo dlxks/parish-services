@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jun 26, 2023 at 05:20 PM
+-- Generation Time: Jul 02, 2023 at 06:37 PM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.0.28
 
@@ -43,9 +43,7 @@ CREATE TABLE `announcements` (
 --
 
 INSERT INTO `announcements` (`id`, `title`, `description`, `status`, `end_time`, `file_path`, `created_at`, `udpated_at`) VALUES
-(9, 'No Transactions', '<p>Ther will be no transactions on June 28, 2023 (Wednesday).</p>', 'active', '2023-06-08 10:00:00', 'uploads/files/1685857067.png', '2023-06-03 06:52:10', '2023-06-26 14:51:42'),
-(12, 'Sample Post 2', '<p>Sample contents here</p>', 'ended', '2023-06-10 15:12:00', 'uploads/files/1685862765.png', '2023-06-04 07:12:45', '2023-06-26 14:51:49'),
-(13, 'Wedding Events', '<p>Sample kasal ni ryan neil</p>', 'ended', '2023-06-08 17:41:00', NULL, '2023-06-07 09:41:06', '2023-06-26 14:51:55');
+(9, 'No Transactions', '<p>Ther will be no transactions on June 28, 2023 (Wednesday).</p>', 'active', '2023-06-08 10:00:00', 'uploads/files/1685857067.png', '2023-06-03 06:52:10', '2023-06-26 14:51:42');
 
 -- --------------------------------------------------------
 
@@ -113,8 +111,9 @@ CREATE TABLE `reservations` (
   `event_date` date DEFAULT NULL,
   `start_time` time DEFAULT NULL,
   `end_time` time DEFAULT NULL,
+  `trans_date` date DEFAULT NULL,
   `additional_info` varchar(255) DEFAULT NULL,
-  `remarks` varchar(200) DEFAULT NULL,
+  `remarks` longtext DEFAULT NULL,
   `status` varchar(50) DEFAULT 'pending',
   `cancel_status` int(5) DEFAULT 0,
   `created_at` timestamp NULL DEFAULT current_timestamp(),
@@ -125,9 +124,9 @@ CREATE TABLE `reservations` (
 -- Dumping data for table `reservations`
 --
 
-INSERT INTO `reservations` (`id`, `client_id`, `transaction_id`, `event_id`, `price`, `client_name`, `phone_number`, `email`, `address`, `event_date`, `start_time`, `end_time`, `additional_info`, `remarks`, `status`, `cancel_status`, `created_at`, `updated_at`) VALUES
-(1, 2, '123123', 5, 50.00, 'Tristan Sangangbayan', '0902203266', 'sangangbayant@gmail.com', 'harasan', '2023-06-17', '12:00:00', '14:00:00', NULL, NULL, 'pending', 0, '2023-06-15 14:53:44', '2023-06-26 15:00:48'),
-(2, 2, '0626-238015', 5, 50.00, 'asdasd', '639123456789', 'asd@asd.com', 'asdasda', '2023-06-27', '19:19:00', '22:19:00', 'asd', NULL, 'pending', 0, '2023-06-26 10:20:27', '2023-06-26 15:00:50');
+INSERT INTO `reservations` (`id`, `client_id`, `transaction_id`, `event_id`, `price`, `client_name`, `phone_number`, `email`, `address`, `event_date`, `start_time`, `end_time`, `trans_date`, `additional_info`, `remarks`, `status`, `cancel_status`, `created_at`, `updated_at`) VALUES
+(1, 2, '123123', 5, 50.00, 'Tristan Sangangbayan', '0902203266', 'sangangbayant@gmail.com', 'harasan', '2023-06-17', '12:00:00', '14:00:00', '2023-07-11', '', '<p>Please visit the Parish on or before <strong>July 11, 2023</strong> and pay the exact amount of <strong>Php 50.00</strong>.</p><h4><strong>Please present the following requirements for verification', 'cancelled', 0, '2023-06-15 14:53:44', '2023-07-02 16:33:01'),
+(2, 2, '0626-238015', 5, 50.00, 'asdasd', '639123456789', 'asd@asd.com', 'asdasda', '2023-06-27', '19:19:00', '22:19:00', '2023-07-03', 'asd', '<p>Please visit the Parish on or before <strong>January 01, 1970</strong> and pay the exact amount of <strong>Php 50.00</strong>.</p><h4><strong>Please present the following requirements for verificat', 'pending', 0, '2023-06-26 10:20:27', '2023-07-02 16:32:55');
 
 -- --------------------------------------------------------
 
@@ -198,7 +197,7 @@ CREATE TABLE `staffs` (
 --
 
 INSERT INTO `staffs` (`id`, `staff_id`, `name`, `phone_number`, `email`, `role`, `img_path`, `password`, `remember_token`, `remember_token_expiry`, `created_at`, `updated_at`) VALUES
-(1, '1234', 'Admin', '639123456789', 'admin@admin.com', 'admin', 'uploads/profile/1685862612.png', '$2y$10$9poNIf5CvNO/4VFnmvo8xuh7Yl2BDVOwVXUyJGXXoPFE6VILBZVTC', 'f270326f1d0ff25b6130dde46ff55402', '1687798404', '2023-05-31 23:31:59', '2023-06-26 14:53:24'),
+(1, '1234', 'Admin', '639123456789', 'admin@admin.com', 'admin', 'uploads/profile/1685862612.png', '$2y$10$9poNIf5CvNO/4VFnmvo8xuh7Yl2BDVOwVXUyJGXXoPFE6VILBZVTC', '9e0094a53fc8cd2a6ff97c84f174df71', '1688314796', '2023-05-31 23:31:59', '2023-07-02 14:19:56'),
 (2, '123', 'Staffs', '639123456789', 'staff@staff.com', 'staff', NULL, '$2y$10$si5F3/rvbqleAxVxHsk63OOOAGveIYj5tgRvn1nW2R9KH/6MwncNi', NULL, NULL, '2023-06-01 14:28:25', '2023-06-04 02:58:01');
 
 -- --------------------------------------------------------
@@ -222,13 +221,13 @@ INSERT INTO `status` (`id`, `status_for`, `status`) VALUES
 (2, 'announcements', 'active'),
 (3, 'announcements', 'ended'),
 (4, 'events', 'pending'),
-(5, 'events', 'payment'),
-(6, 'events', 'approval'),
-(7, 'events', 'approved'),
-(8, 'documents', 'pending'),
-(9, 'documents', 'payment'),
-(10, 'documents', 'approval'),
-(11, 'documents', 'approved');
+(5, 'events', 'approved'),
+(6, 'events', 'verified'),
+(7, 'events', 'done'),
+(8, 'transactions', 'pending'),
+(9, 'transactions', 'approved'),
+(10, 'transactions', 'verified'),
+(11, 'transactions', 'done');
 
 -- --------------------------------------------------------
 
@@ -248,7 +247,7 @@ CREATE TABLE `transactions` (
   `address` mediumtext DEFAULT NULL,
   `trans_date` datetime DEFAULT NULL,
   `additional_info` longtext DEFAULT NULL,
-  `remarks` varchar(255) DEFAULT NULL,
+  `remarks` longtext DEFAULT NULL,
   `status` varchar(100) DEFAULT NULL,
   `cancel_status` int(5) DEFAULT 0,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
@@ -260,8 +259,8 @@ CREATE TABLE `transactions` (
 --
 
 INSERT INTO `transactions` (`id`, `client_id`, `transaction_id`, `service_id`, `price`, `client_name`, `phone_number`, `email`, `address`, `trans_date`, `additional_info`, `remarks`, `status`, `cancel_status`, `created_at`, `updated_at`) VALUES
-(1, 2, 'qwe123', 2, 50.00, 'Tristan', '09072203266', 'sangangbayant@gmail.com', 'harasan', '2023-06-16 23:24:03', 'asd', 'asd', NULL, 0, '2023-06-15 15:24:47', '2023-06-15 15:24:47'),
-(2, 2, '0626-234004', 2, 150.00, 'asdasdasd', '631234567894', 'asd@asd.com', 'asd', '2023-06-27 00:00:00', 'asd', NULL, 'pending', 0, '2023-06-26 14:16:14', '2023-06-26 14:16:14'),
+(1, 2, 'qwe123', 2, 50.00, 'Tristan', '09072203266', 'sangangbayant@gmail.com', 'harasan', '2023-06-16 23:24:03', 'asd', 'asd', 'pending', 1, '2023-06-15 15:24:47', '2023-07-02 08:03:35'),
+(2, 2, '0626-234004', 2, 150.00, 'asdasdasd', '631234567894', 'asd@asd.com', 'asd', '2023-06-27 00:00:00', 'asd', '<p>Please visit the Parish on or before <strong>June 27, 2023</strong> and pay the exact amount of <strong>Php 150.00</strong>.</p><h4><strong>Please present the following requirements for verification:</strong></h4><p><i>Enter all requirements here in li', 'verified', 0, '2023-06-26 14:16:14', '2023-07-02 07:59:34'),
 (3, 2, '0626-234621', 3, 150.00, 'asdasd', '631234567894', '', 'asdasd', '2023-06-20 00:00:00', 'asdasd', NULL, 'pending', 0, '2023-06-26 14:55:09', '2023-06-26 14:55:09');
 
 -- --------------------------------------------------------
@@ -291,7 +290,7 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `first_name`, `middle_name`, `last_name`, `phone_number`, `email`, `address`, `password`, `role`, `remember_token`, `remember_token_expiry`, `created_at`, `updated_at`) VALUES
-(2, 'Tristan', 'Martinez', 'Sangangbayan', '639072203266', 'sangangbayant@gmail.com', '046 Harasan, Indang, Cavite', '$2y$10$/0PG7V6TcBDusqlFfVTonemqEone7ij0ugW1bto1JCzAegup0Cybu', 'client', '8ca840e853d9575a0071daf54ce7bdc2', '1687798415', '2023-06-01 15:26:59', '2023-06-26 14:53:35');
+(2, 'Tristan', 'Martinez', 'Sangangbayan', '639072203266', 'sangangbayant@gmail.com', '046 Harasan, Indang, Cavite', '$2y$10$/0PG7V6TcBDusqlFfVTonemqEone7ij0ugW1bto1JCzAegup0Cybu', 'client', '1a84d8845a330ffb70f66c2df6535fb0', '1688291652', '2023-06-01 15:26:59', '2023-07-02 07:54:12');
 
 --
 -- Indexes for dumped tables

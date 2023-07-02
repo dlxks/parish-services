@@ -88,7 +88,12 @@ $fetch = mysqli_fetch_assoc($stmt);
                                         </thead>
                                         <tbody id="eventsSearchResults">
                                             <?php
-                                            $event_stmt = "SELECT ev.id AS ev_id, ev.event_name AS event_name, ev.price AS event_rates, rs.* FROM reservations AS rs LEFT JOIN events AS ev ON rs.event_id = ev.id WHERE client_id = '$id'";
+                                            $event_stmt = "SELECT ev.id AS ev_id, ev.event_name AS event_name, ev.price AS event_rates, rs.* 
+                                            FROM reservations AS rs 
+                                                LEFT JOIN events AS ev 
+                                                ON rs.event_id = ev.id 
+                                                WHERE client_id = '$id'
+                                                ORDER BY status";
                                             $event_res = mysqli_query($conn, $event_stmt);
 
                                             // Display the records 
@@ -100,9 +105,42 @@ $fetch = mysqli_fetch_assoc($stmt);
                                                     <td><?= $event_row['event_name']; ?></td>
                                                     <td><?= $event_row['price']; ?></td>
                                                     <td><?= $event_row['event_date']; ?></td>
-                                                    <td><?= $event_row['status']; ?></td>
                                                     <td>
-                                                        <button type="button" class="btn btn-sm btn-success rounded-pill" data-bs-toggle="modal" data-bs-target="#editEvent<?= $event_id; ?>"><i class="bi bi-eye-fill"></i> View</button>
+                                                        <?php
+                                                        // Pending
+                                                        if ($event_row['status'] === "pending") {
+                                                        ?>
+                                                            <span class="badge rounded-pill bg-warning fw-light text-uppercase"><?= $event_row['status']; ?></span>
+                                                        <?php
+                                                        }
+                                                        // Approved
+                                                        if ($event_row['status'] === "approved") {
+                                                        ?>
+                                                            <span class="badge rounded-pill bg-primary fw-light text-uppercase"><?= $event_row['status']; ?></span>
+                                                        <?php
+                                                        }
+                                                        // Verified
+                                                        if ($event_row['status'] === "verified") {
+                                                        ?>
+                                                            <span class="badge rounded-pill bg-success fw-light text-uppercase"><?= $event_row['status']; ?></span>
+                                                        <?php
+                                                        }
+                                                        // Cancel request
+                                                        if ($event_row['cancel_status'] === 1) {
+                                                        ?>
+                                                            <span class="badge rounded-pill bg-danger fw-light text-uppercase">Cancel Request</span>
+                                                        <?php
+                                                        }
+                                                        // Cancelled
+                                                        if ($event_row['status'] === "cancelled") {
+                                                        ?>
+                                                            <span class="badge rounded-pill bg-danger fw-light text-uppercase"><?= $event_row['status']; ?></span>
+                                                        <?php
+                                                        }
+                                                        ?>
+                                                    </td>
+                                                    <td>
+                                                        <a href="reservation.php?reservation_id=<?= $event_row['id']; ?>" class="btn btn-success btn-sm rounded-pill"><i class="bi bi-eye-fill"></i>View</a>
                                                     </td>
                                                 </tr>
                                             <?php
@@ -134,7 +172,12 @@ $fetch = mysqli_fetch_assoc($stmt);
                                         </thead>
                                         <tbody id="servicesSearchResults">
                                             <?php
-                                            $service_stmt = "SELECT se.id AS se_id, se.service_name AS service_name, se.price AS service_rate, tr.* FROM transactions AS tr INNER JOIN services AS se ON tr.service_id = se.id WHERE client_id ='$id'";
+                                            $service_stmt = "SELECT se.id AS se_id, se.service_name AS service_name, se.price AS service_rate, tr.* 
+                                                FROM transactions AS tr
+                                                    INNER JOIN services AS se 
+                                                    ON tr.service_id = se.id 
+                                                    WHERE client_id ='$id'
+                                                    ORDER BY status";
                                             $service_res = mysqli_query($conn, $service_stmt);
 
                                             // Display the records 
@@ -146,9 +189,42 @@ $fetch = mysqli_fetch_assoc($stmt);
                                                     <td><?= $service_row['service_name']; ?></td>
                                                     <td><?= $service_row['price']; ?></td>
                                                     <td><?= $service_row['trans_date']; ?></td>
-                                                    <td><?= $service_row['status']; ?></td>
                                                     <td>
-                                                        <button type="button" class="btn btn-sm btn-success rounded-pill" data-bs-toggle="modal" data-bs-target="#editEvent<?= $service_id; ?>"><i class="bi bi-eye-fill"></i> View</button>
+                                                        <?php
+                                                        // Pending
+                                                        if ($service_row['status'] === "pending") {
+                                                        ?>
+                                                            <span class="badge rounded-pill bg-warning fw-light text-uppercase"><?= $service_row['status']; ?></span>
+                                                        <?php
+                                                        }
+                                                        // Approved
+                                                        if ($service_row['status'] === "approved") {
+                                                        ?>
+                                                            <span class="badge rounded-pill bg-primary fw-light text-uppercase"><?= $service_row['status']; ?></span>
+                                                        <?php
+                                                        }
+                                                        // Verified
+                                                        if ($service_row['status'] === "verified") {
+                                                        ?>
+                                                            <span class="badge rounded-pill bg-success fw-light text-uppercase"><?= $service_row['status']; ?></span>
+                                                        <?php
+                                                        }
+                                                        // Cancel request
+                                                        if ($service_row['cancel_status'] === 1) {
+                                                        ?>
+                                                            <span class="badge rounded-pill bg-danger fw-light text-uppercase">Cancel Request</span>
+                                                        <?php
+                                                        }
+                                                        // Cancelled
+                                                        if ($service_row['status'] === "cancelled") {
+                                                        ?>
+                                                            <span class="badge rounded-pill bg-danger fw-light text-uppercase"><?= $service_row['status']; ?></span>
+                                                        <?php
+                                                        }
+                                                        ?>
+                                                    </td>
+                                                    <td>
+                                                        <a href="transaction.php?transaction_id=<?= $service_row['id']; ?>" class="btn btn-success btn-sm rounded-pill"><i class="bi bi-eye-fill"></i>View</a>
                                                     </td>
                                                 </tr>
                                             <?php

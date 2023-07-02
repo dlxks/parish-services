@@ -1,4 +1,5 @@
 <?php include("loader.php"); ?>
+<?php include("include/counter.php"); ?>
 
 <header class="site-header">
     <div class="container">

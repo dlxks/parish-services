@@ -11,12 +11,54 @@
                 </li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        Manage Bookings
+                        Manage Transactions
                     </a>
                     <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-                        <li><a class="dropdown-item" href="pending_transactions.php">Pending Transactions</a></li>
-                        <li><a class="dropdown-item" href="approved_transactions.php">Approved Reservations</a></li>
-                        <li><a class="dropdown-item" href="cancelled_transactions.php">Cancelled Reservations</a></li>
+                        <li class="my-1">
+                            <a class="dropdown-item position-relative" href="pending_transactions.php">
+                                <span class="position-absolute top-0 start-0 translate-middle badge rounded-pill bg-danger">
+                                    <?= $totalPending; ?>
+                                    <span class="visually-hidden">Pending Transactions</span>
+                                </span>
+                                Pending
+                            </a>
+                        </li>
+                        <li class="my-1">
+                            <a class="dropdown-item position-relative" href="approved_transactions.php">
+                                <span class="position-absolute top-0 start-0 translate-middle badge rounded-pill bg-danger">
+                                    <?= $totalApproved; ?>
+                                    <span class="visually-hidden">Approved Transactions</span>
+                                </span>
+                                Approved
+                            </a>
+                        </li>
+                        <li class="my-1">
+                            <a class="dropdown-item position-relative" href="verified_transactions.php">
+                                <span class="position-absolute top-0 start-0 translate-middle badge rounded-pill bg-danger">
+                                    <?= $totalVerified; ?>
+                                    <span class="visually-hidden">Verified Transactions</span>
+                                </span>
+                                Verified
+                            </a>
+                        </li>
+                        <li class="my-1">
+                            <a class="dropdown-item position-relative" href="cancellation_requests.php">
+                                <span class="position-absolute top-0 start-0 translate-middle badge rounded-pill bg-danger">
+                                    <?= $totalCancellationRequest; ?>
+                                    <span class="visually-hidden">Cancellation Request</span>
+                                </span>
+                                Cancellation Request
+                            </a>
+                        </li>
+                        <li class="my-1">
+                            <a class="dropdown-item position-relative" href="cancelled_transactions.php">
+                                <span class="position-absolute top-0 start-0 translate-middle badge rounded-pill bg-danger">
+                                    <?= $totalCancelled; ?>
+                                    <span class="visually-hidden">Cancelled Transactions</span>
+                                </span>
+                                Cancelled
+                            </a>
+                        </li>
                     </ul>
                 </li>
                 <li class="nav-item dropdown">
