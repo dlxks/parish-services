@@ -64,7 +64,7 @@ include("../include/fetch.php");
 
                     <!-- Make Slider here -->
                     <div class="col-md-12 col-lg-4 col-xl-6">
-                        <img src="../assets/images/bg_img.JPG" class="img-fluid" alt="Sample image">
+                        <img src="../assets/images/bg_img.jpg" class="img-fluid img-thumbnail" style="display: block; height: 500px; max-width: 100%;" alt="Parish">
                     </div>
                 </div>
             </div>
