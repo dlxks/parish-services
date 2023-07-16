@@ -2,6 +2,14 @@
 ob_start();
 
 require_once('../../config.php');
+require '../phpmailer/src/Exception.php';
+require '../phpmailer/src/PHPMailer.php';
+require '../phpmailer/src/SMTP.php';
+require '../twilio/autoload.php';
+
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception;
+use Twilio\Rest\Client;
 
 // Function to set error message and redirect
 function setErrorMessageAndRedirect($message, $redirectLocation)
@@ -21,6 +29,76 @@ function setSuccessMessageAndRedirect($message, $redirectLocation)
     exit();
 }
 
+// Mail message
+function mailMessage($subject, $body, $email)
+{
+    $mail = new PHPMailer(true);
+
+    $mail->isSMTP();
+    $mail->Host = "smtp.gmail.com";
+    $mail->SMTPAuth = true;
+
+    $mail->Username = 'noreply.stfrancisofassisi.parish@gmail.com';
+    $mail->Password = 'uimhiksuatfeazjo';
+    $mail->SMTPSecure = 'ssl';
+    $mail->Port = 465;
+
+    $mail->addAddress($email);
+    $mail->isHTML(true);
+
+    $mail->setFrom('noreply.stfrancisofassisi.parish@gmail.com');
+
+    $mail->Subject = $subject;
+    $mail->Body = $body;
+
+    $mail->send();
+}
+
+// SMS Message
+function sendSMS($recipientPhone, $message)
+{
+    $accountSid = 'AC0744ef9ff510791357bc88f96d0ca132'; // Replace with your Twilio Account SID
+    $authToken = '97362c8c17230a4589de07fec01cdb6b'; // Replace with your Twilio Auth Token
+    $twilioPhone = '+18149148350'; // Replace with your Twilio phone number
+
+    $client = new Client($accountSid, $authToken);
+
+    try {
+        $message = $client->messages->create(
+            $recipientPhone,
+            [
+                'from' => $twilioPhone,
+                'body' => $message
+            ]
+        );
+
+        return $message->sid;
+    } catch (Exception $e) {
+        return false;
+    }
+}
+
+// Format numbers
+function formatPhoneNumber($phoneNumber, $countryCode = '63')
+{
+    // Remove any non-numeric characters from the phone number
+    $phoneNumber = preg_replace('/[^0-9]/', '', $phoneNumber);
+
+    // Check if the phone number already has a country code
+    if (substr($phoneNumber, 0, strlen($countryCode)) !== $countryCode) {
+        // If not, remove leading zeroes (if any) from the phone number
+        $phoneNumber = ltrim($phoneNumber, '0');
+        // Add the plus sign and country code
+        $phoneNumber = '+' . $countryCode . $phoneNumber;
+    } else {
+        // The phone number already has the correct country code, so just add the plus sign
+        $phoneNumber = '+' . $phoneNumber;
+    }
+
+    return $phoneNumber;
+}
+
+
 // ***************Approve Transaction****************
 if (isset($_POST['approve_transaction_btn'])) {
     $data_id = mysqli_real_escape_string($conn, $_POST['data_id']);
@@ -39,20 +117,52 @@ if (isset($_POST['approve_transaction_btn'])) {
     if ($transactionStatus === "pending") {
         setErrorMessageAndRedirect("Please update the status from 'pending' to 'approved'", "../transaction.php?transaction_id=$data_id");
     } else {
-        $stmt = "UPDATE transactions SET price = '$toPay', trans_date = '$transDate', additional_info = '$transactionInfo', phone_number = '$clientPhone'";
+        // Formatted number
+        $formattedNumber = formatPhoneNumber($clientPhone);
 
-        if ($clientEmail !== "") {
-            $stmt .= ", email = '$clientEmail'";
-        }
+        if ($clientPhone != NULL || $clientPhone != "") {
 
-        $stmt .= ", address = '$clientAddress', remarks = '$transactionRemarks', status = '$transactionStatus' WHERE id = $data_id";
+            $recipientPhone = $formattedNumber;
+            $message = "
+                Hello  " . $clientName . ",<br>
+                Your request with Transaction Number " . $transaction_id . " has been approved. Please proceed to pay PHP" . $toPay  . " to verify the reservation. Thank you
+                ";
+            // sendSMS($recipientPhone, $message);
 
-        $sql = mysqli_query($conn, $stmt) or die(mysqli_error($conn));
+            // If there is email
+            if ($clientEmail != NULL || $clientEmail != "") {
+                $userEmail = $clientEmail;
+                $mailSubject = "Transaction Request Update";
+                $mailBody = "
+                    <h3>Hello  " . $clientName . ",</h3>
+                    <p>Your request with Transaction Number: <b>" . $transaction_id . "</b> has been approved. Please proceed on paying <b>PHP" . $toPay  . "</b> to verify the reservation.</p>
+                    <br>
+                    <p>Thank you!</p>
+                    <br>
+                    <p>Regards,</p>
+                    <p>St. Francis of Assisi Parish Church</p>
+                    ";
+                mailMessage($mailSubject, $mailBody, $userEmail);
+            }
 
-        if ($sql) {
-            setSuccessMessageAndRedirect("Transaction has been approved", "../transaction.php?transaction_id=$data_id");
+            // Update Status
+            $stmt = "UPDATE transactions SET price = '$toPay', trans_date = '$transDate', additional_info = '$transactionInfo', phone_number = '$clientPhone'";
+
+            if ($clientEmail !== "") {
+                $stmt .= ", email = '$clientEmail'";
+            }
+
+            $stmt .= ", address = '$clientAddress', remarks = '$transactionRemarks', status = '$transactionStatus' WHERE id = $data_id";
+
+            $sql = mysqli_query($conn, $stmt) or die(mysqli_error($conn));
+
+            if ($sql) {
+                setSuccessMessageAndRedirect("Transaction has been approved", "../transaction.php?transaction_id=$data_id");
+            } else {
+                setErrorMessageAndRedirect("There's a problem approving the transaction. Please try again later.", "../transaction.php?transaction_id=$data_id");
+            }
         } else {
-            setErrorMessageAndRedirect("There's a problem approving the transaction. Please try again later.", "../transaction.php?transaction_id=$data_id");
+            setErrorMessageAndRedirect("Phone number is required. Please enter valid phone number", "../transaction.php?transaction_id=$data_id");
         }
     }
 }
@@ -78,20 +188,57 @@ if (isset($_POST['approve_reservation_btn'])) {
     if ($reservationStatus === "pending") {
         setErrorMessageAndRedirect("Please update the status from 'pending' to 'approved'", "../reservation.php?reservation_id=$data_id");
     } else {
-        $stmt = "UPDATE reservations SET price = '$toPay', event_date = '$eventDate', start_time = '$startTime', end_time = '$endTime', additional_info = '$reservationInfo', phone_number = '$clientPhone'";
+        // Formatted number
+        $formattedNumber = formatPhoneNumber($clientPhone);
 
-        if ($clientEmail !== "") {
-            $stmt .= ", email = '$clientEmail'";
-        }
+        if ($clientPhone != NULL || $clientPhone != "") {
 
-        $stmt .= ", address = '$clientAddress', trans_date = '$processingDate',  remarks = '$reservationRemarks', status = '$reservationStatus' WHERE id = $data_id";
+            $recipientPhone = $formattedNumber;
+            $message = "
+                Hello  " . $clientName . ",<br>
+                Your reservation with Transaction Number " . $transaction_id . " has been approved. Please proceed to pay PHP" . $toPay  . " to verify the reservation. Thank you!
+                ";
+            // sendSMS($recipientPhone, $message);
 
-        $sql = mysqli_query($conn, $stmt) or die(mysqli_error($conn));
+            // If there is email
+            if ($clientEmail != NULL || $clientEmail != "") {
+                $userEmail = $clientEmail;
+                $mailSubject = "Transaction Request Update";
+                $mailBody = "
+                    <h3>Hello  " . $clientName . ",</h3>
+                    <p>Your reservation with Transaction Number: <b>" . $transaction_id . "</b> has been approved. Please proceed on paying <b>PHP" . $toPay  . "</b> to verify the reservation.</p>
+                    <br>
+                    <p>Thank you!</p>
+                    <br>
+                    <p>Regards,</p>
+                    <p>St. Francis of Assisi Parish Church</p>
+                    ";
+                mailMessage($mailSubject, $mailBody, $userEmail);
+            }
 
-        if ($sql) {
-            setSuccessMessageAndRedirect("Reservation has been approved", "../reservation.php?reservation_id=$data_id");
+            $stmt = "UPDATE reservations SET price = '$toPay', event_date = '$eventDate', start_time = '$startTime', end_time = '$endTime', additional_info = '$reservationInfo', phone_number = '$clientPhone'";
+
+            if ($clientEmail !== "") {
+                $stmt .= ", email = '$clientEmail'";
+            }
+
+            $stmt .= ", address = '$clientAddress', trans_date = '$processingDate',  remarks = '$reservationRemarks', status = '$reservationStatus' WHERE id = $data_id";
+
+            $sql = mysqli_query($conn, $stmt) or die(mysqli_error($conn));
+
+            if ($sql) {
+                setSuccessMessageAndRedirect("Reservation has been approved", "../reservation.php?reservation_id=$data_id");
+            } else {
+                setErrorMessageAndRedirect("There's a problem approving the reservation. Please try again later.", "../reservation.php?reservation_id=$data_id");
+            }
+
+            if ($sql) {
+                setSuccessMessageAndRedirect("Transaction has been approved", "../transaction.php?transaction_id=$data_id");
+            } else {
+                setErrorMessageAndRedirect("There's a problem approving the transaction. Please try again later.", "../transaction.php?transaction_id=$data_id");
+            }
         } else {
-            setErrorMessageAndRedirect("There's a problem approving the reservation. Please try again later.", "../reservation.php?reservation_id=$data_id");
+            setErrorMessageAndRedirect("Phone number is required. Please enter valid phone number", "../reservation.php?reservation_id=$data_id");
         }
     }
 }
@@ -170,8 +317,6 @@ if (isset($_POST['verify_reservation_btn'])) {
         }
     }
 }
-
-
 
 // ***************Update Transaction****************
 if (isset($_POST['update_transaction_btn'])) {
