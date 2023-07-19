@@ -157,7 +157,7 @@ if (isset($_POST['approve_transaction_btn'])) {
             $sql = mysqli_query($conn, $stmt) or die(mysqli_error($conn));
 
             if ($sql) {
-                setSuccessMessageAndRedirect("Transaction has been approved", "../transaction.php?transaction_id=$data_id");
+                setSuccessMessageAndRedirect("Transaction has been approved. Email and/or SMS has been sent.", "../transaction.php?transaction_id=$data_id");
             } else {
                 setErrorMessageAndRedirect("There's a problem approving the transaction. Please try again later.", "../transaction.php?transaction_id=$data_id");
             }
@@ -227,15 +227,9 @@ if (isset($_POST['approve_reservation_btn'])) {
             $sql = mysqli_query($conn, $stmt) or die(mysqli_error($conn));
 
             if ($sql) {
-                setSuccessMessageAndRedirect("Reservation has been approved", "../reservation.php?reservation_id=$data_id");
+                setSuccessMessageAndRedirect("Reservation has been approved. Email and/or SMS has been sent.", "../reservation.php?reservation_id=$data_id");
             } else {
                 setErrorMessageAndRedirect("There's a problem approving the reservation. Please try again later.", "../reservation.php?reservation_id=$data_id");
-            }
-
-            if ($sql) {
-                setSuccessMessageAndRedirect("Transaction has been approved", "../transaction.php?transaction_id=$data_id");
-            } else {
-                setErrorMessageAndRedirect("There's a problem approving the transaction. Please try again later.", "../transaction.php?transaction_id=$data_id");
             }
         } else {
             setErrorMessageAndRedirect("Phone number is required. Please enter valid phone number", "../reservation.php?reservation_id=$data_id");
@@ -261,20 +255,53 @@ if (isset($_POST['verify_transaction_btn'])) {
     if ($transactionStatus === "approved") {
         setErrorMessageAndRedirect("Please update the status from 'approved' to 'verified'", "../atransaction.php?transaction_id=$data_id");
     } else {
-        $stmt = "UPDATE transactions SET price = '$toPay', trans_date = '$transDate', additional_info = '$transactionInfo', phone_number = '$clientPhone'";
+        // Formatted data
+        $formattedNumber = formatPhoneNumber($clientPhone);
+        $formattedTransDate = date("F j, Y, l", strtotime($transDate));
 
-        if ($clientEmail !== "") {
-            $stmt .= ", email = '$clientEmail'";
-        }
+        if ($clientPhone != NULL || $clientPhone != "") {
 
-        $stmt .= ", address = '$clientAddress', remarks = '$transactionRemarks', status = '$transactionStatus' WHERE id = $data_id";
+            $recipientPhone = $formattedNumber;
+            $message = "
+                Hello  " . $clientName . ",<br>
+                Your request with Transaction Number " . $transaction_id . " has been verified. Please claim the requested document/s or service on " . $formattedTransDate . ". Thank you!
+                ";
+            // sendSMS($recipientPhone, $message);
 
-        $sql = mysqli_query($conn, $stmt) or die(mysqli_error($conn));
+            // If there is email
+            if ($clientEmail != NULL || $clientEmail != "") {
+                $userEmail = $clientEmail;
+                $mailSubject = "Transaction Request Update";
+                $mailBody = "
+                    <h3>Hello  " . $clientName . ",</h3>
+                    <p>Your request with Transaction Number: <b>" . $transaction_id . "</b> has been verified.</p> 
+                    <p>Your request has been succesfully processed. Please claim the requested document/s or service on " . $formattedTransDate . ".</p>
+                    <br>
+                    <p>Thank you!</p>
+                    <br>
+                    <p>Regards,</p>
+                    <p>St. Francis of Assisi Parish Church</p>
+                    ";
+                mailMessage($mailSubject, $mailBody, $userEmail);
+            }
 
-        if ($sql) {
-            setSuccessMessageAndRedirect("Transaction has been verified.", "../atransaction.php?transaction_id=$data_id");
+            $stmt = "UPDATE transactions SET price = '$toPay', trans_date = '$transDate', additional_info = '$transactionInfo', phone_number = '$clientPhone'";
+
+            if ($clientEmail !== "") {
+                $stmt .= ", email = '$clientEmail'";
+            }
+
+            $stmt .= ", address = '$clientAddress', remarks = '$transactionRemarks', status = '$transactionStatus' WHERE id = $data_id";
+
+            $sql = mysqli_query($conn, $stmt) or die(mysqli_error($conn));
+
+            if ($sql) {
+                setSuccessMessageAndRedirect("Transaction has been verified. Email and/or SMS has been sent.", "../atransaction.php?transaction_id=$data_id");
+            } else {
+                setErrorMessageAndRedirect("There's a problem approving the transaction. Please try again later.", "../atransaction.php?transaction_id=$data_id");
+            }
         } else {
-            setErrorMessageAndRedirect("There's a problem approving the transaction. Please try again later.", "../atransaction.php?transaction_id=$data_id");
+            setErrorMessageAndRedirect("Phone number is required. Please enter valid phone number", "../reservation.php?reservation_id=$data_id");
         }
     }
 }
@@ -300,20 +327,52 @@ if (isset($_POST['verify_reservation_btn'])) {
     if ($reservationStatus === "approved") {
         setErrorMessageAndRedirect("Please update the status from 'approved' to 'verified'", "../areservation.php?reservation_id=$data_id");
     } else {
-        $stmt = "UPDATE reservations SET price = '$toPay', event_date = '$eventDate', start_time = '$startTime', end_time = '$endTime', additional_info = '$reservationInfo', phone_number = '$clientPhone'";
+        // Formatted data
+        $formattedNumber = formatPhoneNumber($clientPhone);
+        $formattedTransDate = date("F j, Y, l", strtotime($processingDate));
 
-        if ($clientEmail !== "") {
-            $stmt .= ", email = '$clientEmail'";
-        }
+        if ($clientPhone != NULL || $clientPhone != "") {
 
-        $stmt .= ", address = '$clientAddress', trans_date = '$processingDate',  remarks = '$reservationRemarks', status = '$reservationStatus' WHERE id = $data_id";
+            $recipientPhone = $formattedNumber;
+            $message = "
+                Hello  " . $clientName . ",<br>
+                Your reservation with Transaction Number " . $transaction_id . " has been verified. Thank you!
+                ";
+            // sendSMS($recipientPhone, $message);
 
-        $sql = mysqli_query($conn, $stmt) or die(mysqli_error($conn));
+            // If there is email
+            if ($clientEmail != NULL || $clientEmail != "") {
+                $userEmail = $clientEmail;
+                $mailSubject = "Transaction Request Update";
+                $mailBody = "
+                    <h3>Hello  " . $clientName . ",</h3>
+                    <p>Your reservation with Transaction Number: <b>" . $transaction_id . "</b> has been verified.</p> 
+                    <br>
+                    <p>Thank you!</p>
+                    <br>
+                    <p>Regards,</p>
+                    <p>St. Francis of Assisi Parish Church</p>
+                    ";
+                mailMessage($mailSubject, $mailBody, $userEmail);
+            }
 
-        if ($sql) {
-            setSuccessMessageAndRedirect("Reservation has been verified", "../areservation.php?reservation_id=$data_id");
+            $stmt = "UPDATE reservations SET price = '$toPay', event_date = '$eventDate', start_time = '$startTime', end_time = '$endTime', additional_info = '$reservationInfo', phone_number = '$clientPhone'";
+
+            if ($clientEmail !== "") {
+                $stmt .= ", email = '$clientEmail'";
+            }
+
+            $stmt .= ", address = '$clientAddress', trans_date = '$processingDate',  remarks = '$reservationRemarks', status = '$reservationStatus' WHERE id = $data_id";
+
+            $sql = mysqli_query($conn, $stmt) or die(mysqli_error($conn));
+
+            if ($sql) {
+                setSuccessMessageAndRedirect("Reservation has been verified. Email and/or SMS has been sent.", "../areservation.php?reservation_id=$data_id");
+            } else {
+                setErrorMessageAndRedirect("There's a problem approving the reservation. Please try again later.", "../areservation.php?reservation_id=$data_id");
+            }
         } else {
-            setErrorMessageAndRedirect("There's a problem approving the reservation. Please try again later.", "../areservation.php?reservation_id=$data_id");
+            setErrorMessageAndRedirect("Phone number is required. Please enter valid phone number", "../reservation.php?reservation_id=$data_id");
         }
     }
 }
