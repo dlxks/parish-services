@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jul 02, 2023 at 06:37 PM
+-- Generation Time: Sep 24, 2023 at 04:02 PM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.0.28
 
@@ -125,8 +125,9 @@ CREATE TABLE `reservations` (
 --
 
 INSERT INTO `reservations` (`id`, `client_id`, `transaction_id`, `event_id`, `price`, `client_name`, `phone_number`, `email`, `address`, `event_date`, `start_time`, `end_time`, `trans_date`, `additional_info`, `remarks`, `status`, `cancel_status`, `created_at`, `updated_at`) VALUES
-(1, 2, '123123', 5, 50.00, 'Tristan Sangangbayan', '0902203266', 'sangangbayant@gmail.com', 'harasan', '2023-06-17', '12:00:00', '14:00:00', '2023-07-11', '', '<p>Please visit the Parish on or before <strong>July 11, 2023</strong> and pay the exact amount of <strong>Php 50.00</strong>.</p><h4><strong>Please present the following requirements for verification', 'cancelled', 0, '2023-06-15 14:53:44', '2023-07-02 16:33:01'),
-(2, 2, '0626-238015', 5, 50.00, 'asdasd', '639123456789', 'asd@asd.com', 'asdasda', '2023-06-27', '19:19:00', '22:19:00', '2023-07-03', 'asd', '<p>Please visit the Parish on or before <strong>January 01, 1970</strong> and pay the exact amount of <strong>Php 50.00</strong>.</p><h4><strong>Please present the following requirements for verificat', 'pending', 0, '2023-06-26 10:20:27', '2023-07-02 16:32:55');
+(1, 2, '123123', 5, 1500.00, 'Tristan Sangangbayan', '9761459388', 'ljohnmark9@gmail.com', 'harasan', '2023-06-17', '12:00:00', '14:00:00', '2023-07-26', 'Fully paid', '<p>Please visit the Parish on or before <strong>July 26, 2023</strong> and pay the exact amount of <strong>Php 50.00</strong>.</p><h4><strong>Please present the following requirements for verification:</strong></h4><p><i>Enter all requirements here in list mode</i></p>', 'verified', 1, '2023-06-15 14:53:44', '2023-09-02 17:43:18'),
+(2, 2, '0626-238015', 5, 150.00, 'asdasd', '639123456789', 'asd@asd.com', 'asdasda', '2023-06-27', '19:19:00', '22:19:00', '2023-07-26', 'asd', '<p>Please visit the Parish on or before <strong>July 04, 2023</strong> and pay the exact amount of <strong>Php 150.00</strong>.</p><h4><strong>Please present the following requirements for verification:</strong></h4><p><i>Enter all requirements here in list mode</i></p>', 'approved', 0, '2023-06-26 10:20:27', '2023-07-19 17:34:28'),
+(4, 2, '0720-232430', 5, 5000.00, 'Ryan', '639072203266', 'ljohnmark9@gmail.com', 'Harasan', '2023-07-26', '02:48:00', '04:48:00', NULL, '', NULL, 'pending', 0, '2023-07-19 17:48:59', '2023-07-19 17:48:59');
 
 -- --------------------------------------------------------
 
@@ -197,7 +198,7 @@ CREATE TABLE `staffs` (
 --
 
 INSERT INTO `staffs` (`id`, `staff_id`, `name`, `phone_number`, `email`, `role`, `img_path`, `password`, `remember_token`, `remember_token_expiry`, `created_at`, `updated_at`) VALUES
-(1, '1234', 'Admin', '639123456789', 'admin@admin.com', 'admin', 'uploads/profile/1685862612.png', '$2y$10$9poNIf5CvNO/4VFnmvo8xuh7Yl2BDVOwVXUyJGXXoPFE6VILBZVTC', '9e0094a53fc8cd2a6ff97c84f174df71', '1688314796', '2023-05-31 23:31:59', '2023-07-02 14:19:56'),
+(1, '1234', 'Admin', '639123456789', 'admin@admin.com', 'admin', 'uploads/profile/1685862612.png', '$2y$10$9poNIf5CvNO/4VFnmvo8xuh7Yl2BDVOwVXUyJGXXoPFE6VILBZVTC', '9230d6bfb0c7e2ea417f5cc68b6a1a69', '1693683813', '2023-05-31 23:31:59', '2023-09-02 17:43:33'),
 (2, '123', 'Staffs', '639123456789', 'staff@staff.com', 'staff', NULL, '$2y$10$si5F3/rvbqleAxVxHsk63OOOAGveIYj5tgRvn1nW2R9KH/6MwncNi', NULL, NULL, '2023-06-01 14:28:25', '2023-06-04 02:58:01');
 
 -- --------------------------------------------------------
@@ -259,9 +260,9 @@ CREATE TABLE `transactions` (
 --
 
 INSERT INTO `transactions` (`id`, `client_id`, `transaction_id`, `service_id`, `price`, `client_name`, `phone_number`, `email`, `address`, `trans_date`, `additional_info`, `remarks`, `status`, `cancel_status`, `created_at`, `updated_at`) VALUES
-(1, 2, 'qwe123', 2, 50.00, 'Tristan', '09072203266', 'sangangbayant@gmail.com', 'harasan', '2023-06-16 23:24:03', 'asd', 'asd', 'pending', 1, '2023-06-15 15:24:47', '2023-07-02 08:03:35'),
-(2, 2, '0626-234004', 2, 150.00, 'asdasdasd', '631234567894', 'asd@asd.com', 'asd', '2023-06-27 00:00:00', 'asd', '<p>Please visit the Parish on or before <strong>June 27, 2023</strong> and pay the exact amount of <strong>Php 150.00</strong>.</p><h4><strong>Please present the following requirements for verification:</strong></h4><p><i>Enter all requirements here in li', 'verified', 0, '2023-06-26 14:16:14', '2023-07-02 07:59:34'),
-(3, 2, '0626-234621', 3, 150.00, 'asdasd', '631234567894', '', 'asdasd', '2023-06-20 00:00:00', 'asdasd', NULL, 'pending', 0, '2023-06-26 14:55:09', '2023-06-26 14:55:09');
+(1, 2, 'qwe123', 2, 50.00, 'Tristan', '09072203266', 'sangangbayant@gmail.com', 'harasan', '2023-06-16 00:00:00', 'asd', '<p>Please visit the Parish on or before <strong>June 16, 2023</strong> and pay the exact amount of <strong>Php 50.00</strong>.</p><h4><strong>Please present the following requirements for verification:</strong></h4><p><i>Enter all requirements here in list mode</i></p>', 'pending', 0, '2023-06-15 15:24:47', '2023-07-16 18:44:30'),
+(2, 2, '0626-234004', 2, 150.00, 'asdasdasd', '631234567894', 'asd@asd.com', 'asd', '2023-06-27 00:00:00', 'asd', '<p>Please visit the Parish on or before <strong>June 27, 2023</strong> and pay the exact amount of <strong>Php 150.00</strong>.</p><h4><strong>Please present the following requirements for verification:</strong></h4><p><i>Enter all requirements here in li', 'approved', 0, '2023-06-26 14:16:14', '2023-07-19 17:33:13'),
+(3, 2, '0626-234621', 3, 150.00, 'asdasd', '631234567894', 'ljohnmark9@gmail.com', 'asdasd', '2023-06-30 00:00:00', 'asdasd', '<p>Please visit the Parish on or before <strong>June 20, 2023</strong> and pay the exact amount of <strong>Php 150.00</strong>.</p><h4><strong>Please present the following requirements for verification:</strong></h4><p><i>Enter all requirements here in list mode</i></p>', 'approved', 0, '2023-06-26 14:55:09', '2023-07-19 17:33:17');
 
 -- --------------------------------------------------------
 
@@ -290,7 +291,7 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `first_name`, `middle_name`, `last_name`, `phone_number`, `email`, `address`, `password`, `role`, `remember_token`, `remember_token_expiry`, `created_at`, `updated_at`) VALUES
-(2, 'Tristan', 'Martinez', 'Sangangbayan', '639072203266', 'sangangbayant@gmail.com', '046 Harasan, Indang, Cavite', '$2y$10$/0PG7V6TcBDusqlFfVTonemqEone7ij0ugW1bto1JCzAegup0Cybu', 'client', '1a84d8845a330ffb70f66c2df6535fb0', '1688291652', '2023-06-01 15:26:59', '2023-07-02 07:54:12');
+(2, 'Tristan', 'Martinez', 'Sangangbayan', '639072203266', 'sangangbayant@gmail.com', '046 Harasan, Indang, Cavite', '$2y$10$/0PG7V6TcBDusqlFfVTonemqEone7ij0ugW1bto1JCzAegup0Cybu', 'client', 'c4cd86e61f9d73326939382897806144', '1695571293', '2023-06-01 15:26:59', '2023-09-24 14:01:33');
 
 --
 -- Indexes for dumped tables
@@ -382,7 +383,7 @@ ALTER TABLE `parish_info`
 -- AUTO_INCREMENT for table `reservations`
 --
 ALTER TABLE `reservations`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `roles`
