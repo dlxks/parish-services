@@ -152,6 +152,9 @@ $formattedDate = date("Y-m-d", strtotime($transDate));
                             <input type="submit" class="btn btn-danger rounded-pill ms-1" name="cancel_reservation" value="Cancel Request" <?php if ($data_fetch['status'] !== "pending" || $data_fetch['cancel_status'] !== 1) {
                                                                                                                                                 echo "disabled";
                                                                                                                                             } ?>>
+                            <a href="transaction_receipt.php?data_id=<?= $data_id; ?>" class="btn btn-success rounded-pill ms-1" <?php if ($data_fetch['status'] !== "verified") {
+                                                                                                                                        echo "style='display: none'";
+                                                                                                                                    } ?>>View Receipt <i class="bi bi-receipt"></i></a>
                         </div>
                     </form>
                 </div>

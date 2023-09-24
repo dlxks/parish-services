@@ -166,10 +166,14 @@ $formattedTransDate = date("F d, Y (l)", strtotime($transDate));
                         </div>
 
                         <div class="mt-4 pt-2 d-flex justify-content-end">
+
                             <a href="transactions.php" class="btn btn-secondary rounded-pill "> <i class="bi bi-caret-left me-1"></i>Back to Transactions</a>
                             <input type="submit" class="btn btn-danger rounded-pill ms-1" name="cancel_reservation" value="Cancel Request" <?php if ($data_fetch['status'] !== "pending" || $data_fetch['cancel_status'] !== 1) {
                                                                                                                                                 echo "disabled";
                                                                                                                                             } ?>>
+                            <a href="reservation_receipt.php?data_id=<?= $data_id; ?>" class="btn btn-success rounded-pill ms-1" <?php if ($data_fetch['status'] !== "verified") {
+                                                                                                                                        echo "style='display: none'";
+                                                                                                                                    } ?>>View Receipt <i class="bi bi-receipt"></i></a>
                         </div>
                     </form>
                 </div>
