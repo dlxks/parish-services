@@ -96,7 +96,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                                             <label for="serviceDate" class="form-label">Desired Claim/Schedule Date <span class="text-danger">*</span></label>
                                             <div class="form-group input-group">
                                                 <span class="input-group-text"> <i class="bi bi-calendar"></i> </span>
-                                                <input type="date" name="eventDate" id="eventDate" class="form-control" required min="<?= $currentDate ?>" disabled>
+                                                <input type="date" name="serviceDate" id="serviceDate" class="form-control" required disabled>
                                             </div>
                                         </div>
                                     </div>
@@ -248,6 +248,22 @@ $fetch = mysqli_fetch_assoc($stmt);
                 $('textarea').prop('disabled', true);
             });
 
+        });
+
+        // Get the current date
+        var currentDate = new Date().toISOString().split('T')[0];
+
+        // Get the input element
+        var serviceDateInput = document.getElementById('serviceDate');
+
+        // Set the 'min' attribute to the current date
+        serviceDateInput.min = currentDate;
+
+        // Add an event listener to the input element to update the 'min' attribute if needed
+        serviceDateInput.addEventListener('input', function () {
+            if (this.value < currentDate) {
+                this.value = currentDate;
+            }
         });
     </script>
 </body>

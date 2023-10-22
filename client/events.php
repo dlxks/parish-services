@@ -96,7 +96,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                                             <label for="eventDate" class="form-label">Desired Schedule Date <span class="text-danger">*</span></label>
                                             <div class="form-group input-group">
                                                 <span class="input-group-text"> <i class="bi bi-calendar"></i> </span>
-                                                <input type="date" name="eventDate" id="eventDate" class="form-control" required min="<?= $currentDate ?>" disabled>
+                                                <input type="date" name="eventDate" id="eventDate" class="form-control" required disabled>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
@@ -263,6 +263,16 @@ $fetch = mysqli_fetch_assoc($stmt);
             });
 
             // Verify date and time
+            $(document).ready(function() {
+            // Set the minimum date to the current date
+            var currentDate = new Date();
+            var year = currentDate.getFullYear();
+            var month = (currentDate.getMonth() + 1).toString().padStart(2, '0'); // Month is 0-based
+            var day = currentDate.getDate().toString().padStart(2, '0');
+            var minDate = year + '-' + month + '-' + day;
+
+            $('#eventDate').attr('min', minDate);
+
             $('#eventDate, #eventStartTime, #eventEndTime').change(function() {
                 var selectedDate = $('#eventDate').val();
                 var eventStartTime = $('#eventStartTime').val();
@@ -297,11 +307,10 @@ $fetch = mysqli_fetch_assoc($stmt);
                         }
                     });
                 } else {
-                    // $('#errMessage').attr('hidden', true);
                     $('#errMessage').text('');
                 }
             });
-
+        });
 
         });
     </script>
