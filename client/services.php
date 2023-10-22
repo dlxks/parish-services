@@ -96,7 +96,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                                             <label for="serviceDate" class="form-label">Desired Claim/Schedule Date <span class="text-danger">*</span></label>
                                             <div class="form-group input-group">
                                                 <span class="input-group-text"> <i class="bi bi-calendar"></i> </span>
-                                                <input type="date" name="serviceDate" id="serviceDate" class="form-control" required disabled>
+                                                <input type="date" name="eventDate" id="eventDate" class="form-control" required min="<?= $currentDate ?>" disabled>
                                             </div>
                                         </div>
                                     </div>

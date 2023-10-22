@@ -57,6 +57,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                                 <th>Address</th>
                                 <th>Event Date</th>
                                 <th>Status</th>
+                                <th>Transaction Created</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -84,6 +85,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                                     <td>
                                         <span class="badge bg-danger fw-light text-uppercase"><?= $row['status']; ?></span>
                                     </td>
+                                    <td><?= $row['created_at']; ?></td>
                                 </tr>
                             <?php
                             }
@@ -109,6 +111,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                                 <th>Address</th>
                                 <th>Transaction Date</th>
                                 <th>Status</th>
+                                <th>Transaction Created</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -136,6 +139,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                                     <td>
                                         <span class="badge bg-danger fw-light text-uppercase"><?= $row['status']; ?></span>
                                     </td>
+                                    <td><?= $row['created_at']; ?></td>
                                 </tr>
                             <?php
                             }
@@ -178,7 +182,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                 ],
                 responsive: true,
                 columnDefs: [{
-                    targets: [4, 5, 6, 7], // Define the column indexes you want to hide on load
+                    targets: [4, 5, 6, 7, 9], // Define the column indexes you want to hide on load
                     visible: false
                 }],
                 dom: 'Bf<t>lp',
@@ -186,7 +190,10 @@ $fetch = mysqli_fetch_assoc($stmt);
                     buttonText: 'Column Visibility',
                     overlayFade: 0,
                     align: 'right'
-                }
+                },
+                order: [
+                    [9, 'desc']
+                ]
             });
 
             $('#pendingTransactionsTable').DataTable({ // ID From dataTable 
@@ -216,7 +223,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                 ],
                 responsive: true,
                 columnDefs: [{
-                    targets: [4, 5, 6, 7], // Define the column indexes you want to hide on load
+                    targets: [4, 5, 6, 7, 9], // Define the column indexes you want to hide on load
                     visible: false
                 }],
                 dom: 'Bf<t>lp',
@@ -224,7 +231,10 @@ $fetch = mysqli_fetch_assoc($stmt);
                     buttonText: 'Column Visibility',
                     overlayFade: 0,
                     align: 'right'
-                }
+                },
+                order: [
+                    [9, 'desc']
+                ]
             });
         </script>
 </body>

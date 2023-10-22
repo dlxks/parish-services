@@ -29,6 +29,9 @@
         $('#transactionTable1').DataTable({ // ID From dataTable 
             responsive: true,
             dom: 'lf<t>p',
+            order: [
+                [4, 'desc']
+            ]
         });
 
         $('#transactionTable2').DataTable({ // ID From dataTable 

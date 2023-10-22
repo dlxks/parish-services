@@ -96,7 +96,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                                             <label for="eventDate" class="form-label">Desired Schedule Date <span class="text-danger">*</span></label>
                                             <div class="form-group input-group">
                                                 <span class="input-group-text"> <i class="bi bi-calendar"></i> </span>
-                                                <input type="date" name="eventDate" id="eventDate" class="form-control" required disabled>
+                                                <input type="date" name="eventDate" id="eventDate" class="form-control" required min="<?= $currentDate ?>" disabled>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
@@ -301,6 +301,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                     $('#errMessage').text('');
                 }
             });
+
 
         });
     </script>

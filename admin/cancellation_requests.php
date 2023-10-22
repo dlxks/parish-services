@@ -57,6 +57,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                                 <th>Address</th>
                                 <th>Event Date</th>
                                 <th>Status</th>
+                                <th>Transaction Created</th>
                                 <th class="text-center">Action</th>
                             </tr>
                         </thead>
@@ -91,6 +92,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                                         }
                                         ?>
                                     </td>
+                                    <td><?= $row['created_at']; ?></td>
                                     <td>
                                         <button type="button" class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#cancelReservationModal<?= $id; ?>"><i class="bi bi-eye-fill"></i></button>
                                         <?php include("modals/reservation_cancel_modal.php"); ?>
@@ -120,6 +122,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                                 <th>Address</th>
                                 <th>Transaction Date</th>
                                 <th>Status</th>
+                                <th>Transaction Created</th>
                                 <th class="text-center">Action</th>
                             </tr>
                         </thead>
@@ -154,6 +157,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                                         }
                                         ?>
                                     </td>
+                                    <td><?= $row['created_at']; ?></td>
                                     <td>
                                         <button type="button" class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#cancelTransactionModal<?= $id; ?>"><i class="bi bi-eye-fill"></i></button>
                                         <?php include("modals/transaction_cancel_modal.php"); ?>
@@ -200,7 +204,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                 ],
                 responsive: true,
                 columnDefs: [{
-                    targets: [4, 5, 6, 7], // Define the column indexes you want to hide on load
+                    targets: [4, 5, 6, 7, 9], // Define the column indexes you want to hide on load
                     visible: false
                 }],
                 dom: 'Bf<t>lp',
@@ -208,7 +212,10 @@ $fetch = mysqli_fetch_assoc($stmt);
                     buttonText: 'Column Visibility',
                     overlayFade: 0,
                     align: 'right'
-                }
+                },
+                order: [
+                    [9, 'desc']
+                ]
             });
 
             $('#pendingTransactionsTable').DataTable({ // ID From dataTable 
@@ -238,7 +245,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                 ],
                 responsive: true,
                 columnDefs: [{
-                    targets: [4, 5, 6, 7], // Define the column indexes you want to hide on load
+                    targets: [4, 5, 6, 7, 9], // Define the column indexes you want to hide on load
                     visible: false
                 }],
                 dom: 'Bf<t>lp',
@@ -246,7 +253,10 @@ $fetch = mysqli_fetch_assoc($stmt);
                     buttonText: 'Column Visibility',
                     overlayFade: 0,
                     align: 'right'
-                }
+                },
+                order: [
+                    [9, 'desc']
+                ]
             });
         </script>
 </body>

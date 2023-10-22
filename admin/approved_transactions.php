@@ -40,6 +40,20 @@ $fetch = mysqli_fetch_assoc($stmt);
         <?php include("include/alert_banner.php"); ?>
 
         <div class="row">
+
+            <table border="0" cellspacing="5" cellpadding="5">
+                <tbody>
+                    <tr>
+                        <td>Minimum date:</td>
+                        <td><input type="date" id="min" name="min"></td>
+                    </tr>
+                    <tr>
+                        <td>Maximum date:</td>
+                        <td><input type="date" id="max" name="max"></td>
+                    </tr>
+                </tbody>
+            </table>
+
             <div class="col-lg-6 py-4">
                 <div class="py-2 w-100 bg-secondary rounded-top">
                     <h4 class="text-center text-white fw-light">Approved Reservations</h4>
@@ -57,6 +71,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                                 <th>Address</th>
                                 <th>Event Date</th>
                                 <th>Status</th>
+                                <th>Transaction Created</th>
                                 <th class="text-center">Action</th>
                             </tr>
                         </thead>
@@ -64,9 +79,9 @@ $fetch = mysqli_fetch_assoc($stmt);
                             <?php
                             $stmt = "SELECT rs.*, ev.event_name FROM reservations AS rs
                             LEFT JOIN events AS ev 
-                                ON rs.event_id = ev.id
-                            WHERE status = 'approved'
-                        ";
+                            ON rs.event_id = ev.id
+                            WHERE status = 'approved'";
+
                             $result = mysqli_query($conn, $stmt);
 
                             // Display the records 
@@ -81,7 +96,11 @@ $fetch = mysqli_fetch_assoc($stmt);
                                     <td><?= $row['phone_number']; ?></td>
                                     <td><?= $row['email']; ?></td>
                                     <td><?= $row['address']; ?></td>
-                                    <td><?= $row['event_date']; ?></td>
+                                    <td>
+                                        <?=
+                                        date('F j, Y', strtotime($row['event_date']));
+                                        ?>
+                                    </td>
                                     <td>
                                         <span class="badge bg-primary fw-light text-uppercase"><?= $row['status']; ?></span>
                                         <?php
@@ -92,6 +111,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                                         }
                                         ?>
                                     </td>
+                                    <td><?= $row['created_at']; ?></td>
                                     <td>
                                         <a href="areservation.php?reservation_id=<?= $row['id']; ?>" class="btn btn-success btn-sm"><i class="bi bi-eye-fill"></i></a>
                                     </td>
@@ -120,16 +140,17 @@ $fetch = mysqli_fetch_assoc($stmt);
                                 <th>Address</th>
                                 <th>Transaction Date</th>
                                 <th>Status</th>
+                                <th>Transaction Created</th>
                                 <th class="text-center">Action</th>
                             </tr>
                         </thead>
                         <tbody>
                             <?php
-                            $stmt = "SELECT tr.*, sr.service_name FROM transactions AS tr
+                            $stmt = "SELECT tr.*, sr.service_name 
+                            FROM transactions AS tr
                             LEFT JOIN services AS sr 
-                                ON tr.service_id = sr.id
-                            WHERE status = 'approved'
-                        ";
+                            ON tr.service_id = sr.id
+                            WHERE status = 'approved'";
                             $result = mysqli_query($conn, $stmt);
 
                             // Display the records 
@@ -144,7 +165,11 @@ $fetch = mysqli_fetch_assoc($stmt);
                                     <td><?= $row['phone_number']; ?></td>
                                     <td><?= $row['email']; ?></td>
                                     <td><?= $row['address']; ?></td>
-                                    <td><?= $row['trans_date']; ?></td>
+                                    <td>
+                                        <?=
+                                        date('F j, Y, g:i A', strtotime($row['trans_date']));
+                                        ?>
+                                    </td>
                                     <td>
                                         <span class="badge bg-primary fw-light text-uppercase"><?= $row['status']; ?></span>
                                         <?php
@@ -155,6 +180,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                                         }
                                         ?>
                                     </td>
+                                    <td><?= $row['created_at']; ?></td>
                                     <td>
                                         <a href="atransaction.php?transaction_id=<?= $row['id']; ?>" class="btn btn-success btn-sm"><i class="bi bi-eye-fill"></i></a>
                                     </td>
@@ -173,80 +199,126 @@ $fetch = mysqli_fetch_assoc($stmt);
         <?php include('include/foot.php'); ?>
 
         <script>
-            $('#pendingReservationsTable').DataTable({ // ID From dataTable 
-                buttons: [
-                    'colvis',
-                    {
-                        extend: 'excelHtml5',
-                        titleAttr: 'Excel',
-                        exportOptions: {
-                            columns: ':visible'
-                        }
+            $(document).ready(function() {
+                var reservationsTable = $('#pendingReservationsTable').DataTable({
+                    buttons: [
+                        'colvis',
+                        {
+                            extend: 'excelHtml5',
+                            titleAttr: 'Excel',
+                            exportOptions: {
+                                columns: ':visible'
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            titleAttr: 'CSV',
+                            exportOptions: {
+                                columns: ':visible'
+                            }
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            titleAttr: 'PDF',
+                            exportOptions: {
+                                columns: ':visible'
+                            }
+                        },
+                    ],
+                    responsive: true,
+                    columnDefs: [{
+                            targets: [4, 5, 6, 9], // Define the column indexes you want to hide on load
+                            visible: false
+                        }, {
+                            type: 'date',
+                            targets: 7
+                        } // Assuming event_date column index is 7
+                    ],
+                    dom: 'Bf<t>lp',
+                    colVis: {
+                        buttonText: 'Column Visibility',
+                        overlayFade: 0,
+                        align: 'right'
                     },
-                    {
-                        extend: 'csvHtml5',
-                        titleAttr: 'CSV',
-                        exportOptions: {
-                            columns: ':visible'
-                        }
-                    },
-                    {
-                        extend: 'pdfHtml5',
-                        titleAttr: 'PDF',
-                        exportOptions: {
-                            columns: ':visible'
-                        }
-                    },
-                ],
-                responsive: true,
-                columnDefs: [{
-                    targets: [4, 5, 6, 7], // Define the column indexes you want to hide on load
-                    visible: false
-                }],
-                dom: 'Bf<t>lp',
-                colVis: {
-                    buttonText: 'Column Visibility',
-                    overlayFade: 0,
-                    align: 'right'
-                }
-            });
+                    order: [
+                        [9, 'desc']
+                    ]
+                });
 
-            $('#pendingTransactionsTable').DataTable({ // ID From dataTable 
-                buttons: [
-                    'colvis',
-                    {
-                        extend: 'excelHtml5',
-                        titleAttr: 'Excel',
-                        exportOptions: {
-                            columns: ':visible'
-                        }
+                var transactionsTable = $('#pendingTransactionsTable').DataTable({
+                    buttons: [
+                        'colvis',
+                        {
+                            extend: 'excelHtml5',
+                            titleAttr: 'Excel',
+                            exportOptions: {
+                                columns: ':visible'
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            titleAttr: 'CSV',
+                            exportOptions: {
+                                columns: ':visible'
+                            }
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            titleAttr: 'PDF',
+                            exportOptions: {
+                                columns: ':visible'
+                            }
+                        },
+                    ],
+                    responsive: true,
+                    columnDefs: [{
+                        targets: [4, 5, 6, 9], // Define the column indexes you want to hide on load
+                        visible: false
+                    }],
+                    dom: 'Bf<t>lp',
+                    colVis: {
+                        buttonText: 'Column Visibility',
+                        overlayFade: 0,
+                        align: 'right'
                     },
-                    {
-                        extend: 'csvHtml5',
-                        titleAttr: 'CSV',
-                        exportOptions: {
-                            columns: ':visible'
+                    order: [
+                        [9, 'desc']
+                    ]
+                });
+
+                // Custom filtering function for reservationsTable (Event Date)
+                $.fn.dataTable.ext.search.push(
+                    function(settings, data, dataIndex) {
+                        var min = $('#min').val();
+                        var max = $('#max').val();
+                        var date = new Date(data[7]); // Assuming event_date column index is 7
+
+                        if ((min === '' || min <= date) && (max === '' || date <= max)) {
+                            return true;
                         }
-                    },
-                    {
-                        extend: 'pdfHtml5',
-                        titleAttr: 'PDF',
-                        exportOptions: {
-                            columns: ':visible'
+                        return false;
+                    }
+                );
+
+                // Custom filtering function for transactionsTable (Transaction Date)
+                $.fn.dataTable.ext.search.push(
+                    function(settings, data, dataIndex) {
+                        var min = $('#min').val();
+                        var max = $('#max').val();
+                        var date = new Date(data[7]); // Assuming trans_date column index is 7
+
+                        if ((min === '' || min <= date) && (max === '' || date <= max)) {
+                            return true;
                         }
-                    },
-                ],
-                responsive: true,
-                columnDefs: [{
-                    targets: [4, 5, 6, 7], // Define the column indexes you want to hide on load
-                    visible: false
-                }],
-                dom: 'Bf<t>lp',
-                colVis: {
-                    buttonText: 'Column Visibility',
-                    overlayFade: 0,
-                    align: 'right'
-                }
+                        return false;
+                    }
+                );
+
+                // Apply the filtering based on the date inputs for both tables
+                $('#min, #max').on('change', function() {
+                    reservationsTable.draw();
+                    transactionsTable.draw();
+                });
             });
         </script>
 </body>

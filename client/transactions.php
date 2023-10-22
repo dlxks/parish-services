@@ -93,7 +93,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                                                 LEFT JOIN events AS ev 
                                                 ON rs.event_id = ev.id 
                                                 WHERE client_id = '$id'
-                                                ORDER BY status";
+                                                ORDER BY created_at DESC";
                                             $event_res = mysqli_query($conn, $event_stmt);
 
                                             // Display the records 
@@ -177,7 +177,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                                                     INNER JOIN services AS se 
                                                     ON tr.service_id = se.id 
                                                     WHERE client_id ='$id'
-                                                    ORDER BY status";
+                                                    ORDER BY created_at DESC";
                                             $service_res = mysqli_query($conn, $service_stmt);
 
                                             // Display the records 

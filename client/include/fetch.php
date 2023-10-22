@@ -11,3 +11,7 @@ $formattedContent = htmlspecialchars_decode($content); // Convert HTML entities 
 
 // New image path
 $logo_path = "../" . $fetch_info["logo"];
+
+
+//Current date
+$currentDate = date("Y-m-d");
