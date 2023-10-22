@@ -77,16 +77,18 @@ $fetch = mysqli_fetch_assoc($stmt);
                         </thead>
                         <tbody>
                             <?php
-                            $stmt = "SELECT rs.*, ev.event_name FROM reservations AS rs
-                            LEFT JOIN events AS ev 
-                            ON rs.event_id = ev.id
-                            WHERE status = 'approved'";
+                            $stmt = "SELECT rs.*, DATE_FORMAT(rs.event_date, '%Y-%m-%d') AS formatted_event_date, ev.event_name
+                                FROM reservations AS rs
+                                LEFT JOIN events AS ev 
+                                ON rs.event_id = ev.id
+                                WHERE status = 'approved'";
 
                             $result = mysqli_query($conn, $stmt);
 
                             // Display the records 
                             while ($row = mysqli_fetch_assoc($result)) {
                                 $id = $row['id'];
+
                             ?>
                                 <tr>
                                     <td><?= $row['transaction_id']; ?></td>
@@ -97,9 +99,13 @@ $fetch = mysqli_fetch_assoc($stmt);
                                     <td><?= $row['email']; ?></td>
                                     <td><?= $row['address']; ?></td>
                                     <td>
-                                        <?=
-                                        date('F j, Y', strtotime($row['event_date']));
+                                        <?php
+
+                                        $parsedDate = date("Y-m-d", strtotime($row['event_date']));
+                                        echo $parsedDate;
+
                                         ?>
+
                                     </td>
                                     <td>
                                         <span class="badge bg-primary fw-light text-uppercase"><?= $row['status']; ?></span>
@@ -120,6 +126,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                             }
                             ?>
                         </tbody>
+
                     </table>
                 </div>
             </div>
@@ -146,7 +153,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                         </thead>
                         <tbody>
                             <?php
-                            $stmt = "SELECT tr.*, sr.service_name 
+                            $stmt = "SELECT tr.*, DATE_FORMAT(tr.trans_date, '%Y-%m-%d') AS formatted_event_date, sr.service_name 
                             FROM transactions AS tr
                             LEFT JOIN services AS sr 
                             ON tr.service_id = sr.id
@@ -166,8 +173,11 @@ $fetch = mysqli_fetch_assoc($stmt);
                                     <td><?= $row['email']; ?></td>
                                     <td><?= $row['address']; ?></td>
                                     <td>
-                                        <?=
-                                        date('F j, Y, g:i A', strtotime($row['trans_date']));
+                                        <?php
+
+                                        $parsedDate = date("Y-m-d", strtotime($row['trans_date']));
+                                        echo $parsedDate;
+
                                         ?>
                                     </td>
                                     <td>
@@ -293,7 +303,15 @@ $fetch = mysqli_fetch_assoc($stmt);
                         var max = $('#max').val();
                         var date = new Date(data[7]); // Assuming event_date column index is 7
 
-                        if ((min === '' || min <= date) && (max === '' || date <= max)) {
+                        // Get year, month, and day from the date object
+                        var year = date.getFullYear();
+                        var month = String(date.getMonth() + 1).padStart(2, '0'); // Months are zero-based
+                        var day = String(date.getDate()).padStart(2, '0');
+
+                        // Create the "Y-m-d" formatted date string
+                        var formattedDate = year + '-' + month + '-' + day;
+
+                        if ((min === '' || min <= formattedDate) && (max === '' || formattedDate <= max)) {
                             return true;
                         }
                         return false;
@@ -305,14 +323,28 @@ $fetch = mysqli_fetch_assoc($stmt);
                     function(settings, data, dataIndex) {
                         var min = $('#min').val();
                         var max = $('#max').val();
-                        var date = new Date(data[7]); // Assuming trans_date column index is 7
+                        var date = new Date(data[7]); // Assuming event_date column index is 7
 
-                        if ((min === '' || min <= date) && (max === '' || date <= max)) {
+                        // Get year, month, and day from the date object
+                        var year = date.getFullYear();
+                        var month = String(date.getMonth() + 1).padStart(2, '0'); // Months are zero-based
+                        var day = String(date.getDate()).padStart(2, '0');
+
+                        // Create the "Y-m-d" formatted date string
+                        var formattedDate = year + '-' + month + '-' + day;
+
+                        // Format the dates to match the database format
+                        var minDate = min ? min : '0000-00-00';
+                        var maxDate = max ? max : '9999-12-31';
+
+                        if ((min === '' || minDate <= formattedDate) && (max === '' || formattedDate <= maxDate)) {
                             return true;
                         }
                         return false;
                     }
                 );
+
+
 
                 // Apply the filtering based on the date inputs for both tables
                 $('#min, #max').on('change', function() {
