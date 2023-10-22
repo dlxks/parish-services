@@ -9,6 +9,9 @@
                 <li class="nav-item">
                     <a class="nav-link" aria-current="page" href="index.php">Dashboard</a>
                 </li>
+                <?php
+                if ($fetch['role'] == "staff") {
+                ?>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                         Manage Transactions
@@ -70,6 +73,9 @@
                         <li><a class="dropdown-item" href="services.php">Services</a></li>
                     </ul>
                 </li>
+                <?php
+                }
+                ?>
 
                 <!-- Auth Check -->
                 <?php
@@ -87,10 +93,15 @@
                 <?php
                 }
                 ?>
-
+                <?php
+                if ($fetch['role'] == "staff") {
+                ?>
                 <li class="nav-item">
                     <a class="nav-link" aria-current="page" href="announcements.php">Announcements</a>
                 </li>
+                <?php
+                }
+                ?>
             </ul>
         </div>
 
@@ -125,6 +136,10 @@
                     </a>
                 </li>
 
+                <?php
+                if ($fetch['role'] == "admin") {
+                ?>
+
                 <li>
                     <hr class="dropdown-divider">
                 </li>
@@ -135,7 +150,9 @@
                         <span>Parish Information</span>
                     </a>
                 </li>
-
+                <?php
+                }
+                ?>
                 <li>
                     <hr class="dropdown-divider">
                 </li>
