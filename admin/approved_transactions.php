@@ -27,8 +27,11 @@ $fetch = mysqli_fetch_assoc($stmt);
         <?php include("include/navbar.php"); ?>
 
         <!-- Page Header -->
-        <div class="page-header px-5 py-2 text-custom-darkgreen">
-            <h3 class="fw-bolder py-2">Aprroved Transactions</h3>
+        <div class="page-header px-5 py-2 text-custom-darkgreen d-grid">
+            <div class="row">
+                <h3 class="fw-bolder py-2">Aprroved Transactions</h3>
+            </div>
+
         </div>
         <!-- End Page Header -->
 
@@ -40,19 +43,25 @@ $fetch = mysqli_fetch_assoc($stmt);
         <?php include("include/alert_banner.php"); ?>
 
         <div class="row">
-
-            <table border="0" cellspacing="5" cellpadding="5">
-                <tbody>
-                    <tr>
-                        <td>Minimum date:</td>
-                        <td><input type="date" id="min" name="min"></td>
-                    </tr>
-                    <tr>
-                        <td>Maximum date:</td>
-                        <td><input type="date" id="max" name="max"></td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="mt-2 d-flex justify-content-end">
+                <table class="rounded-2">
+                    <thead>
+                        <tr>
+                            <td class="text-uppercase fw-bold" colspan="2">Filter Data by Date:</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Start date:</td>
+                            <td><input type="date" id="min" name="min" class="form-control form-control-sm"></td>
+                        </tr>
+                        <tr>
+                            <td>End date:</td>
+                            <td><input type="date" id="max" name="max" class="form-control form-control-sm"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 
             <div class="col-lg-6 py-4">
                 <div class="py-2 w-100 bg-secondary rounded-top">
@@ -101,7 +110,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                                     <td>
                                         <?php
 
-                                        $parsedDate = date("Y-m-d", strtotime($row['event_date']));
+                                        $parsedDate = date("m/d/Y", strtotime($row['event_date']));
                                         echo $parsedDate;
 
                                         ?>
@@ -158,6 +167,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                             LEFT JOIN services AS sr 
                             ON tr.service_id = sr.id
                             WHERE status = 'approved'";
+
                             $result = mysqli_query($conn, $stmt);
 
                             // Display the records 
@@ -175,7 +185,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                                     <td>
                                         <?php
 
-                                        $parsedDate = date("Y-m-d", strtotime($row['trans_date']));
+                                        $parsedDate = date("m/d/Y", strtotime($row['trans_date']));
                                         echo $parsedDate;
 
                                         ?>
@@ -343,8 +353,6 @@ $fetch = mysqli_fetch_assoc($stmt);
                         return false;
                     }
                 );
-
-
 
                 // Apply the filtering based on the date inputs for both tables
                 $('#min, #max').on('change', function() {

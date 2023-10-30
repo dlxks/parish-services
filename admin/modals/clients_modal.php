@@ -57,6 +57,11 @@
                             <textarea id="address" name="address" class="form-control" value="<?php if (isset($_POST['address'])) echo $_POST['address']; ?>" required><?= htmlspecialchars($row['address']); ?></textarea>
                         </div>
                     </div>
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <span class="text-secondary fst-italic">New password will be firstname + "." + lastname in lowercase at reset .</span>
+                        </div>
+                    </div>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Close</button>

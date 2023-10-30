@@ -94,9 +94,9 @@ $fetch = mysqli_fetch_assoc($stmt);
                         <div class="pricing-thumb">
                             <div class="d-flex">
                                 <div>
-                                    <h3>Services</h3>
+                                    <h3>Request Document</h3>
 
-                                    <p>What do you want to do?</p>
+                                    <p>What do you want to request?</p>
                                 </div>
                             </div>
 
@@ -121,7 +121,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                             </ul>
 
                             <a class="link-fx-1 mt-4" href="services.php">
-                                <span>View More Services</span>
+                                <span>View More Documents</span>
                                 <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
                                     <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                                         <circle cx="16" cy="16" r="15.5"></circle>

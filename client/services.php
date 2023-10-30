@@ -28,7 +28,7 @@ $fetch = mysqli_fetch_assoc($stmt);
 
         <!-- Page Header -->
         <div class="page-header px-5 py-2 text-custom-darkgreen">
-            <h3 class="fw-bolder">Services</h3>
+            <h3 class="fw-bolder">Documents</h3>
         </div>
         <!-- End Page Header -->
 
@@ -48,11 +48,11 @@ $fetch = mysqli_fetch_assoc($stmt);
                         <!-- Find -->
                         <div class="col-md-4">
                             <div class="mb-3">
-                                <h6 class="text-info">Choose a Service <span class="text-danger">*</span></h6>
+                                <h6 class="text-info">Choose a Document <span class="text-danger">*</span></h6>
                                 <div class="form-group input-group">
                                     <span class="input-group-text"> <i class="bi bi-list-task"></i> </span>
                                     <select name="selectedService" class="form-select" id="selectedService" required>
-                                        <option value="" readonly>Choose a Service</option>
+                                        <option value="" readonly>Choose a Document</option>
                                         <?php
                                         $services_fetch = "SELECT * FROM services";
                                         $services_res = mysqli_query($conn, $services_fetch);
@@ -89,7 +89,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                         <div class="col-md-8">
                             <!-- Addition Information -->
                             <div>
-                                <h6 class="text-info">Reservation Information</h6>
+                                <h6 class="text-info">Transaction Information</h6>
                                 <div class="mb-3">
                                     <div class="row">
                                         <div class="col-md-4">
@@ -98,6 +98,22 @@ $fetch = mysqli_fetch_assoc($stmt);
                                                 <span class="input-group-text"> <i class="bi bi-calendar"></i> </span>
                                                 <input type="date" name="serviceDate" id="serviceDate" class="form-control" required disabled>
                                             </div>
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <label for="serviceDate" class="form-label">Requesting for <span class="text-danger">*</span></label>
+                                            <div class="form-group input-group">
+                                                <span class="input-group-text"> <i class="bi bi-list-task"></i> </span>
+                                                <select name="requestingFor" class="form-select" id="requestingFor" required disabled>
+                                                    <option value="" readonly>Requesting for who?</option>
+                                                    <option value="myself" readonly>My Self</option>
+                                                    <option value="other" readonly>Another Person</option>
+
+                                                </select>
+                                            </div>
+                                            <small>
+                                                <i><span class="text-danger">Are you requesting for yourself or for other person?.</span></i>
+                                            </small>
                                         </div>
                                     </div>
                                     <div class="row">
@@ -111,6 +127,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                                         <textarea name="serviceInfo" id="serviceInfo" class="form-control" disabled></textarea>
                                     </div>
                                 </div>
+
                             </div>
                             <!-- Client Information -->
                             <div>
@@ -216,6 +233,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                             // Remove disabled attribute
                             $('input').prop('disabled', false);
                             $('textarea').prop('disabled', false);
+                            $('select').prop('disabled', false);
                         },
                         error: function() {
                             $('#servicePrice').val('No data found');
@@ -224,6 +242,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                             // Add disabled attribute
                             $('input').prop('disabled', true);
                             $('textarea').prop('disabled', true);
+                            $('select').prop('disabled', true);
                         }
                     });
                 } else {
@@ -246,6 +265,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                 // Disable input
                 $('input').prop('disabled', true);
                 $('textarea').prop('disabled', true);
+                $('select').prop('disabled', true);
             });
 
         });
@@ -260,7 +280,7 @@ $fetch = mysqli_fetch_assoc($stmt);
         serviceDateInput.min = currentDate;
 
         // Add an event listener to the input element to update the 'min' attribute if needed
-        serviceDateInput.addEventListener('input', function () {
+        serviceDateInput.addEventListener('input', function() {
             if (this.value < currentDate) {
                 this.value = currentDate;
             }
