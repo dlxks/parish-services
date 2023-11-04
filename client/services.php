@@ -105,14 +105,30 @@ $fetch = mysqli_fetch_assoc($stmt);
                                             <div class="form-group input-group">
                                                 <span class="input-group-text"> <i class="bi bi-list-task"></i> </span>
                                                 <select name="requestingFor" class="form-select" id="requestingFor" required disabled>
-                                                    <option value="" readonly>Requesting for who?</option>
-                                                    <option value="myself" readonly>My Self</option>
-                                                    <option value="other" readonly>Another Person</option>
-
+                                                    <option value="">Requesting for who?</option>
+                                                    <option value="myself">My Self</option>
+                                                    <option value="other">Another Person</option>
                                                 </select>
                                             </div>
                                             <small>
                                                 <i><span class="text-danger">Are you requesting for yourself or for other person?.</span></i>
+                                            </small>
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <label for="serviceDate" class="form-label">Choose Relationship <span class="text-danger">*</span></label>
+                                            <div class="form-group input-group">
+                                                <span class="input-group-text"> <i class="bi bi-list-task"></i> </span>
+                                                <select name="relationshipTo" class="form-select" id="relationshipTo" required disabled>
+                                                    <option value="" readonly>Choose relationship...</option>
+                                                    <option value="child" readonly>Child</option>
+                                                    <option value="hu-wi" readonly>Husband/Wife</option>
+                                                    <option value="mo-fa" readonly>Mother/Father</option>
+
+                                                </select>
+                                            </div>
+                                            <small>
+                                                <i><span class="text-danger">If requesting for another person, choose the relationship for whom you are requesting for.</span></i>
                                             </small>
                                         </div>
                                     </div>
@@ -233,7 +249,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                             // Remove disabled attribute
                             $('input').prop('disabled', false);
                             $('textarea').prop('disabled', false);
-                            $('select').prop('disabled', false);
+                            $('#requestingFor').prop('disabled', false);
                         },
                         error: function() {
                             $('#servicePrice').val('No data found');
@@ -242,7 +258,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                             // Add disabled attribute
                             $('input').prop('disabled', true);
                             $('textarea').prop('disabled', true);
-                            $('select').prop('disabled', true);
+                            $('#requestingFor').prop('disabled', true);
                         }
                     });
                 } else {
@@ -255,6 +271,37 @@ $fetch = mysqli_fetch_assoc($stmt);
                 }
             });
 
+            $('#requestingFor').change(function() {
+                var selectedData = $(this).val();
+
+                if (selectedData === "myself") {
+                    // Disable relationshipTo and set its value to empty
+                    $('#relationshipTo').prop('disabled', true).val('');
+                } else if (selectedData === "other") {
+                    // Enable relationshipTo
+                    $('#relationshipTo').prop('disabled', false);
+
+                    $('#relationshipTo').change(function() {
+                        var selectedData = $(this).val();
+
+                        if (selectedData === "other") {
+                            // Disable textfield and set its value to empty
+                            $('#otherRelationship').prop('disabled', false);
+
+
+                        } else {
+                            // Disable textfield
+                            $('#otherRelationship').prop('disabled', true).val("");
+                        }
+                    });
+
+                } else {
+                    // Disable relationshipTo
+                    $('#relationshipTo').prop('disabled', true);
+                }
+            });
+
+
             // Reset button click event
             $('#resetBtn').click(function() {
                 // Clear selected data
@@ -265,7 +312,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                 // Disable input
                 $('input').prop('disabled', true);
                 $('textarea').prop('disabled', true);
-                $('select').prop('disabled', true);
+                $('#requestingFor').prop('disabled', true);
             });
 
         });
