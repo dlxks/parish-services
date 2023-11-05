@@ -80,7 +80,7 @@ function formatPhoneNumber($phoneNumber, $countryCode = '63')
     return $phoneNumber;
 }
 
-// ***************Update User****************
+// *************** Create Transaction ****************
 if (isset($_POST['transactBtn'])) {
 
     // Dynamic data

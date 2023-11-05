@@ -87,7 +87,7 @@ $fetch = mysqli_fetch_assoc($stmt);
 
                         <!-- Data -->
                         <div class="col-md-8">
-                            <!-- Addition Information -->
+                            <!-- Additional Information -->
                             <div>
                                 <h6 class="text-info">Transaction Information</h6>
                                 <div class="mb-3">
@@ -121,9 +121,11 @@ $fetch = mysqli_fetch_assoc($stmt);
                                                 <span class="input-group-text"> <i class="bi bi-list-task"></i> </span>
                                                 <select name="relationshipTo" class="form-select" id="relationshipTo" required disabled>
                                                     <option value="" readonly>Choose relationship...</option>
-                                                    <option value="child" readonly>Child</option>
-                                                    <option value="hu-wi" readonly>Husband/Wife</option>
-                                                    <option value="mo-fa" readonly>Mother/Father</option>
+                                                    <option value="child">Child</option>
+                                                    <option value="hu-wi">Husband/Wife</option>
+                                                    <option value="mo-fa">Mother/Father</option>
+                                                    <option value="guardian">Guardian</option>
+                                                    <option value="rel-other">Other</option>
 
                                                 </select>
                                             </div>
@@ -145,18 +147,73 @@ $fetch = mysqli_fetch_assoc($stmt);
                                 </div>
 
                             </div>
-                            <!-- Client Information -->
+                            <!-- Requestor Information -->
                             <div>
-                                <h6 class="text-info">Client Information</h6>
+
+                                <div class="row">
+                                    <small>
+                                        <i><span class="text-danger">&#40; &#42; &#41; = Required fields.</span></i>
+                                    </small>
+                                </div>
+                                <h6 class="text-info">Requestor Information</h6>
                                 <div class="row">
                                     <div class="col-md-12 mb-3">
 
-                                        <label class="form-label" for="clientName">Full Name <span class="text-danger">*</span> <small class="text-secondary"><i>(First Name Middle Initial, Last Name)</i></small></label>
+                                        <label class="form-label" for="requestorName">Full Name <span class="text-danger">*</span> <small class="text-secondary"><i>(First Name Middle Initial, Last Name)</i></small></label>
                                         <div class="form-group input-group">
                                             <span class="input-group-text"> <i class="bi bi-person"></i> </span>
-                                            <input type="text" id="clientName" name="clientName" class="form-control" value="<?php if (isset($_POST['clientName'])) echo $_POST['clientName']; ?>" placeholder="Client Full Name" required disabled />
-                                            <input type="text" name="clientId" id="clientId" value="<?= $id; ?>" class="form-control" readonly hidden>
+                                            <input type="text" id="requestorName" name="requestorName" class="form-control" value="<?php if (isset($_POST['requestorName'])) echo $_POST['requestorName']; ?>" placeholder="Requestor Full Name" required disabled />
+                                            <input type="text" name="requestorId" id="requestorId" value="<?= $id; ?>" class="form-control" readonly hidden>
                                         </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+
+                                        <label class="form-label" for="requestorEmail">Email <span class="text-secondary">(optional)</span></label>
+                                        <div class="form-group input-group">
+                                            <span class="input-group-text"> <i class="bi bi-envelope-at"></i> </span>
+                                            <input type="email" id="requestorEmail" name="requestorEmail" placeholder="Email Address" class="form-control" value="<?php if (isset($_POST['requestorEmail'])) echo $_POST['requestorEmail']; ?>" disabled />
+                                        </div>
+
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+
+                                        <label class="form-label" for="phonenumber">Phone Number <span class="text-danger">*</span></label>
+                                        <div class="form-group input-group">
+                                            <span class="input-group-text"> <i class="bi bi-telephone"></i> </span>
+                                            <input type="tel" id="requestorPhone" name="requestorPhone" placeholder="639123456789" pattern="[6]{1}[3]{1}[0-9]{10}" class="form-control" value="<?php if (isset($_POST['requestorPhone'])) echo $_POST['requestorPhone']; ?>" required disabled />
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <label class="form-label" for="requestorAddress">Full Address <span class="text-danger">*</span></label>
+                                    <div class="form-group input-group">
+                                        <span class="input-group-text"> <i class="bi bi-geo-alt"></i> </span>
+                                        <textarea id="address" name="requestorAddress" placeholder="Requestor's Current Address" class="form-control" value="<?php if (isset($_POST['clientAddress'])) echo $_POST['requestorAddress']; ?>" required disabled></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Requesting Document For -->
+                            <div>
+                                <h6 class="text-info">Client Information</h6><small class="text-secondary"><i>Please fill out the information for whom you are requesting the document for.</i></small>
+                                <div class="row">
+                                    <div class="col-md-12 mb-3">
+
+                                        <label class="form-label" for="">Full Name <span class="text-danger">*</span> <small class="text-secondary"><i>(First Name Middle Initial, Last Name)</i></small></label>
+                                        <div class="col-md-3">
+                                            <div class="form-group input-group">
+                                                <span class="input-group-text"> <i class="bi bi-person"></i> </span>
+                                                <input type="text" id="clientName" name="clientName" class="form-control" value="<?php if (isset($_POST['clientName'])) echo $_POST['clientName']; ?>" placeholder="Client Full Name" required disabled />
+                                                <input type="text" name="clientId" id="clientId" value="<?= $id; ?>" class="form-control" readonly hidden>
+                                            </div>
+                                        </div>
+
+
                                     </div>
                                 </div>
 
