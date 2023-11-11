@@ -46,7 +46,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                 <form action="actions/services_transact_action.php" method="POST" enctype="multipart/form-data">
                     <div class="row gx-5">
                         <!-- Find -->
-                        <div class="col-md-4">
+                        <div class="col-lg-4">
                             <div class="mb-3">
                                 <h6 class="text-info">Choose a Document <span class="text-danger">*</span></h6>
                                 <div class="form-group input-group">
@@ -86,7 +86,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                         </div>
 
                         <!-- Data -->
-                        <div class="col-md-8">
+                        <div class="col-lg-8">
                             <!-- Additional Information -->
                             <div>
                                 <h6 class="text-info">Transaction Information</h6>
@@ -147,7 +147,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                                 </div>
 
                             </div>
-                            <!-- Requestor Information -->
+                            <!-- Client Information -->
                             <div>
 
                                 <div class="row">
@@ -155,65 +155,16 @@ $fetch = mysqli_fetch_assoc($stmt);
                                         <i><span class="text-danger">&#40; &#42; &#41; = Required fields.</span></i>
                                     </small>
                                 </div>
-                                <h6 class="text-info">Requestor Information</h6>
+                                <h6 class="text-info">Client Information</h6>
                                 <div class="row">
                                     <div class="col-md-12 mb-3">
 
-                                        <label class="form-label" for="requestorName">Full Name <span class="text-danger">*</span> <small class="text-secondary"><i>(First Name Middle Initial, Last Name)</i></small></label>
+                                        <label class="form-label" for="clientName">Full Name <span class="text-danger">*</span> <small class="text-secondary"><i>(First Name Middle Initial, Last Name)</i></small></label>
                                         <div class="form-group input-group">
                                             <span class="input-group-text"> <i class="bi bi-person"></i> </span>
-                                            <input type="text" id="requestorName" name="requestorName" class="form-control" value="<?php if (isset($_POST['requestorName'])) echo $_POST['requestorName']; ?>" placeholder="Requestor Full Name" required disabled />
-                                            <input type="text" name="requestorId" id="requestorId" value="<?= $id; ?>" class="form-control" readonly hidden>
+                                            <input type="text" id="clientName" name="clientName" class="form-control" value="<?php if (isset($_POST['clientName'])) echo $_POST['clientName']; ?>" placeholder="Requestor Full Name" required disabled />
+                                            <input type="text" name="clientId" id="clientId" value="<?= $id; ?>" class="form-control" readonly hidden>
                                         </div>
-                                    </div>
-                                </div>
-
-                                <div class="row">
-                                    <div class="col-md-6 mb-3">
-
-                                        <label class="form-label" for="requestorEmail">Email <span class="text-secondary">(optional)</span></label>
-                                        <div class="form-group input-group">
-                                            <span class="input-group-text"> <i class="bi bi-envelope-at"></i> </span>
-                                            <input type="email" id="requestorEmail" name="requestorEmail" placeholder="Email Address" class="form-control" value="<?php if (isset($_POST['requestorEmail'])) echo $_POST['requestorEmail']; ?>" disabled />
-                                        </div>
-
-                                    </div>
-                                    <div class="col-md-6 mb-3">
-
-                                        <label class="form-label" for="phonenumber">Phone Number <span class="text-danger">*</span></label>
-                                        <div class="form-group input-group">
-                                            <span class="input-group-text"> <i class="bi bi-telephone"></i> </span>
-                                            <input type="tel" id="requestorPhone" name="requestorPhone" placeholder="639123456789" pattern="[6]{1}[3]{1}[0-9]{10}" class="form-control" value="<?php if (isset($_POST['requestorPhone'])) echo $_POST['requestorPhone']; ?>" required disabled />
-                                        </div>
-
-                                    </div>
-                                </div>
-
-                                <div class="row mb-3">
-                                    <label class="form-label" for="requestorAddress">Full Address <span class="text-danger">*</span></label>
-                                    <div class="form-group input-group">
-                                        <span class="input-group-text"> <i class="bi bi-geo-alt"></i> </span>
-                                        <textarea id="address" name="requestorAddress" placeholder="Requestor's Current Address" class="form-control" value="<?php if (isset($_POST['clientAddress'])) echo $_POST['requestorAddress']; ?>" required disabled></textarea>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Requesting Document For -->
-                            <div>
-                                <h6 class="text-info">Client Information</h6><small class="text-secondary"><i>Please fill out the information for whom you are requesting the document for.</i></small>
-                                <div class="row">
-                                    <div class="col-md-12 mb-3">
-
-                                        <label class="form-label" for="">Full Name <span class="text-danger">*</span> <small class="text-secondary"><i>(First Name Middle Initial, Last Name)</i></small></label>
-                                        <div class="col-md-3">
-                                            <div class="form-group input-group">
-                                                <span class="input-group-text"> <i class="bi bi-person"></i> </span>
-                                                <input type="text" id="clientName" name="clientName" class="form-control" value="<?php if (isset($_POST['clientName'])) echo $_POST['clientName']; ?>" placeholder="Client Full Name" required disabled />
-                                                <input type="text" name="clientId" id="clientId" value="<?= $id; ?>" class="form-control" readonly hidden>
-                                            </div>
-                                        </div>
-
-
                                     </div>
                                 </div>
 
@@ -239,7 +190,77 @@ $fetch = mysqli_fetch_assoc($stmt);
                                 </div>
 
                                 <div class="row mb-3">
-                                    <label class="form-label" for="clientAddress">Full Address <span class="text-danger">*</span></label>
+                                    <label class="form-label" for="clientAddress">Complete Address <span class="text-danger">*</span></label>
+                                    <div class="form-group input-group">
+                                        <span class="input-group-text"> <i class="bi bi-geo-alt"></i> </span>
+                                        <textarea id="address" name="clientAddress" placeholder="Requestor's Current Address" class="form-control" value="<?php if (isset($_POST['clientAddress'])) echo $_POST['clientAddress']; ?>" required disabled></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Requesting Document For -->
+                            <div>
+                                <h6 class="text-info">Requestor Information</h6><small class="text-secondary"><i>Please fill out the information for whom you are requesting the document for.</i></small>
+                                <div class="row mb-3">
+                                    <div class="col-lg-4">
+                                        <label class="form-label" for="">First Name <span class="text-danger">*</span></label>
+                                        <div class="form-group input-group">
+                                            <span class="input-group-text"> <i class="bi bi-info-circle"></i> </span>
+                                            <input type="text" id="clientFirstName" name="clientFirstName" class="form-control" value="<?php if (isset($_POST['clientFirstName'])) echo $_POST['clientFirstName']; ?>" placeholder="First Name" required disabled />
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-lg-4">
+                                        <label class="form-label" for="">Middle Name <span class="text-secondary">(optional)</span></label>
+                                        <div class="form-group input-group">
+                                            <span class="input-group-text"> <i class="bi bi-info-circle"></i> </span>
+                                            <input type="text" id="clientMiddleName" name="clientMiddleName" class="form-control" value="<?php if (isset($_POST['clientMiddleName'])) echo $_POST['clientMiddleName']; ?>" placeholder="Middle Name" required disabled />
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-4">
+                                        <label class="form-label" for="">Last Name <span class="text-danger">*</span></label>
+                                        <div class="form-group input-group">
+                                            <span class="input-group-text"> <i class="bi bi-info-circle"></i> </span>
+                                            <input type="text" id="clientLastName" name="clientLastName" class="form-control" value="<?php if (isset($_POST['clientLastName'])) echo $_POST['clientLastName']; ?>" placeholder="Last Name" required disabled />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-lg-4">
+                                        <label class="form-label" for="">Birthday <span class="text-danger">*</span></label>
+                                        <div class="form-group input-group">
+                                            <span class="input-group-text"> <i class="bi bi-calendar"></i> </span>
+                                            <input type="date" id="clientBirthday" name="clientBirthday" class="form-control" value="<?php if (isset($_POST['clientBirthday'])) echo $_POST['clientBirthday']; ?>" required disabled />
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-lg-4">
+                                        <label class="form-label" for="">Age <span class="text-danger">*</span></label>
+                                        <div class="form-group input-group">
+                                            <span class="input-group-text"> <i class="bi bi-123"></i> </span>
+                                            <input type="text" id="clientAge" name="clientAge" class="form-control" value="<?php if (isset($_POST['clientAge'])) echo $_POST['clientAge']; ?>" placeholder="Age" required disabled />
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-4">
+                                        <label class="form-label" for="">Sex <span class="text-danger">*</span></label>
+                                        <div class="form-group input-group">
+                                            <span class="input-group-text"> <i class="bi bi-info-circle"></i> </span>
+                                            <select name="clientSex" id="clientSex" class="form-control" value="<?php if (isset($_POST['clientSex'])) echo $_POST['clientSex']; ?>" placeholder="Sex" required disabled>
+                                                <option value="" readonly>Please choose</option>
+                                                <option value="male">Male</option>
+                                                <option value="female">Female</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <label class="form-label" for="clientAddress">Complete Address <span class="text-danger">*</span></label>
                                     <div class="form-group input-group">
                                         <span class="input-group-text"> <i class="bi bi-geo-alt"></i> </span>
                                         <textarea id="address" name="clientAddress" placeholder="Client's Current Address" class="form-control" value="<?php if (isset($_POST['clientAddress'])) echo $_POST['clientAddress']; ?>" required disabled></textarea>
@@ -307,6 +328,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                             $('input').prop('disabled', false);
                             $('textarea').prop('disabled', false);
                             $('#requestingFor').prop('disabled', false);
+                            $('#clientSex').prop('disabled', false);
                         },
                         error: function() {
                             $('#servicePrice').val('No data found');
@@ -316,6 +338,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                             $('input').prop('disabled', true);
                             $('textarea').prop('disabled', true);
                             $('#requestingFor').prop('disabled', true);
+                            $('#clientSex').prop('disabled', true);
                         }
                     });
                 } else {
