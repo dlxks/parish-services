@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Sep 24, 2023 at 04:02 PM
+-- Generation Time: Nov 18, 2023 at 09:20 PM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.0.28
 
@@ -117,17 +117,19 @@ CREATE TABLE `reservations` (
   `status` varchar(50) DEFAULT 'pending',
   `cancel_status` int(5) DEFAULT 0,
   `created_at` timestamp NULL DEFAULT current_timestamp(),
-  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `updated_by` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `reservations`
 --
 
-INSERT INTO `reservations` (`id`, `client_id`, `transaction_id`, `event_id`, `price`, `client_name`, `phone_number`, `email`, `address`, `event_date`, `start_time`, `end_time`, `trans_date`, `additional_info`, `remarks`, `status`, `cancel_status`, `created_at`, `updated_at`) VALUES
-(1, 2, '123123', 5, 1500.00, 'Tristan Sangangbayan', '9761459388', 'ljohnmark9@gmail.com', 'harasan', '2023-06-17', '12:00:00', '14:00:00', '2023-07-26', 'Fully paid', '<p>Please visit the Parish on or before <strong>July 26, 2023</strong> and pay the exact amount of <strong>Php 50.00</strong>.</p><h4><strong>Please present the following requirements for verification:</strong></h4><p><i>Enter all requirements here in list mode</i></p>', 'verified', 1, '2023-06-15 14:53:44', '2023-09-02 17:43:18'),
-(2, 2, '0626-238015', 5, 150.00, 'asdasd', '639123456789', 'asd@asd.com', 'asdasda', '2023-06-27', '19:19:00', '22:19:00', '2023-07-26', 'asd', '<p>Please visit the Parish on or before <strong>July 04, 2023</strong> and pay the exact amount of <strong>Php 150.00</strong>.</p><h4><strong>Please present the following requirements for verification:</strong></h4><p><i>Enter all requirements here in list mode</i></p>', 'approved', 0, '2023-06-26 10:20:27', '2023-07-19 17:34:28'),
-(4, 2, '0720-232430', 5, 5000.00, 'Ryan', '639072203266', 'ljohnmark9@gmail.com', 'Harasan', '2023-07-26', '02:48:00', '04:48:00', NULL, '', NULL, 'pending', 0, '2023-07-19 17:48:59', '2023-07-19 17:48:59');
+INSERT INTO `reservations` (`id`, `client_id`, `transaction_id`, `event_id`, `price`, `client_name`, `phone_number`, `email`, `address`, `event_date`, `start_time`, `end_time`, `trans_date`, `additional_info`, `remarks`, `status`, `cancel_status`, `created_at`, `updated_at`, `updated_by`) VALUES
+(1, 2, '123123', 5, 1500.00, 'Tristan Sangangbayan', '9761459388', 'ljohnmark9@gmail.com', 'harasan', '2023-06-17', '12:00:00', '14:00:00', '2023-07-26', 'Fully paid', '<p>Please visit the Parish on or before <strong>July 26, 2023</strong> and pay the exact amount of <strong>Php 50.00</strong>.</p><h4><strong>Please present the following requirements for verification:</strong></h4><p><i>Enter all requirements here in list mode</i></p>', 'cancelled', 0, '2023-06-15 14:53:44', '2023-11-18 19:45:22', 6),
+(2, 2, '0626-238015', 5, 150.00, 'asdasd', '639123456789', 'asd@asd.com', 'asdasda', '2023-06-27', '19:19:00', '22:19:00', '2023-07-26', 'asd', '<p>Please visit the Parish on or before <strong>July 26, 2023</strong> and pay the exact amount of <strong>Php 150.00</strong>.</p><h4><strong>Please present the following requirements for verification:</strong></h4><p><i>Enter all requirements here in list mode</i></p>', 'approved', 0, '2023-06-26 10:20:27', '2023-11-18 19:45:56', 6),
+(4, 2, '0720-232430', 5, 5000.00, 'Ryan', '639072203266', 'ljohnmark9@gmail.com', 'Harasan', '2023-07-26', '02:48:00', '04:48:00', '2023-10-11', '', '<p>Please visit the Parish on or before <strong>October 11, 2023</strong> and pay the exact amount of <strong>Php 5000.00</strong>.</p><h4><strong>Please present the following requirements for verification:</strong></h4><p><i>Enter all requirements here in list mode</i></p>', 'verified', 0, '2023-07-19 17:48:59', '2023-11-18 19:28:51', 6),
+(5, 2, '1008-230196', 5, 5000.00, 'asd', '639072203266', 'asd@asd.com', 'asdasd', '2023-09-26', '21:16:00', '20:17:00', NULL, '', NULL, 'cancelled', 0, '2023-10-08 12:16:29', '2023-11-18 19:45:18', 6);
 
 -- --------------------------------------------------------
 
@@ -198,8 +200,8 @@ CREATE TABLE `staffs` (
 --
 
 INSERT INTO `staffs` (`id`, `staff_id`, `name`, `phone_number`, `email`, `role`, `img_path`, `password`, `remember_token`, `remember_token_expiry`, `created_at`, `updated_at`) VALUES
-(1, '1234', 'Admin', '639123456789', 'admin@admin.com', 'admin', 'uploads/profile/1685862612.png', '$2y$10$9poNIf5CvNO/4VFnmvo8xuh7Yl2BDVOwVXUyJGXXoPFE6VILBZVTC', '9230d6bfb0c7e2ea417f5cc68b6a1a69', '1693683813', '2023-05-31 23:31:59', '2023-09-02 17:43:33'),
-(2, '123', 'Staffs', '639123456789', 'staff@staff.com', 'staff', NULL, '$2y$10$si5F3/rvbqleAxVxHsk63OOOAGveIYj5tgRvn1nW2R9KH/6MwncNi', NULL, NULL, '2023-06-01 14:28:25', '2023-06-04 02:58:01');
+(1, '1234', 'Admin', '639123456789', 'admin@admin.com', 'admin', 'uploads/profile/1685862612.png', '$2y$10$9poNIf5CvNO/4VFnmvo8xuh7Yl2BDVOwVXUyJGXXoPFE6VILBZVTC', '2538082175ef9b958c9897a06c7999d4', '1700346003', '2023-05-31 23:31:59', '2023-11-18 20:20:03'),
+(6, '123', 'Ryan', '639123456789', 'staff@staff.com', 'staff', 'uploads/profile/default-profile.png', '$2y$10$c28IC72..03vOZ049bNf4O3IYCJwzy0odjOVd29ghBKzT0T67g.t2', NULL, NULL, '2023-10-22 14:56:43', '2023-11-18 20:01:23');
 
 -- --------------------------------------------------------
 
@@ -242,27 +244,41 @@ CREATE TABLE `transactions` (
   `transaction_id` varchar(255) DEFAULT NULL,
   `service_id` int(11) DEFAULT NULL,
   `price` decimal(10,2) DEFAULT NULL,
-  `client_name` varchar(100) NOT NULL,
+  `requestor_name` varchar(100) NOT NULL,
   `phone_number` varchar(100) NOT NULL,
   `email` varchar(255) DEFAULT NULL,
   `address` mediumtext DEFAULT NULL,
   `trans_date` datetime DEFAULT NULL,
   `additional_info` longtext DEFAULT NULL,
+  `requesting_for` varchar(50) NOT NULL,
+  `relationship` varchar(50) DEFAULT NULL,
+  `client_fname` varchar(200) NOT NULL,
+  `client_mname` varchar(200) DEFAULT NULL,
+  `client_lname` varchar(200) NOT NULL,
+  `client_birthday` date DEFAULT NULL,
+  `client_age` varchar(20) NOT NULL,
+  `client_sex` varchar(50) NOT NULL,
+  `client_address` text NOT NULL,
   `remarks` longtext DEFAULT NULL,
   `status` varchar(100) DEFAULT NULL,
   `cancel_status` int(5) DEFAULT 0,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `updated_by` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `transactions`
 --
 
-INSERT INTO `transactions` (`id`, `client_id`, `transaction_id`, `service_id`, `price`, `client_name`, `phone_number`, `email`, `address`, `trans_date`, `additional_info`, `remarks`, `status`, `cancel_status`, `created_at`, `updated_at`) VALUES
-(1, 2, 'qwe123', 2, 50.00, 'Tristan', '09072203266', 'sangangbayant@gmail.com', 'harasan', '2023-06-16 00:00:00', 'asd', '<p>Please visit the Parish on or before <strong>June 16, 2023</strong> and pay the exact amount of <strong>Php 50.00</strong>.</p><h4><strong>Please present the following requirements for verification:</strong></h4><p><i>Enter all requirements here in list mode</i></p>', 'pending', 0, '2023-06-15 15:24:47', '2023-07-16 18:44:30'),
-(2, 2, '0626-234004', 2, 150.00, 'asdasdasd', '631234567894', 'asd@asd.com', 'asd', '2023-06-27 00:00:00', 'asd', '<p>Please visit the Parish on or before <strong>June 27, 2023</strong> and pay the exact amount of <strong>Php 150.00</strong>.</p><h4><strong>Please present the following requirements for verification:</strong></h4><p><i>Enter all requirements here in li', 'approved', 0, '2023-06-26 14:16:14', '2023-07-19 17:33:13'),
-(3, 2, '0626-234621', 3, 150.00, 'asdasd', '631234567894', 'ljohnmark9@gmail.com', 'asdasd', '2023-06-30 00:00:00', 'asdasd', '<p>Please visit the Parish on or before <strong>June 20, 2023</strong> and pay the exact amount of <strong>Php 150.00</strong>.</p><h4><strong>Please present the following requirements for verification:</strong></h4><p><i>Enter all requirements here in list mode</i></p>', 'approved', 0, '2023-06-26 14:55:09', '2023-07-19 17:33:17');
+INSERT INTO `transactions` (`id`, `client_id`, `transaction_id`, `service_id`, `price`, `requestor_name`, `phone_number`, `email`, `address`, `trans_date`, `additional_info`, `requesting_for`, `relationship`, `client_fname`, `client_mname`, `client_lname`, `client_birthday`, `client_age`, `client_sex`, `client_address`, `remarks`, `status`, `cancel_status`, `created_at`, `updated_at`, `updated_by`) VALUES
+(1, 2, 'qwe123', 2, 50.00, 'Tristan', '09072203266', 'sangangbayant@gmail.com', 'harasan', '2023-06-16 00:00:00', 'asd', '', NULL, '', NULL, '', NULL, '', '', '', '<p>Please visit the Parish on or before <strong>June 16, 2023</strong> and pay the exact amount of <strong>Php 50.00</strong>.</p><h4><strong>Please present the following requirements for verification:</strong></h4><p><i>Enter all requirements here in list mode</i></p>', 'approved', 0, '2023-06-15 15:24:47', '2023-10-08 11:53:37', NULL),
+(2, 2, '0626-234004', 2, 150.00, 'asdasdasd', '631234567894', 'asd@asd.com', 'asd', '2023-06-27 00:00:00', 'asd', '', NULL, '', NULL, '', NULL, '', '', '', '<p>Please visit the Parish on or before <strong>June 27, 2023</strong> and pay the exact amount of <strong>Php 150.00</strong>.</p><h4><strong>Please present the following requirements for verification:</strong></h4><p><i>Enter all requirements here in li', 'approved', 0, '2023-06-26 14:16:14', '2023-07-19 17:33:13', NULL),
+(3, 2, '0626-234621', 3, 150.00, 'asdasd', '631234567894', 'ljohnmark9@gmail.com', 'asdasd', '2023-06-30 00:00:00', 'asdasd', '', NULL, '', NULL, '', NULL, '', '', '', '<p>Please visit the Parish on or before <strong>June 20, 2023</strong> and pay the exact amount of <strong>Php 150.00</strong>.</p><h4><strong>Please present the following requirements for verification:</strong></h4><p><i>Enter all requirements here in list mode</i></p>', 'cancelled', 0, '2023-06-26 14:55:09', '2023-11-18 19:09:15', NULL),
+(4, 2, '1023-232479', 2, 150.00, 'Tristan M. Sangangbayan', '639072203266', 'sangangbayant@gmail.com', 'Harasan', '2023-10-24 00:00:00', 'Requesting baptismal for', '', NULL, '', NULL, '', NULL, '', '', '', '<p>Please visit the Parish on or before <strong>October 24, 2023</strong> and pay the exact amount of <strong>Php 150.00</strong>.</p><h4><strong>Please present the following requirements for verification:</strong></h4><p><i>Enter all requirements here in list mode</i></p>', 'cancelled', 0, '2023-10-22 17:23:11', '2023-11-18 16:32:45', NULL),
+(5, 2, '1119-230656', 3, 150.00, 'Tristan M. Sangangbayan', '639072203266', '', 'asd', '2023-11-21 00:00:00', '', 'myself', 'other', 'Tristan', 'Martinez', 'Sangangbayan', '2023-11-09', '21', 'male', '046 Harasan, Indang, Cavite', NULL, 'cancelled', 0, '2023-11-18 16:06:17', '2023-11-18 16:32:40', NULL),
+(6, 2, '1119-232400', 3, 150.00, 'Tristan M. Sangangbayan', '639072203266', '', 'asd', '2023-11-23 00:00:00', '', 'myself', 'other', 'Tristan', 'Martinez', 'Sangangbayan', '2023-11-21', '41', 'male', '046 Harasan, Indang, Cavite', NULL, 'cancelled', 0, '2023-11-18 16:07:14', '2023-11-18 16:32:37', NULL),
+(7, 2, '1119-237639', 3, 150.00, 'Tristan M. Sangangbayan', '639072203266', 'sangangbayant@gmail.com', 'asd', '2023-11-21 00:00:00', 'Sample', 'myself', 'other', 'Tristan', 'Martinez', 'Sangangbayan', '2023-11-23', '23', 'male', '046 Harasan, Indang, Cavite', '<p>Please visit the Parish on or before <strong>November 21, 2023</strong> and pay the exact amount of <strong>Php 150.00</strong>.</p><h4><strong>Please present the following requirements for verification:</strong></h4><p><i>Enter all requirements here in list mode</i></p><ul><li><i>Sample</i></li></ul>', 'verified', 0, '2023-11-18 16:08:43', '2023-11-18 19:43:07', 6);
 
 -- --------------------------------------------------------
 
@@ -291,7 +307,7 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `first_name`, `middle_name`, `last_name`, `phone_number`, `email`, `address`, `password`, `role`, `remember_token`, `remember_token_expiry`, `created_at`, `updated_at`) VALUES
-(2, 'Tristan', 'Martinez', 'Sangangbayan', '639072203266', 'sangangbayant@gmail.com', '046 Harasan, Indang, Cavite', '$2y$10$/0PG7V6TcBDusqlFfVTonemqEone7ij0ugW1bto1JCzAegup0Cybu', 'client', 'c4cd86e61f9d73326939382897806144', '1695571293', '2023-06-01 15:26:59', '2023-09-24 14:01:33');
+(8, 'Tristan', '', 'Sangangbayan', '639072203266', '', 'Harasan', '$2y$10$ckYHFe.bgSabC9AjZREDa.bc6U.JsKhb9cTX4FNjG9vTGq/uctatq', 'client', 'e0832dc357b55746e067089c11fba763', '1700345764', '2023-11-18 20:05:48', '2023-11-18 20:16:04');
 
 --
 -- Indexes for dumped tables
@@ -383,7 +399,7 @@ ALTER TABLE `parish_info`
 -- AUTO_INCREMENT for table `reservations`
 --
 ALTER TABLE `reservations`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `roles`
@@ -401,7 +417,7 @@ ALTER TABLE `services`
 -- AUTO_INCREMENT for table `staffs`
 --
 ALTER TABLE `staffs`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `status`
@@ -413,13 +429,13 @@ ALTER TABLE `status`
 -- AUTO_INCREMENT for table `transactions`
 --
 ALTER TABLE `transactions`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

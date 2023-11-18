@@ -9,3 +9,17 @@ Church Email: stfrancisgentri@gmail.com
 Church Number: +63 976 036 5475
 
 Church Address: Gov Ferrer Dr, Sampalucan, General Trias, Cavite, Philippines, 4107
+
+
+
+
+Client:
+639072203266
+password
+
+Staff:
+admin@admin.com
+password
+
+staff@staff.com
+password
