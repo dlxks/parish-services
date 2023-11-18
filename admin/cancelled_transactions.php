@@ -50,7 +50,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                             <tr>
                                 <th class="text-center">Transaction ID</th>
                                 <th>Event</th>
-                                <th>Client Name</th>
+                                <th>Requestor Name</th>
                                 <th>To Pay</th>
                                 <th>Contact Number</th>
                                 <th>Email</th>
@@ -104,7 +104,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                             <tr>
                                 <th class="text-center">Transaction ID</th>
                                 <th>Service</th>
-                                <th>Client Name</th>
+                                <th>Requestor Name</th>
                                 <th>To Pay</th>
                                 <th>Contact Number</th>
                                 <th>Email</th>
@@ -130,7 +130,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                                 <tr>
                                     <td><?= $row['transaction_id']; ?></td>
                                     <td><?= $row['service_name']; ?></td>
-                                    <td><?= $row['client_name']; ?></td>
+                                    <td><?= $row['requestor_name']; ?></td>
                                     <td><?= $row['price']; ?></td>
                                     <td><?= $row['phone_number']; ?></td>
                                     <td><?= $row['email']; ?></td>

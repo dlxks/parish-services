@@ -3,7 +3,7 @@ ob_start();
 
 require_once('../../config.php');
 
-// ***************Add User****************
+// ***************Add ****************
 if (isset($_POST['create_service'])) {
 
     // Data from POST
@@ -39,7 +39,7 @@ if (isset($_POST['create_service'])) {
     }
 }
 
-// ***************Update User****************
+// ***************Update Service****************
 if (isset($_POST['update_service'])) {
 
     // Data from POST
@@ -71,7 +71,7 @@ if (isset($_POST['update_service'])) {
     }
 }
 
-// ***************Remove User****************
+// ***************Remove Service****************
 if (isset($_POST['remove_service'])) {
     // Data from POST
     $data_id = mysqli_real_escape_string($conn, $_POST['data_id']);

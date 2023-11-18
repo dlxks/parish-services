@@ -164,3 +164,82 @@ if (isset($_POST['remove_staff'])) {
         exit();
     }
 }
+
+// ***************Remove User****************
+if (isset($_POST['remove_staff'])) {
+    // Data from POST
+    $user_id = mysqli_real_escape_string($conn, $_POST['user_id']);
+
+    // Check if there is an active session
+    if (isset($_SESSION['staff_id'])) {
+        $message = "Cannot remove user with an active session.";
+        setcookie('data_err_message', $message, time() + 15, '/');
+        setcookie('data_message_class', 'alert-danger', time() + 15, '/');
+        header("location: ../staff.php");
+        exit();
+    }
+
+    // check if remember token is valid
+    if (isset($_COOKIE['remember_token'])) {
+        $token = $_COOKIE['remember_token'];
+        $query = "SELECT * FROM staffs WHERE remember_token='$token'";
+        $result = mysqli_query($conn, $query);
+        if (mysqli_num_rows($result) == 1) {
+            $user = mysqli_fetch_assoc($result);
+            $expiry_time = date($user['remember_token_expiry']);
+
+            if (time() > $expiry_time) {
+                // token has expired, destroy session and remove token
+                session_unset();
+                session_destroy();
+                $query = "UPDATE staffs SET remember_token = NULL, remember_token_expiry = NULL WHERE id=" . $user['id'];
+                mysqli_query($conn, $query);
+                setcookie('remember_token', '', time() - (60 * 60 * 2), '/');
+                header("Location: ../login/index.php"); //redirect to authorizer login page
+                exit;
+            }
+            // refresh token expiration time
+            $new_expiry_time = time() + 7200;
+            $query = "UPDATE staffs SET remember_token_expiry='" .  $new_expiry_time . "' WHERE id=" . $user['id'];
+            mysqli_query($conn, $query);
+            setcookie('remember_token', $token, $new_expiry_time, '/');
+            $_SESSION['userinfo'] = $user['email'];
+            $_SESSION['staff_id'] = $user['id'];
+        } else {
+            // token is invalid, remove it
+            setcookie('remember_token', '', time() - (60 * 60 * 2), '/');
+        }
+    }
+
+    // Check if there is an active session again after token check
+    if (isset($_SESSION['staff_id'])) {
+        $message = "Cannot remove user with an active session.";
+        setcookie('data_err_message', $message, time() + 15, '/');
+        setcookie('data_message_class', 'alert-danger', time() + 15, '/');
+        header("location: ../staff.php");
+        exit();
+    }
+
+    // If no active session, proceed with deletion
+    $stmt = "DELETE FROM staffs WHERE id = '$user_id'";
+    $qry = mysqli_query($conn, $stmt) or die(mysqli_error($conn));
+
+    // If Deleting failed
+    if (!$qry) {
+        $message = "User is not removed.";
+        setcookie('data_err_message', $message, time() + 15, '/');
+        setcookie('data_message_class', 'alert-danger', time() + 15, '/');
+
+        // Redirect 
+        header("location: ../staff.php");
+        exit();
+    } else { // Deleting user success
+        $message = "User has been removed.";
+        setcookie('data_err_message', $message, time() + 15, '/');
+        setcookie('data_message_class', 'alert-success', time() + 15, '/');
+
+        // Redirect 
+        header("location: ../staff.php");
+        exit();
+    }
+}

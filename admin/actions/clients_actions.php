@@ -60,21 +60,34 @@ if (isset($_POST['client_reset_password'])) {
     }
 }
 
-// ***************Remove User****************
 if (isset($_POST['remove_client'])) {
     $user_id = mysqli_real_escape_string($conn, $_POST['user_id']);
 
+    // Check if there is an active session for the user
+    $query = "SELECT * FROM users WHERE id = $user_id AND remember_token IS NOT NULL";
+    $result = mysqli_query($conn, $query);
+
+    if (mysqli_num_rows($result) > 0) {
+        $message = "Cannot remove user with an active session.";
+        setcookie('data_err_message', $message, time() + 15, '/');
+        setcookie('data_message_class', 'alert-danger', time() + 15, '/');
+        header("Location: ../clients.php");
+        exit();
+    }
+
+    // Perform deletion
     $stmt = $conn->prepare("DELETE FROM users WHERE id = ?");
     $stmt->bind_param("i", $user_id);
     $qry = $stmt->execute();
 
+    // If Deleting failed
     if (!$qry) {
         $message = "User is not removed.";
         setcookie('data_err_message', $message, time() + 15, '/');
         setcookie('data_message_class', 'alert-danger', time() + 15, '/');
         header("Location: ../clients.php");
         exit();
-    } else {
+    } else { // Deleting user success
         $message = "User has been removed.";
         setcookie('data_err_message', $message, time() + 15, '/');
         setcookie('data_message_class', 'alert-success', time() + 15, '/');

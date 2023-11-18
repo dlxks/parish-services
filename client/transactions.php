@@ -62,7 +62,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                         <div class="row mb-4 gy-2">
                             <!-- Buttons -->
                             <a href="events.php" class="btn new-btn2 rounded-pill">Make Reservation</a>
-                            <a href="services.php" class="btn new-btn rounded-pill">View Services</a>
+                            <a href="services.php" class="btn new-btn rounded-pill">Request Documents</a>
                         </div>
                     </div>
 
@@ -156,14 +156,14 @@ $fetch = mysqli_fetch_assoc($stmt);
                         <div class="row">
                             <div class="p-2 bg-white shadow rounded">
                                 <div class="px-4 py-2 transaction-header">
-                                    <h6 class="text-dark">Services</h6>
+                                    <h6 class="text-dark">Transactions</h6>
                                 </div>
                                 <div class="table table-responsive">
                                     <table class="table my-3">
                                         <thead>
                                             <tr>
                                                 <th class="text-center">Transaction No.</th>
-                                                <th>Service</th>
+                                                <th>Document Type</th>
                                                 <th>Rate/Price</th>
                                                 <th>Claim Date</th>
                                                 <th>Status</th>

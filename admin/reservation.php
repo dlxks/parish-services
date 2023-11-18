@@ -70,6 +70,7 @@ $formattedTransDate = date("Y-m-d", strtotime($transDate));
                                 <div class="form-group input-group">
                                     <span class="input-group-text"> <i class="bi bi-info-square"></i> </span>
                                     <input type="text" class="form-control d-none" id="data_id" name="data_id" value="<?= $data_id; ?>" required readonly>
+                                    <input type="text" class="form-control d-none" id="staff_id" name="staff_id" value="<?= $id ?>" required readonly>
                                     <input type="text" class="form-control d-none" id="transaction_id" name="transaction_id" value="<?= $data_fetch['transaction_id']; ?>" required readonly>
                                     <input type="text" class="form-control text-secondary" id="eventName" name="eventName" value="<?= $data_fetch['event_name']; ?>" required readonly>
                                 </div>
@@ -120,7 +121,7 @@ $formattedTransDate = date("Y-m-d", strtotime($transDate));
                             </div>
 
                             <div class="col-md-12">
-                                <label for="clientName" class="form-label">Client Name</label>
+                                <label for="clientName" class="form-label">Requestor Name</label>
                                 <div class="form-group input-group">
                                     <span class="input-group-text"> <i class="bi bi-person-circle"></i> </span>
                                     <input type="text" class="form-control text-secondary" id="clientName" name="clientName" value="<?= $data_fetch['client_name']; ?>" required readonly>

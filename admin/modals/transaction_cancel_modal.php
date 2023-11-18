@@ -40,10 +40,10 @@
                         </div>
 
                         <div class="col-md-12">
-                            <label for="clientName" class="form-label">Client Name</label>
+                            <label for="clientName" class="form-label">Requestor Name</label>
                             <div class="form-group input-group">
                                 <span class="input-group-text"> <i class="bi bi-person-circle"></i> </span>
-                                <input type="text" class="form-control text-secondary" id="clientName" name="clientName" value="<?= $row['client_name']; ?>" required readonly>
+                                <input type="text" class="form-control text-secondary" id="clientName" name="clientName" value="<?= $row['requestor_name']; ?>" required readonly>
                             </div>
                         </div>
 

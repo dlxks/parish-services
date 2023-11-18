@@ -111,14 +111,14 @@ $formattedDate = date("Y-m-d", strtotime($transDate));
                             </div>
 
                             <div class="d-flex justify-content-between">
-                                <h5>Client Information</h5>
+                                <h6 class="text-info">Client Information</h6>
                             </div>
 
                             <div class="col-md-12">
                                 <label for="clientName" class="form-label">Client Name</label>
                                 <div class="form-group input-group">
                                     <span class="input-group-text"> <i class="bi bi-person-circle"></i> </span>
-                                    <input type="text" class="form-control text-secondary" id="clientName" name="clientName" value="<?= $data_fetch['client_name']; ?>" required readonly>
+                                    <input type="text" class="form-control text-secondary" id="clientName" name="clientName" value="<?= $data_fetch['requestor_name']; ?>" required readonly>
                                 </div>
                             </div>
 
@@ -145,11 +145,83 @@ $formattedDate = date("Y-m-d", strtotime($transDate));
                                     <textarea name="clientAddress" id="clientAddress" class="form-control" rows="5" required readonly><?= $data_fetch['address']; ?></textarea>
                                 </div>
                             </div>
+
+                            <!-- Requesting Document For -->
+                            <div>
+                                <h6 class="text-info">Requestor Information</h6><small class="text-secondary"><i>Please fill out the information for whom you are requesting the document for.</i></small>
+                                <div class="row mb-3">
+                                    <div class="col-lg-4">
+                                        <label class="form-label" for="">First Name <span class="text-danger">*</span></label>
+                                        <div class="form-group input-group">
+                                            <span class="input-group-text"> <i class="bi bi-info-circle"></i> </span>
+                                            <input type="text" id="requestorFirstName" name="requestorFirstName" class="form-control" value="<?= $data_fetch['client_fname']; ?>" placeholder="First Name" required readonly />
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-lg-4">
+                                        <label class="form-label" for="">Middle Name <span class="text-secondary">(optional)</span></label>
+                                        <div class="form-group input-group">
+                                            <span class="input-group-text"> <i class="bi bi-info-circle"></i> </span>
+                                            <input type="text" id="requestorMiddleName" name="requestorMiddleName" class="form-control" value="<?= $data_fetch['client_mname']; ?>" placeholder="Middle Name" required readonly />
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-4">
+                                        <label class="form-label" for="">Last Name <span class="text-danger">*</span></label>
+                                        <div class="form-group input-group">
+                                            <span class="input-group-text"> <i class="bi bi-info-circle"></i> </span>
+                                            <input type="text" id="requestorLastName" name="requestorLastName" class="form-control" value="<?= $data_fetch['client_lname']; ?>" placeholder="Last Name" required readonly />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-lg-4">
+                                        <label class="form-label" for="">Birthday <span class="text-danger">*</span></label>
+                                        <div class="form-group input-group">
+                                            <span class="input-group-text"> <i class="bi bi-calendar"></i> </span>
+                                            <input type="date" id="requestorBirthday" name="requestorBirthday" class="form-control" value="<?= $data_fetch['client_birthday']; ?>" required readonly />
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-lg-4">
+                                        <label class="form-label" for="">Age <span class="text-danger">*</span></label>
+                                        <div class="form-group input-group">
+                                            <span class="input-group-text"> <i class="bi bi-123"></i> </span>
+                                            <input type="number" id="requestorAge" name="requestorAge" class="form-control" value="<?= $data_fetch['client_age']; ?>" placeholder="Age" required readonly />
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-4">
+                                        <label class="form-label" for="">Sex <span class="text-danger">*</span></label>
+                                        <div class="form-group input-group">
+                                            <span class="input-group-text"> <i class="bi bi-info-circle"></i> </span>
+                                            <input type="text" id="requestorSex" name="requestorSex" class="form-control" value="<?= $data_fetch['client_sex']; ?>" placeholder="Sex" required readonly />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <label class="form-label" for="requestorAddress">Complete Address <span class="text-danger">*</span></label>
+                                    <div class="form-group input-group">
+                                        <span class="input-group-text"> <i class="bi bi-geo-alt"></i> </span>
+                                        <textarea id="requestorAddress" name="requestorAddress" placeholder="Client's Current Address" class="form-control" required readonly><?= $data_fetch['client_address']; ?></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <small>
+                                        <i><span class="text-danger">&#40; &#42; &#41; = Required fields.</span></i>
+                                    </small>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="mt-4 pt-2 d-flex justify-content-end">
                             <a href="transactions.php" class="btn btn-secondary rounded-pill "> <i class="bi bi-caret-left me-1"></i>Back to Transactions</a>
-                            <input type="submit" class="btn btn-danger rounded-pill ms-1" name="cancel_reservation" value="Cancel Request" <?php if ($data_fetch['status'] !== "pending" || $data_fetch['cancel_status'] !== 1) {
+                            <input type="submit" class="btn btn-danger rounded-pill ms-1" name="cancel_transaction" value="Cancel Request" <?php if ($data_fetch['status'] !== "pending" || $data_fetch['cancel_status'] != 0) {
                                                                                                                                                 echo "disabled";
                                                                                                                                             } ?>>
                             <a href="transaction_receipt.php?data_id=<?= $data_id; ?>" class="btn btn-success rounded-pill ms-1" <?php if ($data_fetch['status'] !== "verified") {

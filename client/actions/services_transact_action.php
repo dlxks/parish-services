@@ -87,12 +87,30 @@ if (isset($_POST['transactBtn'])) {
     $clientId = $_POST['clientId'];
     $serviceId = $_POST['selectedService'];
     $servicePrice = $_POST['servicePrice'];
+
+    //Transaction Information
     $serviceDate = $_POST['serviceDate'];
+    $requestingFor = $_POST['requestingFor'];
     $serviceInfo = $_POST['serviceInfo'];
+
+    if ($requestingFor == "other") {
+        $relationshipTo = $_POST['relationshipTo'];
+    }
+
+    //Requestor
     $clientName = $_POST['clientName'];
     $clientEmail = $_POST['clientEmail'];
     $clientPhone = $_POST['clientPhone'];
     $clientAddress = $_POST['clientAddress'];
+
+    //Client
+    $requestorFirstName = $_POST['requestorFirstName'];
+    $requestorMiddleName = $_POST['requestorMiddleName'];
+    $requestorLastName = $_POST['requestorLastName'];
+    $requestorBirthday = $_POST['requestorBirthday'];
+    $requestorAge = $_POST['requestorAge'];
+    $requestorSex = $_POST['requestorSex'];
+    $requestorAddress = $_POST['requestorAddress'];
 
     // Static data
     $status = "pending";
@@ -101,23 +119,33 @@ if (isset($_POST['transactBtn'])) {
     $uniqueID = generateRandomID();
     $transactionID = date('md') . '-' . date('y') . $uniqueID;
 
-    // Reservation check
+    // Transaction check
     $trans_check = "SELECT * FROM transactions WHERE client_id = '$clientId' AND service_id = '$serviceId' AND status = 'pending' AND cancel_status = 0";
     $trans_res = mysqli_query($conn, $trans_check) or die(mysqli_error($conn));
 
-    if (mysqli_num_rows($trans_res) > 0) {
+    if (mysqli_num_rows($trans_res) > 4) {
         // Check if a transaction already exists.
-        $message = "You already have a pending transaction for this. Please wait for approval or cancel the initial transaction.";
+        $message = "You are only allowed to have 5 pending transactions. Wait for the approval or of your initial requests or request to cancel you pending requests before you can create new request.";
         setcookie('data_err_message', $message, time() + 30, '/');
         setcookie('data_message_class', 'alert-danger', time() + 30, '/');
         header("Location: ../services.php");
         exit();
     } else {
         $trans_qry = "INSERT INTO transactions 
-            (client_id, transaction_id, service_id, price, client_name, phone_number, email, address, trans_date, additional_info, status)
-            VALUES
-            ('$clientId', '$transactionID', $serviceId, '$servicePrice', '$clientName', '$clientPhone', '$clientEmail', '$clientAddress', '$serviceDate', '$serviceInfo', '$status')
-            ";
+        (client_id, transaction_id, service_id, price, requestor_name, phone_number, email, address, trans_date, additional_info, requesting_for, relationship, client_fname, client_mname, client_lname, client_birthday, client_age, client_sex, client_address, status)
+        VALUES
+        ('$clientId', '$transactionID', $serviceId, '$servicePrice', '$clientName', '$clientPhone', '$clientEmail', '$clientAddress', '$serviceDate', '$serviceInfo', '$requestingFor', ";
+
+        // Add relationshipTo in INSERT if applicable
+        if ($requestingFor == "other") {
+            $trans_qry .= "'$relationshipTo', ";
+        } else {
+            // Handle empty case or provide a default value
+            $trans_qry .= "'other', ";
+        }
+
+        $trans_qry .= "'$requestorFirstName', '$requestorMiddleName', '$requestorLastName', '$requestorBirthday', '$requestorAge', '$requestorSex', '$requestorAddress', '$status')";
+
         $trans_sql = mysqli_query($conn, $trans_qry) or die(mysqli_error($conn));
 
         if ($trans_sql) {
@@ -132,23 +160,23 @@ if (isset($_POST['transactBtn'])) {
                     You requested a service with transaction number " . $transactionID . ". You cannot cancel this request once it has been approved. Thank you!
                     ";
                 // sendSMS($recipientPhone, $message);
+            }
 
-                // If there is email
-                if ($clientEmail != NULL || $clientEmail != "") {
-                    $userEmail = $clientEmail;
-                    $mailSubject = "Transaction Request Update";
-                    $mailBody = "
-                        <h3>Hello  " . $clientName . ",</h3>
-                        <p>
-                        You requested a service with transaction number <b>" . $transactionID . "</b>. You cannot cancel this request once it has been approved. Thank you!</p>
-                        <br>
-                        <p>Thank you!</p>
-                        <br>
-                        <p>Regards,</p>
-                        <p>St. Francis of Assisi Parish Church</p>
-                        ";
-                    mailMessage($mailSubject, $mailBody, $userEmail);
-                }
+            // If there is email
+            if ($clientEmail != NULL || $clientEmail != "") {
+                $userEmail = $clientEmail;
+                $mailSubject = "Transaction Request Update";
+                $mailBody = "
+                    <h3>Hello  " . $clientName . ",</h3>
+                    <p>
+                    You requested a service with transaction number <b>" . $transactionID . "</b>. You cannot cancel this request once it has been approved. Thank you!</p>
+                    <br>
+                    <p>Thank you!</p>
+                    <br>
+                    <p>Regards,</p>
+                    <p>St. Francis of Assisi Parish Church</p>
+                    ";
+                mailMessage($mailSubject, $mailBody, $userEmail);
             }
 
             $message = "Reservation request success! Email and/or SMS has been sent for reference.";

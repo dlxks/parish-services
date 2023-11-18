@@ -163,7 +163,7 @@ if (isset($_POST['cancel_transaction'])) {
 
         $recipientPhone = $formattedNumber;
         $message = "
-        Hello  " . $fetch_data_row['client_name'] . ",<br>
+        Hello  " . $fetch_data_row['requestor_name'] . ",<br>
         Your request to cancel transaction " . $fetch_data_row['transaction_id'] . " has been approved.
         ";
         // sendSMS($recipientPhone, $message);
@@ -173,7 +173,7 @@ if (isset($_POST['cancel_transaction'])) {
             $userEmail = $clientEmail;
             $mailSubject = "Transaction Cancellation Request Update";
             $mailBody = "
-        <h3>Hello  " . $fetch_data_row['client_name'] . ",</h3>
+        <h3>Hello  " . $fetch_data_row['requestor_name'] . ",</h3>
         <p>Your request to cancel transaction <b>" . $fetch_data_row['transaction_id'] . "</b> has been approved.</p>
         <br>
         <p>Thank you!</p>

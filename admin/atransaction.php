@@ -14,10 +14,12 @@ $fetch = mysqli_fetch_assoc($stmt);
 
 // Get announcement id
 $data_id = $_GET['transaction_id'];
-$data_stmt = mysqli_query($conn, "SELECT tr.*, sr.service_name 
+$data_stmt = mysqli_query($conn, "SELECT tr.*, sr.service_name, st.name as staff_name 
 FROM transactions as tr
     LEFT JOIN services as sr
     ON tr.service_id = sr.id
+    LEFT JOIN staffs as st
+    ON tr.updated_by = st.id
 WHERE tr.id = $data_id LIMIT 1
 ") or die(mysqli_error($conn));
 $data_fetch = mysqli_fetch_assoc($data_stmt);
@@ -25,6 +27,7 @@ $data_fetch = mysqli_fetch_assoc($data_stmt);
 
 $transDate = $data_fetch["trans_date"];
 $formattedDate = date("Y-m-d", strtotime($transDate));
+
 
 ?>
 
@@ -61,12 +64,18 @@ $formattedDate = date("Y-m-d", strtotime($transDate));
                         <h5>Transaction Number: <span class="text-primary"><?= $data_fetch['transaction_id']; ?></h5>
                         <a href="approved_transactions.php" class="rounded-pill link-secondary"><i class="bi bi-x-lg"></i></a>
                     </div>
+                    <div>
+                        <span class="text-secondary fw-bold">Approved By: </span>
+                        <span class="text-secondary fst-italic"><?= $data_fetch['staff_name']; ?></span>
+                    </div>
+
                     <form method="POST" action="actions/process_transaction.php" enctype="multipart/form-data">
                         <div class="row g-3">
                             <div class="col-md-4">
                                 <label for="serviceName" class="form-label">Service</label>
                                 <div class="form-group input-group">
                                     <span class="input-group-text"> <i class="bi bi-info-square"></i> </span>
+                                    <input type="text" class="form-control d-none" id="staff_id" name="staff_id" value="<?= $id ?>" required readonly>
                                     <input type="text" class="form-control d-none" id="data_id" name="data_id" value="<?= $data_id; ?>" required readonly>
                                     <input type="text" class="form-control d-none" id="transaction_id" name="transaction_id" value="<?= $data_fetch['transaction_id']; ?>" required readonly>
                                     <input type="text" class="form-control text-secondary" id="serviceName" name="serviceName" value="<?= $data_fetch['service_name']; ?>" required readonly>
@@ -98,14 +107,14 @@ $formattedDate = date("Y-m-d", strtotime($transDate));
                             </div>
 
                             <div class="d-flex justify-content-between">
-                                <h5>Client Information</h5>
+                                <h5 class="text-info">Client Information</h5>
                             </div>
 
                             <div class="col-md-12">
-                                <label for="clientName" class="form-label">Client Name</label>
+                                <label for="clientName" class="form-label">Requestor Name</label>
                                 <div class="form-group input-group">
                                     <span class="input-group-text"> <i class="bi bi-person-circle"></i> </span>
-                                    <input type="text" class="form-control text-secondary" id="clientName" name="clientName" value="<?= $data_fetch['client_name']; ?>" required readonly>
+                                    <input type="text" class="form-control text-secondary" id="clientName" name="clientName" value="<?= $data_fetch['requestor_name']; ?>" required readonly>
                                 </div>
                             </div>
 
@@ -133,56 +142,129 @@ $formattedDate = date("Y-m-d", strtotime($transDate));
                                 </div>
                             </div>
 
-                            <div class="d-flex justify-content-between">
-                                <h5>Remarks</h5>
-                            </div>
+                            <!-- Requesting Document For -->
+                            <div>
+                                <h6 class="text-info">Requestor Information</h6><small class="text-secondary"><i>Please fill out the information for whom you are requesting the document for.</i></small>
+                                <div class="row mb-3">
+                                    <div class="col-lg-4">
+                                        <label class="form-label" for="">First Name <span class="text-danger">*</span></label>
+                                        <div class="form-group input-group">
+                                            <span class="input-group-text"> <i class="bi bi-info-circle"></i> </span>
+                                            <input type="text" id="requestorFirstName" name="requestorFirstName" class="form-control" value="<?= $data_fetch['client_fname']; ?>" placeholder="First Name" required />
+                                        </div>
+                                    </div>
 
-                            <div class="col-md-8">
-                                <label for="transactionRemarks" class="form-label">Instructions/Transaction Details</label>
-                                <div class="form-group input-group">
-                                    <?php
-                                    $visitationDate = date("F d, Y", strtotime($transDate));
-                                    $toPayAmount  = $data_fetch['price'];;
 
-                                    include('include/information_content.php');
-                                    $formattedContent = htmlspecialchars_decode($remarksBody); // Convert HTML entities back to their original form
+                                    <div class="col-lg-4">
+                                        <label class="form-label" for="">Middle Name <span class="text-secondary">(optional)</span></label>
+                                        <div class="form-group input-group">
+                                            <span class="input-group-text"> <i class="bi bi-info-circle"></i> </span>
+                                            <input type="" id="requestorMiddleName" name="requestorMiddleName" class="form-control" value="<?= $data_fetch['client_mname']; ?>" placeholder="Middle Name" required />
+                                        </div>
+                                    </div>
 
-                                    ?>
-                                    <textarea name="transactionRemarks" id="editor" class="form-control">
-                                        <?= $formattedContent; ?>
-                                    </textarea>
+                                    <div class="col-lg-4">
+                                        <label class="form-label" for="">Last Name <span class="text-danger">*</span></label>
+                                        <div class="form-group input-group">
+                                            <span class="input-group-text"> <i class="bi bi-info-circle"></i> </span>
+                                            <input type="text" id="requestorLastName" name="requestorLastName" class="form-control" value="<?= $data_fetch['client_lname']; ?>" placeholder="Last Name" required />
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
 
-                            <div class="col-md-4">
-                                <label for="transactionStatus" class="form-label">Status</label>
-                                <div class="form-group input-group">
-                                    <span class="input-group-text"> <i class="bi bi-check-circle"></i> </span>
-                                    <select id="transactionStatus" class="form-select" name="transactionStatus" required>
-                                        <option disabled>Choose status...</option>
-                                        <?php
-                                        $sts_stmt = "SELECT * FROM status WHERE status_for = 'transactions' AND status != 'pending'";
-                                        $sts_qry = mysqli_query($conn, $sts_stmt) or die(mysqli_error($conn));
-
-                                        while ($sts_row = mysqli_fetch_assoc($sts_qry)) {
-                                        ?>
-                                            <option value="<?= $sts_row['status'] ?>" <?php if ($data_fetch['status'] === $sts_row['status']) echo "selected"; ?>><?= $sts_row['status'] ?></option>
-                                        <?php
-                                        }
-                                        ?>
-                                    </select>
+                            <div class="row mb-3">
+                                <div class="col-lg-4">
+                                    <label class="form-label" for="">Birthday <span class="text-danger">*</span></label>
+                                    <div class="form-group input-group">
+                                        <span class="input-group-text"> <i class="bi bi-calendar"></i> </span>
+                                        <input type="date" id="requestorBirthday" name="requestorBirthday" class="form-control" value="<?= $data_fetch['client_birthday']; ?>" required />
+                                    </div>
                                 </div>
+
+
+                                <div class="col-lg-4">
+                                    <label class="form-label" for="">Age <span class="text-danger">*</span></label>
+                                    <div class="form-group input-group">
+                                        <span class="input-group-text"> <i class="bi bi-123"></i> </span>
+                                        <input type="number" id="requestorAge" name="requestorAge" class="form-control" value="<?= $data_fetch['client_age']; ?>" placeholder="Age" required />
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-4">
+                                    <label class="form-label" for="">Sex <span class="text-danger">*</span></label>
+                                    <div class="form-group input-group">
+                                        <span class="input-group-text"> <i class="bi bi-info-circle"></i> </span>
+                                        <input type="text" id="requestorSex" name="requestorSex" class="form-control" value="<?= $data_fetch['client_sex']; ?>" placeholder="Sex" required />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <label class="form-label" for="requestorAddress">Complete Address <span class="text-danger">*</span></label>
+                                <div class="form-group input-group">
+                                    <span class="input-group-text"> <i class="bi bi-geo-alt"></i> </span>
+                                    <textarea id="requestorAddress" name="requestorAddress" placeholder="Client's Current Address" class="form-control" required><?= $data_fetch['client_address']; ?></textarea>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <small>
+                                    <i><span class="text-danger">&#40; &#42; &#41; = Required fields.</span></i>
+                                </small>
                             </div>
                         </div>
 
-                        <div class="mt-4 pt-2 d-flex justify-content-end">
-                            <a href="approved_transactions.php" class="btn btn-secondary rounded-pill "> <i class="bi bi-caret-left me-1"></i>Approved Transactions</a>
-                            <input type="submit" class="btn btn-success rounded-pill ms-1" name="verify_transaction_btn" value="Verify">
+                        <div class="d-flex justify-content-between">
+                            <h5>Remarks</h5>
+                        </div>
+
+                        <div class="col-md-8">
+                            <label for="transactionRemarks" class="form-label">Instructions/Transaction Details</label>
+                            <div class="form-group input-group">
+                                <?php
+                                $visitationDate = date("F d, Y", strtotime($transDate));
+                                $toPayAmount  = $data_fetch['price'];;
+
+                                include('include/information_content.php');
+                                $formattedContent = htmlspecialchars_decode($data_fetch['remarks']); // Convert HTML entities back to their original form
+
+                                ?>
+                                <textarea name="transactionRemarks" id="editor" class="form-control">
+                                    <?= $formattedContent; ?>
+                                </textarea>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label for="transactionStatus" class="form-label">Status</label>
+                            <div class="form-group input-group">
+                                <span class="input-group-text"> <i class="bi bi-check-circle"></i> </span>
+                                <select id="transactionStatus" class="form-select" name="transactionStatus" required>
+                                    <option disabled>Choose status...</option>
+                                    <?php
+                                    $sts_stmt = "SELECT * FROM status WHERE status_for = 'transactions' AND status != 'pending'";
+                                    $sts_qry = mysqli_query($conn, $sts_stmt) or die(mysqli_error($conn));
+
+                                    while ($sts_row = mysqli_fetch_assoc($sts_qry)) {
+                                    ?>
+                                        <option value="<?= $sts_row['status'] ?>" <?php if ($data_fetch['status'] === $sts_row['status']) echo "selected"; ?>><?= $sts_row['status'] ?></option>
+                                    <?php
+                                    }
+                                    ?>
+                                </select>
+                            </div>
                         </div>
                 </div>
-                </form>
+
+                <div class="mt-4 pt-2 d-flex justify-content-end">
+                    <a href="approved_transactions.php" class="btn btn-secondary rounded-pill "> <i class="bi bi-caret-left me-1"></i>Approved Transactions</a>
+                    <input type="submit" class="btn btn-success rounded-pill ms-1" name="verify_transaction_btn" value="Verify">
+                </div>
             </div>
+            </form>
         </div>
+    </div>
     </div>
     </div>
 

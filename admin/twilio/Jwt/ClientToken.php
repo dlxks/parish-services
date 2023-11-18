@@ -8,7 +8,8 @@ use Twilio\Jwt\Client\ScopeURI;
 /**
  * Twilio Capability Token generator
  */
-class ClientToken {
+class ClientToken
+{
     public $accountSid;
     public $authToken;
     /** @var ScopeURI[] $scopes */
@@ -27,7 +28,8 @@ class ClientToken {
      * @param string $authToken the secret key used to sign the token. Note,
      *        this auth token is not visible to the user of the token.
      */
-    public function __construct(string $accountSid, string $authToken) {
+    public function __construct(string $accountSid, string $authToken)
+    {
         $this->accountSid = $accountSid;
         $this->authToken = $authToken;
         $this->scopes = [];
@@ -38,21 +40,24 @@ class ClientToken {
     /**
      * If the user of this token should be allowed to accept incoming
      * connections then configure the TwilioCapability through this method and
-     * specify the client name.
+     * specify the Requestor Name.
      *
      * @param string $clientName
      * @throws \InvalidArgumentException
      */
-    public function allowClientIncoming(string $clientName): void {
+    public function allowClientIncoming(string $clientName): void
+    {
         // clientName must be a non-zero length alphanumeric string
         if (\preg_match('/\W/', $clientName)) {
             throw new \InvalidArgumentException(
-                'Only alphanumeric characters allowed in client name.');
+                'Only alphanumeric characters allowed in Requestor Name.'
+            );
         }
 
         if ($clientName === '') {
             throw new \InvalidArgumentException(
-                'Client name must not be a zero length string.');
+                'Requestor Name must not be a zero length string.'
+            );
         }
 
         $this->clientName = $clientName;
@@ -66,7 +71,8 @@ class ClientToken {
      * @param mixed[] $appParams signed parameters that the user of this token
      *        cannot overwrite.
      */
-    public function allowClientOutgoing(string $appSid, array $appParams = []): void {
+    public function allowClientOutgoing(string $appSid, array $appParams = []): void
+    {
         $this->allow('client', 'outgoing', [
             'appSid' => $appSid,
             'appParams' => \http_build_query($appParams, '', '&')
@@ -78,7 +84,8 @@ class ClientToken {
      *
      * @param mixed[] $filters key/value filters to apply to the event stream
      */
-    public function allowEventStream(array $filters = []): void {
+    public function allowEventStream(array $filters = []): void
+    {
         $this->allow('stream', 'subscribe', [
             'path' => '/2010-04-01/Events',
             'params' => \http_build_query($filters, '', '&'),
@@ -91,7 +98,8 @@ class ClientToken {
      * @param string $name
      * @param string $value
      */
-    public function addClaim(string $name, string $value): void {
+    public function addClaim(string $name, string $value): void
+    {
         $this->customClaims[$name] = $value;
     }
 
@@ -103,7 +111,8 @@ class ClientToken {
      *        value is 3600 (1hr)
      * @return string the newly generated token that is valid for $ttl seconds
      */
-    public function generateToken(int $ttl = 3600): string {
+    public function generateToken(int $ttl = 3600): string
+    {
         $payload = \array_merge($this->customClaims, [
             'scope' => [],
             'iss' => $this->accountSid,
@@ -122,7 +131,8 @@ class ClientToken {
         return JWT::encode($payload, $this->authToken, 'HS256');
     }
 
-    protected function allow(string $service, string $privilege, array $params): void {
+    protected function allow(string $service, string $privilege, array $params): void
+    {
         $this->scopes[] = new ScopeURI($service, $privilege, $params);
     }
 }

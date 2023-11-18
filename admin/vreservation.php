@@ -14,10 +14,12 @@ $fetch = mysqli_fetch_assoc($stmt);
 
 // Get reservation id
 $data_id = $_GET['reservation_id'];
-$data_stmt = mysqli_query($conn, "SELECT rs.*, ev.event_name 
+$data_stmt = mysqli_query($conn, "SELECT rs.*, ev.event_name, st.name as staff_name 
 FROM reservations as rs
     LEFT JOIN events as ev
     ON rs.event_id = ev.id
+    LEFT JOIN staffs as st
+    ON rs.updated_by = st.id
 WHERE rs.id = $data_id LIMIT 1
 ") or die(mysqli_error($conn));
 $data_fetch = mysqli_fetch_assoc($data_stmt);
@@ -65,6 +67,11 @@ $formattedTransDate = date("Y-m-d", strtotime($transDate));
                         <h5>Transaction Number: <span class="text-success"><?= $data_fetch['transaction_id']; ?></h5>
                         <a href="verified_transactions.php" class="rounded-pill link-secondary"><i class="bi bi-x-lg"></i></a>
                     </div>
+                    <div>
+                        <span class="text-secondary fw-bold">Approved By: </span>
+                        <span class="text-secondary fst-italic"><?= $data_fetch['staff_name']; ?></span>
+                    </div>
+
                     <form method="POST" action="actions/process_transaction.php" enctype="multipart/form-data">
                         <div class="row g-3">
                             <div class="col-md-6">
@@ -72,6 +79,7 @@ $formattedTransDate = date("Y-m-d", strtotime($transDate));
                                 <div class="form-group input-group">
                                     <span class="input-group-text"> <i class="bi bi-info-square"></i> </span>
                                     <input type="text" class="form-control d-none" id="data_id" name="data_id" value="<?= $data_id; ?>" required readonly>
+                                    <input type="text" class="form-control d-none" id="staff_id" name="staff_id" value="<?= $id ?>" required readonly>
                                     <input type="text" class="form-control d-none" id="transaction_id" name="transaction_id" value="<?= $data_fetch['transaction_id']; ?>" required readonly>
                                     <input type="text" class="form-control text-secondary" id="eventName" name="eventName" value="<?= $data_fetch['event_name']; ?>" required readonly>
                                 </div>
@@ -122,7 +130,7 @@ $formattedTransDate = date("Y-m-d", strtotime($transDate));
                             </div>
 
                             <div class="col-md-12">
-                                <label for="clientName" class="form-label">Client Name</label>
+                                <label for="clientName" class="form-label">Requestor Name</label>
                                 <div class="form-group input-group">
                                     <span class="input-group-text"> <i class="bi bi-person-circle"></i> </span>
                                     <input type="text" class="form-control text-secondary" id="clientName" name="clientName" value="<?= $data_fetch['client_name']; ?>" required readonly>

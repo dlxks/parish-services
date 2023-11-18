@@ -98,9 +98,9 @@ function formatPhoneNumber($phoneNumber, $countryCode = '63')
     return $phoneNumber;
 }
 
-
 // ***************Approve Transaction****************
 if (isset($_POST['approve_transaction_btn'])) {
+    $staff_id = mysqli_real_escape_string($conn, $_POST['staff_id']);
     $data_id = mysqli_real_escape_string($conn, $_POST['data_id']);
     $transaction_id = mysqli_real_escape_string($conn, $_POST['transaction_id']);
     $serviceName = mysqli_real_escape_string($conn, $_POST['serviceName']);
@@ -113,6 +113,15 @@ if (isset($_POST['approve_transaction_btn'])) {
     $clientAddress = mysqli_real_escape_string($conn, $_POST['clientAddress']);
     $transactionRemarks = mysqli_real_escape_string($conn, $_POST['transactionRemarks']);
     $transactionStatus = mysqli_real_escape_string($conn, $_POST['transactionStatus']);
+
+    //Client
+    $requestorFirstName = mysqli_real_escape_string($conn, $_POST['requestorFirstName']);
+    $requestorMiddleName = mysqli_real_escape_string($conn, $_POST['requestorMiddleName']);
+    $requestorLastName = mysqli_real_escape_string($conn, $_POST['requestorLastName']);
+    $requestorBirthday = mysqli_real_escape_string($conn, $_POST['requestorBirthday']);
+    $requestorAge = mysqli_real_escape_string($conn, $_POST['requestorAge']);
+    $requestorSex = mysqli_real_escape_string($conn, $_POST['requestorSex']);
+    $requestorAddress = mysqli_real_escape_string($conn, $_POST['requestorAddress']);
 
     if ($transactionStatus === "pending") {
         setErrorMessageAndRedirect("Please update the status from 'pending' to 'approved'", "../transaction.php?transaction_id=$data_id");
@@ -152,7 +161,7 @@ if (isset($_POST['approve_transaction_btn'])) {
                 $stmt .= ", email = '$clientEmail'";
             }
 
-            $stmt .= ", address = '$clientAddress', remarks = '$transactionRemarks', status = '$transactionStatus' WHERE id = $data_id";
+            $stmt .= ", address = '$clientAddress', remarks = '$transactionRemarks', status = '$transactionStatus', client_fname = '$requestorFirstName', client_mname = '$requestorMiddleName', client_lname = '$requestorLastName', client_birthday = '$requestorBirthday', client_age = '$requestorAge', client_sex = '$requestorSex', client_address = '$requestorAddress', updated_by = $staff_id WHERE id = $data_id";
 
             $sql = mysqli_query($conn, $stmt) or die(mysqli_error($conn));
 
@@ -169,6 +178,7 @@ if (isset($_POST['approve_transaction_btn'])) {
 
 // ***************Approve Reservation****************
 if (isset($_POST['approve_reservation_btn'])) {
+    $staff_id = mysqli_real_escape_string($conn, $_POST['staff_id']);
     $data_id = mysqli_real_escape_string($conn, $_POST['data_id']);
     $transaction_id = mysqli_real_escape_string($conn, $_POST['transaction_id']);
     $serviceName = mysqli_real_escape_string($conn, $_POST['eventName']);
@@ -222,7 +232,7 @@ if (isset($_POST['approve_reservation_btn'])) {
                 $stmt .= ", email = '$clientEmail'";
             }
 
-            $stmt .= ", address = '$clientAddress', trans_date = '$processingDate',  remarks = '$reservationRemarks', status = '$reservationStatus' WHERE id = $data_id";
+            $stmt .= ", address = '$clientAddress', trans_date = '$processingDate',  remarks = '$reservationRemarks', status = '$reservationStatus', updated_by = $staff_id WHERE id = $data_id";
 
             $sql = mysqli_query($conn, $stmt) or die(mysqli_error($conn));
 
@@ -239,6 +249,7 @@ if (isset($_POST['approve_reservation_btn'])) {
 
 // ***************Verify Transaction****************
 if (isset($_POST['verify_transaction_btn'])) {
+    $staff_id = mysqli_real_escape_string($conn, $_POST['staff_id']);
     $data_id = mysqli_real_escape_string($conn, $_POST['data_id']);
     $transaction_id = mysqli_real_escape_string($conn, $_POST['transaction_id']);
     $serviceName = mysqli_real_escape_string($conn, $_POST['serviceName']);
@@ -251,6 +262,15 @@ if (isset($_POST['verify_transaction_btn'])) {
     $clientAddress = mysqli_real_escape_string($conn, $_POST['clientAddress']);
     $transactionRemarks = mysqli_real_escape_string($conn, $_POST['transactionRemarks']);
     $transactionStatus = mysqli_real_escape_string($conn, $_POST['transactionStatus']);
+
+    //Client
+    $requestorFirstName = mysqli_real_escape_string($conn, $_POST['requestorFirstName']);
+    $requestorMiddleName = mysqli_real_escape_string($conn, $_POST['requestorMiddleName']);
+    $requestorLastName = mysqli_real_escape_string($conn, $_POST['requestorLastName']);
+    $requestorBirthday = mysqli_real_escape_string($conn, $_POST['requestorBirthday']);
+    $requestorAge = mysqli_real_escape_string($conn, $_POST['requestorAge']);
+    $requestorSex = mysqli_real_escape_string($conn, $_POST['requestorSex']);
+    $requestorAddress = mysqli_real_escape_string($conn, $_POST['requestorAddress']);
 
     if ($transactionStatus === "approved") {
         setErrorMessageAndRedirect("Please update the status from 'approved' to 'verified'", "../atransaction.php?transaction_id=$data_id");
@@ -291,7 +311,7 @@ if (isset($_POST['verify_transaction_btn'])) {
                 $stmt .= ", email = '$clientEmail'";
             }
 
-            $stmt .= ", address = '$clientAddress', remarks = '$transactionRemarks', status = '$transactionStatus' WHERE id = $data_id";
+            $stmt .= ", address = '$clientAddress', remarks = '$transactionRemarks', status = '$transactionStatus', client_fname = '$requestorFirstName', client_mname = '$requestorMiddleName', client_lname = '$requestorLastName', client_birthday = '$requestorBirthday', client_age = '$requestorAge', client_sex = '$requestorSex', client_address = '$requestorAddress', updated_by = $staff_id WHERE id = $data_id";
 
             $sql = mysqli_query($conn, $stmt) or die(mysqli_error($conn));
 
@@ -308,6 +328,7 @@ if (isset($_POST['verify_transaction_btn'])) {
 
 // ***************Verify Reservation****************
 if (isset($_POST['verify_reservation_btn'])) {
+    $staff_id = mysqli_real_escape_string($conn, $_POST['staff_id']);
     $data_id = mysqli_real_escape_string($conn, $_POST['data_id']);
     $transaction_id = mysqli_real_escape_string($conn, $_POST['transaction_id']);
     $serviceName = mysqli_real_escape_string($conn, $_POST['eventName']);
@@ -362,7 +383,7 @@ if (isset($_POST['verify_reservation_btn'])) {
                 $stmt .= ", email = '$clientEmail'";
             }
 
-            $stmt .= ", address = '$clientAddress', trans_date = '$processingDate',  remarks = '$reservationRemarks', status = '$reservationStatus' WHERE id = $data_id";
+            $stmt .= ", address = '$clientAddress', trans_date = '$processingDate',  remarks = '$reservationRemarks', status = '$reservationStatus', updated_by = $staff_id WHERE id = $data_id";
 
             $sql = mysqli_query($conn, $stmt) or die(mysqli_error($conn));
 
@@ -379,6 +400,7 @@ if (isset($_POST['verify_reservation_btn'])) {
 
 // ***************Update Transaction****************
 if (isset($_POST['update_transaction_btn'])) {
+    $staff_id = mysqli_real_escape_string($conn, $_POST['staff_id']);
     $data_id = mysqli_real_escape_string($conn, $_POST['data_id']);
     $transaction_id = mysqli_real_escape_string($conn, $_POST['transaction_id']);
     $serviceName = mysqli_real_escape_string($conn, $_POST['serviceName']);
@@ -390,7 +412,16 @@ if (isset($_POST['update_transaction_btn'])) {
     $clientEmail = mysqli_real_escape_string($conn, $_POST['clientEmail']);
     $clientAddress = mysqli_real_escape_string($conn, $_POST['clientAddress']);
     $transactionRemarks = mysqli_real_escape_string($conn, $_POST['transactionRemarks']);
-    $transactionStatus = mysqli_real_escape_string($conn, "done");
+    $transactionStatus = mysqli_real_escape_string($conn, $_POST['transactionStatus']);
+
+    //Client
+    $requestorFirstName = mysqli_real_escape_string($conn, $_POST['requestorFirstName']);
+    $requestorMiddleName = mysqli_real_escape_string($conn, $_POST['requestorMiddleName']);
+    $requestorLastName = mysqli_real_escape_string($conn, $_POST['requestorLastName']);
+    $requestorBirthday = mysqli_real_escape_string($conn, $_POST['requestorBirthday']);
+    $requestorAge = mysqli_real_escape_string($conn, $_POST['requestorAge']);
+    $requestorSex = mysqli_real_escape_string($conn, $_POST['requestorSex']);
+    $requestorAddress = mysqli_real_escape_string($conn, $_POST['requestorAddress']);
 
     $stmt = "UPDATE transactions SET price = '$toPay', trans_date = '$transDate', additional_info = '$transactionInfo', phone_number = '$clientPhone'";
 
@@ -398,7 +429,7 @@ if (isset($_POST['update_transaction_btn'])) {
         $stmt .= ", email = '$clientEmail'";
     }
 
-    $stmt .= ", address = '$clientAddress', remarks = '$transactionRemarks' WHERE id = $data_id";
+    $stmt .= ", address = '$clientAddress', remarks = '$transactionRemarks', status = '$transactionStatus', client_fname = '$requestorFirstName', client_mname = '$requestorMiddleName', client_lname = '$requestorLastName', client_birthday = '$requestorBirthday', client_age = '$requestorAge', client_sex = '$requestorSex', client_address = '$requestorAddress', updated_by = $staff_id WHERE id = $data_id";
 
     $sql = mysqli_query($conn, $stmt) or die(mysqli_error($conn));
 
@@ -411,6 +442,7 @@ if (isset($_POST['update_transaction_btn'])) {
 
 // ***************Update Reservation****************
 if (isset($_POST['update_reservation_btn'])) {
+    $staff_id = mysqli_real_escape_string($conn, $_POST['staff_id']);
     $data_id = mysqli_real_escape_string($conn, $_POST['data_id']);
     $transaction_id = mysqli_real_escape_string($conn, $_POST['transaction_id']);
     $serviceName = mysqli_real_escape_string($conn, $_POST['eventName']);
@@ -432,7 +464,7 @@ if (isset($_POST['update_reservation_btn'])) {
         $stmt .= ", email = '$clientEmail'";
     }
 
-    $stmt .= ", address = '$clientAddress', trans_date = '$processingDate',  remarks = '$reservationRemarks' WHERE id = $data_id";
+    $stmt .= ", address = '$clientAddress', trans_date = '$processingDate',  remarks = '$reservationRemarks', updated_by = $staff_id WHERE id = $data_id";
 
     $sql = mysqli_query($conn, $stmt) or die(mysqli_error($conn));
 

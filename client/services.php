@@ -101,7 +101,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                                         </div>
 
                                         <div class="col-md-4">
-                                            <label for="serviceDate" class="form-label">Requesting for <span class="text-danger">*</span></label>
+                                            <label for="requestingFor" class="form-label">Requesting for <span class="text-danger">*</span></label>
                                             <div class="form-group input-group">
                                                 <span class="input-group-text"> <i class="bi bi-list-task"></i> </span>
                                                 <select name="requestingFor" class="form-select" id="requestingFor" required disabled>
@@ -116,7 +116,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                                         </div>
 
                                         <div class="col-md-4">
-                                            <label for="serviceDate" class="form-label">Choose Relationship <span class="text-danger">*</span></label>
+                                            <label for="relationshipTo" class="form-label">Choose Relationship <span class="text-danger">*</span></label>
                                             <div class="form-group input-group">
                                                 <span class="input-group-text"> <i class="bi bi-list-task"></i> </span>
                                                 <select name="relationshipTo" class="form-select" id="relationshipTo" required disabled>
@@ -180,7 +180,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                                     </div>
                                     <div class="col-md-6 mb-3">
 
-                                        <label class="form-label" for="phonenumber">Phone Number <span class="text-danger">*</span></label>
+                                        <label class="form-label" for="clientPhone">Phone Number <span class="text-danger">*</span></label>
                                         <div class="form-group input-group">
                                             <span class="input-group-text"> <i class="bi bi-telephone"></i> </span>
                                             <input type="tel" id="clientPhone" name="clientPhone" placeholder="639123456789" pattern="[6]{1}[3]{1}[0-9]{10}" class="form-control" value="<?php if (isset($_POST['clientPhone'])) echo $_POST['clientPhone']; ?>" required disabled />
@@ -206,7 +206,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                                         <label class="form-label" for="">First Name <span class="text-danger">*</span></label>
                                         <div class="form-group input-group">
                                             <span class="input-group-text"> <i class="bi bi-info-circle"></i> </span>
-                                            <input type="text" id="clientFirstName" name="clientFirstName" class="form-control" value="<?php if (isset($_POST['clientFirstName'])) echo $_POST['clientFirstName']; ?>" placeholder="First Name" required disabled />
+                                            <input type="text" id="requestorFirstName" name="requestorFirstName" class="form-control" value="<?php if (isset($_POST['requestorFirstName'])) echo $_POST['requestorFirstName']; ?>" placeholder="First Name" required disabled />
                                         </div>
                                     </div>
 
@@ -215,7 +215,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                                         <label class="form-label" for="">Middle Name <span class="text-secondary">(optional)</span></label>
                                         <div class="form-group input-group">
                                             <span class="input-group-text"> <i class="bi bi-info-circle"></i> </span>
-                                            <input type="text" id="clientMiddleName" name="clientMiddleName" class="form-control" value="<?php if (isset($_POST['clientMiddleName'])) echo $_POST['clientMiddleName']; ?>" placeholder="Middle Name" required disabled />
+                                            <input type="text" id="requestorMiddleName" name="requestorMiddleName" class="form-control" value="<?php if (isset($_POST['requestorMiddleName'])) echo $_POST['requestorMiddleName']; ?>" placeholder="Middle Name" required disabled />
                                         </div>
                                     </div>
 
@@ -223,7 +223,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                                         <label class="form-label" for="">Last Name <span class="text-danger">*</span></label>
                                         <div class="form-group input-group">
                                             <span class="input-group-text"> <i class="bi bi-info-circle"></i> </span>
-                                            <input type="text" id="clientLastName" name="clientLastName" class="form-control" value="<?php if (isset($_POST['clientLastName'])) echo $_POST['clientLastName']; ?>" placeholder="Last Name" required disabled />
+                                            <input type="text" id="requestorLastName" name="requestorLastName" class="form-control" value="<?php if (isset($_POST['requestorLastName'])) echo $_POST['requestorLastName']; ?>" placeholder="Last Name" required disabled />
                                         </div>
                                     </div>
                                 </div>
@@ -233,7 +233,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                                         <label class="form-label" for="">Birthday <span class="text-danger">*</span></label>
                                         <div class="form-group input-group">
                                             <span class="input-group-text"> <i class="bi bi-calendar"></i> </span>
-                                            <input type="date" id="clientBirthday" name="clientBirthday" class="form-control" value="<?php if (isset($_POST['clientBirthday'])) echo $_POST['clientBirthday']; ?>" required disabled />
+                                            <input type="date" id="requestorBirthday" name="requestorBirthday" class="form-control" value="<?php if (isset($_POST['requestortBirthday'])) echo $_POST['requestorBirthday']; ?>" required disabled />
                                         </div>
                                     </div>
 
@@ -242,7 +242,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                                         <label class="form-label" for="">Age <span class="text-danger">*</span></label>
                                         <div class="form-group input-group">
                                             <span class="input-group-text"> <i class="bi bi-123"></i> </span>
-                                            <input type="text" id="clientAge" name="clientAge" class="form-control" value="<?php if (isset($_POST['clientAge'])) echo $_POST['clientAge']; ?>" placeholder="Age" required disabled />
+                                            <input type="number" id="requestorAge" name="requestorAge" class="form-control" value="<?php if (isset($_POST['requestorAge'])) echo $_POST['requestorAge']; ?>" placeholder="Age" required disabled />
                                         </div>
                                     </div>
 
@@ -250,7 +250,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                                         <label class="form-label" for="">Sex <span class="text-danger">*</span></label>
                                         <div class="form-group input-group">
                                             <span class="input-group-text"> <i class="bi bi-info-circle"></i> </span>
-                                            <select name="clientSex" id="clientSex" class="form-control" value="<?php if (isset($_POST['clientSex'])) echo $_POST['clientSex']; ?>" placeholder="Sex" required disabled>
+                                            <select name="requestorSex" id="requestorSex" class="form-control" value="<?php if (isset($_POST['requestorSex'])) echo $_POST['requestorSex']; ?>" placeholder="Sex" required disabled>
                                                 <option value="" readonly>Please choose</option>
                                                 <option value="male">Male</option>
                                                 <option value="female">Female</option>
@@ -260,10 +260,10 @@ $fetch = mysqli_fetch_assoc($stmt);
                                 </div>
 
                                 <div class="row mb-3">
-                                    <label class="form-label" for="clientAddress">Complete Address <span class="text-danger">*</span></label>
+                                    <label class="form-label" for="requestorAddress">Complete Address <span class="text-danger">*</span></label>
                                     <div class="form-group input-group">
                                         <span class="input-group-text"> <i class="bi bi-geo-alt"></i> </span>
-                                        <textarea id="address" name="clientAddress" placeholder="Client's Current Address" class="form-control" value="<?php if (isset($_POST['clientAddress'])) echo $_POST['clientAddress']; ?>" required disabled></textarea>
+                                        <textarea id="requestorAddress" name="requestorAddress" placeholder="Client's Current Address" class="form-control" value="<?php if (isset($_POST['requestorAddress'])) echo $_POST['requestorAddress']; ?>" required disabled></textarea>
                                     </div>
                                 </div>
 
@@ -308,7 +308,7 @@ $fetch = mysqli_fetch_assoc($stmt);
         });
 
         $(document).ready(function() {
-            // Auto data
+            // Automatic data input when transaction selected
             $('#selectedService').change(function() {
                 var selectedData = $(this).val();
 
@@ -328,7 +328,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                             $('input').prop('disabled', false);
                             $('textarea').prop('disabled', false);
                             $('#requestingFor').prop('disabled', false);
-                            $('#clientSex').prop('disabled', false);
+                            $('#requestorSex').prop('disabled', false);
                         },
                         error: function() {
                             $('#servicePrice').val('No data found');
@@ -338,7 +338,7 @@ $fetch = mysqli_fetch_assoc($stmt);
                             $('input').prop('disabled', true);
                             $('textarea').prop('disabled', true);
                             $('#requestingFor').prop('disabled', true);
-                            $('#clientSex').prop('disabled', true);
+                            $('#requestorSex').prop('disabled', true);
                         }
                     });
                 } else {
@@ -351,30 +351,49 @@ $fetch = mysqli_fetch_assoc($stmt);
                 }
             });
 
+
+            // Enable Choose Relationship when Other selected in Requesting For
             $('#requestingFor').change(function() {
                 var selectedData = $(this).val();
 
                 if (selectedData === "myself") {
                     // Disable relationshipTo and set its value to empty
                     $('#relationshipTo').prop('disabled', true).val('');
+
+                    // Automatic fill out of client when for myself selected in Requesting for
+                    $.ajax({
+                        url: 'fetch/get_client_auto.php',
+                        method: 'GET',
+                        data: {
+                            id: <?php echo $_SESSION['user_id']; ?>
+                        },
+                        success: function(clientData) {
+                            var values = JSON.parse(clientData);
+
+                            $('#requestorFirstName').val(values.clientFname);
+                            $('#requestorMiddleName').val(values.clientMname);
+                            $('#requestorLastName').val(values.clientLname);
+                            $('#requestorAddress').val(values.clientAddress);
+                        },
+                        error: function() {
+                            $('#requestorFirstName').val('');
+                            $('#requestorMiddleName').val('');
+                            $('#requestorLastName').val('');
+                            $('#requestorAddress').val('');
+                        }
+                    });
                 } else if (selectedData === "other") {
                     // Enable relationshipTo
                     $('#relationshipTo').prop('disabled', false);
 
-                    $('#relationshipTo').change(function() {
-                        var selectedData = $(this).val();
-
-                        if (selectedData === "other") {
-                            // Disable textfield and set its value to empty
-                            $('#otherRelationship').prop('disabled', false);
-
-
-                        } else {
-                            // Disable textfield
-                            $('#otherRelationship').prop('disabled', true).val("");
-                        }
-                    });
-
+                    // Set values to empty
+                    $('#requestorFirstName').val('');
+                    $('#requestorMiddleName').val('');
+                    $('#requestorLastName').val('');
+                    $('#requestorAddress').val('');
+                    $('#requestorBirthday').val('');
+                    $('#requestorAge').val('');
+                    $('#requestorSex').val('');
                 } else {
                     // Disable relationshipTo
                     $('#relationshipTo').prop('disabled', true);
@@ -388,9 +407,17 @@ $fetch = mysqli_fetch_assoc($stmt);
                 $('#selectedService').val('');
                 $('#servicePrice').val('');
                 $('#serviceDesc').val('');
+                $('select').val('');
+                $('input[type="text"]').val('');
+                $('input[type="email"]').val('');
+                $('input[type="tel"]').val('');
+                $('input[type="date"]').val('');
+                $('input[type="number"]').val('');
+                $('textarea').val('');
 
                 // Disable input
                 $('input').prop('disabled', true);
+                $('select').prop('disabled', true);
                 $('textarea').prop('disabled', true);
                 $('#requestingFor').prop('disabled', true);
             });
