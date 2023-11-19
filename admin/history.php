@@ -97,7 +97,15 @@ $fetch = mysqli_fetch_assoc($stmt);
                                     <td><?= $row['transaction_id']; ?></td>
                                     <td><?= $row['event_name']; ?></td>
                                     <td><?= $row['client_name']; ?></td>
-                                    <td><?= $row['created_at']; ?></td>
+                                    <td>
+                                        <?php
+
+                                        $parsedDate = date("m/d/Y", strtotime($row['created_at']));
+                                        echo $parsedDate;
+
+                                        ?>
+
+                                    </td>
                                     <td>
                                         <?php
 
@@ -153,7 +161,15 @@ $fetch = mysqli_fetch_assoc($stmt);
                                     <td><?= $row['transaction_id']; ?></td>
                                     <td><?= $row['service_name']; ?></td>
                                     <td><?= $row['requestor_name']; ?></td>
-                                    <td><?= $row['created_at']; ?></td>
+                                    <td>
+                                        <?php
+
+                                        $parsedDate = date("m/d/Y", strtotime($row['created_at']));
+                                        echo $parsedDate;
+
+                                        ?>
+
+                                    </td>
                                     <td>
                                         <?php
 
