@@ -142,34 +142,6 @@ if (isset($_POST['remove_staff'])) {
     // Data from POST
     $user_id = mysqli_real_escape_string($conn, $_POST['user_id']);
 
-    $stmt = "DELETE FROM staffs WHERE id = '$user_id'";
-    $qry = mysqli_query($conn, $stmt) or die(mysqli_error($conn));
-
-    // If adding failed
-    if (!$qry) {
-        $message = "User is not removed.";
-        setcookie('data_err_message', $message, time() + 15, '/');
-        setcookie('data_message_class', 'alert-danger', time() + 15, '/');
-
-        // Redirect 
-        header("location: ../staff.php");
-        exit();
-    } else { // Adding user success
-        $message = "User has been removed.";
-        setcookie('data_err_message', $message, time() + 15, '/');
-        setcookie('data_message_class', 'alert-success', time() + 15, '/');
-
-        // Redirect 
-        header("location: ../staff.php");
-        exit();
-    }
-}
-
-// ***************Remove User****************
-if (isset($_POST['remove_staff'])) {
-    // Data from POST
-    $user_id = mysqli_real_escape_string($conn, $_POST['user_id']);
-
     // Check if there is an active session
     if (isset($_SESSION['staff_id'])) {
         $message = "Cannot remove user with an active session.";

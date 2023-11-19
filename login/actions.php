@@ -88,15 +88,15 @@ if (isset($_POST['login'])) {
                 $_SESSION["user_id"] = $row["id"];
 
                 // Set the remember token if the user selected the "remember me" option
-                if (isset($_POST["remember"])) {
-                    $remember = mysqli_real_escape_string($conn, $_POST['remember']);
+                // if (isset($_POST["remember"])) {
+                // $remember = mysqli_real_escape_string($conn, $_POST['remember']);
 
-                    $token = bin2hex(random_bytes(16)); // Generate a random 32-character hexadecimal string
-                    $expire = time() + (60 * 60 * 2); // Set the expiration time to 2 hours from now
-                    setcookie("remember_token", $token, $expire, "/", "", true, true); // Set the cookie with HTTP-only and secure flags
-                    $query = "UPDATE users SET remember_token='$token', remember_token_expiry='$expire' WHERE id={$row['id']}";
-                    mysqli_query($conn, $query);
-                }
+                $token = bin2hex(random_bytes(16)); // Generate a random 32-character hexadecimal string
+                $expire = time() + (60 * 60 * 2); // Set the expiration time to 2 hours from now
+                setcookie("remember_token", $token, $expire, "/", "", true, true); // Set the cookie with HTTP-only and secure flags
+                $query = "UPDATE users SET remember_token='$token', remember_token_expiry='$expire' WHERE id={$row['id']}";
+                mysqli_query($conn, $query);
+                // }
 
                 session_write_close();
 
@@ -130,15 +130,15 @@ if (isset($_POST['login'])) {
                 $_SESSION["staff_id"] = $row["id"];
 
                 // Set the remember token if the user selected the "remember me" option
-                if (isset($_POST["remember"])) {
-                    $remember = mysqli_real_escape_string($conn, $_POST['remember']);
+                // if (isset($_POST["remember"])) {
+                // $remember = mysqli_real_escape_string($conn, $_POST['remember']);
 
-                    $token = bin2hex(random_bytes(16)); // Generate a random 32-character hexadecimal string
-                    $expire = time() + (60 * 60 * 2); // Set the expiration time to 2 hours from now
-                    setcookie("remember_token", $token, $expire, "/", "", true, true); // Set the cookie with HTTP-only and secure flags
-                    $query = "UPDATE staffs SET remember_token='$token', remember_token_expiry='$expire' WHERE id={$row['id']}";
-                    mysqli_query($conn, $query);
-                }
+                $token = bin2hex(random_bytes(16)); // Generate a random 32-character hexadecimal string
+                $expire = time() + (60 * 60 * 2); // Set the expiration time to 2 hours from now
+                setcookie("remember_token", $token, $expire, "/", "", true, true); // Set the cookie with HTTP-only and secure flags
+                $query = "UPDATE staffs SET remember_token='$token', remember_token_expiry='$expire' WHERE id={$row['id']}";
+                mysqli_query($conn, $query);
+                // }
 
                 session_write_close();
 

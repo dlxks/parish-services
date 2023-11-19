@@ -169,7 +169,7 @@ $fetch = mysqli_fetch_assoc($stmt);
 
                                         ?>
 
-                                    </td>
+                                    </td> 
                                     <td>
                                         <?php
 
