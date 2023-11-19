@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 19, 2023 at 07:34 PM
+-- Generation Time: Nov 19, 2023 at 07:57 PM
 -- Server version: 10.4.25-MariaDB
 -- PHP Version: 7.4.30
 
@@ -93,7 +93,7 @@ CREATE TABLE `parish_info` (
 --
 
 INSERT INTO `parish_info` (`id`, `name`, `description`, `email`, `contact_no`, `address`, `logo`, `updated_at`) VALUES
-(1, 'St. Francis of Assisi Parish Church', '<p>Sample desc</p>', 'asd@asd.com', 'number here', 'address here', 'uploads/profile/parish-logo.jpg', '2023-06-04 07:05:52');
+(1, 'St. Francis of Assisi Parish Church', '<p><p>The St. Francis of Assisi Parish Church, fondly known as the General Trias Church, is a remarkable symbol of history, faith, and architectural heritage. It proudly holds the distinction of being the first Catholic parish church in General Trias, a vibrant municipality situated in the picturesque Cavite province of the Philippines.This awe-inspiring place of worship boasts a rich legacy, reflecting the Spanish colonial period\'s architectural and cultural influences. With its stunning and timeless design, the church stands as a testament to the enduring spiritual devotion and architectural craftsmanship of its era.</p><p>The church, with its distinct Spanish colonial architecture, features elements such as adobe stone construction, intricate façades adorned with ornate carvings, and a resplendent bell tower that stretches towards the heavens. The interior of the church is equally impressive, with intricately designed altars, beautifully adorned religious artworks, and stained glass windows that bathe the space in a warm, ethereal light.</p><p>Throughout its history, the St. Francis of Assisi Parish Church has been a focal point for the local community, serving as a place of worship, celebration, and reflection. It has borne witness to countless weddings, baptisms, funerals, and other significant life events, forming an integral part of the town\'s social and spiritual fabric.</p><p>Today, the General Trias Church continues to stand as a cherished heritage site and a spiritual sanctuary for the people of the municipality. Its enduring presence is a testament to the resilience of faith and the beauty of architectural craftsmanship, making it a must-visit destination for history enthusiasts and those seeking a deeper connection to the Philippines\' rich cultural and religious heritage.</p><figure class=\"table\"><table><tbody><tr><td colspan=\"2\">Architecture</td></tr><tr><td>Type:</td><td>Church with attached convent</td></tr><tr><td>Style:</td><td>Renaissance Architecture, Earthquake Baroque</td></tr><tr><td>Founder:</td><td>Franciscans (1611)</td></tr><tr><td>Funded by:</td><td>Doña María Josefa de Yrizzari Y Ursula</td></tr><tr><td>Ground Breaking:</td><td>1769</td></tr></tbody></table></figure></p>', 'stfrancisgentri@gmail.com', '+63 976 036 5475', 'Gov Ferrer Dr, Sampalucan, General Trias, Cavite, Philippines, 4107', 'uploads/profile/sfdm.jpg', '2023-11-19 18:46:25');
 
 -- --------------------------------------------------------
 
@@ -194,8 +194,8 @@ CREATE TABLE `staffs` (
 --
 
 INSERT INTO `staffs` (`id`, `staff_id`, `name`, `phone_number`, `email`, `role`, `img_path`, `password`, `remember_token`, `remember_token_expiry`, `created_at`, `updated_at`) VALUES
-(1, '1234', 'Admin', '639123456789', 'admin@admin.com', 'admin', 'uploads/profile/1685862612.png', '$2y$10$9poNIf5CvNO/4VFnmvo8xuh7Yl2BDVOwVXUyJGXXoPFE6VILBZVTC', NULL, NULL, '2023-05-31 23:31:59', '2023-11-19 18:11:13'),
-(6, '123', 'Ryan', '639123456789', 'staff@staff.com', 'staff', 'uploads/profile/default-profile.png', '$2y$10$c28IC72..03vOZ049bNf4O3IYCJwzy0odjOVd29ghBKzT0T67g.t2', 'e36f4ef3ab113d98328bda67b9fffd0b', '1700426033', '2023-10-22 14:56:43', '2023-11-19 18:33:53');
+(1, '1234', 'Admin', '639123456789', 'admin@admin.com', 'admin', 'uploads/profile/1700419238.png', '$2y$10$9poNIf5CvNO/4VFnmvo8xuh7Yl2BDVOwVXUyJGXXoPFE6VILBZVTC', NULL, NULL, '2023-05-31 23:31:59', '2023-11-19 18:56:16'),
+(6, '123', 'Ryan Reno', '639123456789', 'staff@staff.com', 'staff', 'uploads/profile/1700420245.jpg', '$2y$10$c28IC72..03vOZ049bNf4O3IYCJwzy0odjOVd29ghBKzT0T67g.t2', 'df5a28a2db32ec07e2db7dc63b750195', '1700427451', '2023-10-22 14:56:43', '2023-11-19 18:57:31');
 
 -- --------------------------------------------------------
 
