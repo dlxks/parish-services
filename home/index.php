@@ -48,7 +48,7 @@ $qry = mysqli_query($conn, $stmt) or die(mysqli_error($conn));
 
                 <div class=" col-lg-6 col-12">
                     <div class="about-text-wrap">
-                        <img src="../assets/images/bg_img.jpg" class="img-fluid img-thumbnail" style="display: block; height: 500px; max-width: 100%;" alt="Parish">
+                        <img src="../assets/images/bg_img2.jpg" class="img-fluid img-thumbnail" style="display: block; height: 500px; max-width: 100%;" alt="Parish">
                     </div>
                 </div>
 
